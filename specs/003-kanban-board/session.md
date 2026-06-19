@@ -1,11 +1,7 @@
 # 会话交接 · F3 六列看板 + 拖拽
 
 ## 上次做到哪
-✅ **全部 16 个 task 代码已完成并合并到 master。**
-
-- 后端 4 个 task (T01-T04): GET/PATCH API 就绪
-- 前端 11 个 task (T06-T15): Sidebar + 看板 + dnd-kit 拖拽 + Provider
-- 联调 T05/T16: 待启动服务验证
+✅ **全部 16 个 task + Step 4 代码审查 + Step 5 收尾 已完成。**
 
 ## 验证结果
 | 验证项 | 状态 |
@@ -14,6 +10,21 @@
 | go build ./... | ✅ |
 | npm run build | ✅ |
 | tsc --noEmit | ✅ |
+
+## Step 4 代码审查结果
+| 级别 | 数量 | 状态 |
+|------|:--:|:--:|
+| Critical | 3 | ✅ 已全部修复 |
+| Important | 4 | ✅ 已全部修复 |
+| Minor | 3 | ✅ 已全部修复 |
+
+修复内容：
+- ① API request helper: 异常抛出 + 10s 超时 (C1+C3)
+- ② onDragCancel + 类型安全 (C2+M9)
+- ④ hex → DESIGN.md token (I4)
+- ⑥⑧ movePain ref 稳定 + 死代码清理 (I6+I8)
+- ⑩ 同步 catch 加 dev 日志 (M10)
+- ⑭ QuickCaptureProvider 适配新 API
 
 ## 新增文件
 | 层 | 文件数 | 关键产出 |
