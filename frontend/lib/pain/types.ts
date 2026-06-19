@@ -1,0 +1,51 @@
+// ── Domain type (aligns with backend/internal/pain/model.go) ──
+
+export interface PainPoint {
+  id: string;           // pt-YYYY-MMDD-NNN
+  title: string;
+  description: string;
+  status: string;
+  severity: string;
+  urgency: string;
+  department: string;
+  impactScope: number;
+  iceScore: number;
+  tags: string[];
+  linkedPains: string[];
+  createdAt: string;   // ISO 8601
+  updatedAt: string;   // ISO 8601
+}
+
+// ── Request/Response types ──
+
+export interface CreatePainRequest {
+  id: string;
+  title: string;
+  description: string;
+  status: string;
+  severity: string;
+  urgency: string;
+  department: string;
+  impactScope: number;
+  iceScore: number;
+  tags: string;        // JSON-encoded array
+  linkedPains: string;  // JSON-encoded array
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreatePainResponse {
+  id: string;
+}
+
+export interface TodayCountResponse {
+  count: number;
+}
+
+// ── Draft types ──
+
+export interface QuickCaptureDraft {
+  title: string;
+  description: string;
+  savedAt: string;     // ISO 8601
+}

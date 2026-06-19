@@ -10,6 +10,7 @@ import (
 
 	"paintracker/internal/auth"
 	"paintracker/internal/db"
+	"paintracker/internal/pain"
 	authmw "paintracker/internal/middleware"
 )
 
@@ -53,6 +54,11 @@ func main() {
 	authGroup := e.Group("/api/auth")
 	authHandler.RegisterRoutes(authGroup)
 
+	// Wire pain dependencies.
+	painStore := pain.NewStore(database, "data/pains")
+	painSvc := pain.NewService(painStore)
+	painHandler := pain.NewHandler(painSvc)
+
 	// Protected routes (require unlocked session).
 	protected := e.Group("/api")
 	protected.Use(authmw.RequireUnlock(authSvc))
@@ -60,6 +66,10 @@ func main() {
 	protected.GET("/protected-test", func(c echo.Context) error {
 		return c.JSON(200, map[string]string{"message": "已解锁"})
 	})
+
+	// Pain routes (F2: quick capture; F3-F5 will extend).
+	painGroup := protected.Group("/pains")
+	painHandler.RegisterRoutes(painGroup)
 
 	// Start server.
 	port := os.Getenv("BACKEND_PORT")

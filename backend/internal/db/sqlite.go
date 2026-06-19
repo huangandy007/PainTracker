@@ -46,6 +46,28 @@ func (db *DB) migrate() error {
 		key   TEXT PRIMARY KEY,
 		value TEXT NOT NULL
 	);
+
+	CREATE TABLE IF NOT EXISTS pain_points (
+		id           TEXT PRIMARY KEY,
+		title        TEXT NOT NULL,
+		description  TEXT NOT NULL DEFAULT '',
+		status       TEXT NOT NULL DEFAULT 'recorded',
+		severity     TEXT NOT NULL DEFAULT 'medium',
+		urgency      TEXT NOT NULL DEFAULT 'this_month',
+		department   TEXT NOT NULL DEFAULT '跨部门',
+		impact_scope INTEGER NOT NULL DEFAULT 1,
+		ice_score    INTEGER NOT NULL DEFAULT 0,
+		tags         TEXT NOT NULL DEFAULT '[]',
+		linked_pains TEXT NOT NULL DEFAULT '[]',
+		created_at   TEXT NOT NULL,
+		updated_at   TEXT NOT NULL
+	);
+
+	CREATE VIRTUAL TABLE IF NOT EXISTS pain_points_fts USING fts5(
+		title, description, tags,
+		content='pain_points',
+		content_rowid='rowid'
+	);
 	`
 	_, err := db.Conn.Exec(query)
 	return err

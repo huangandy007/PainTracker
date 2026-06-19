@@ -1,0 +1,149 @@
+package pain
+
+import (
+	"database/sql"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"paintracker/internal/db"
+)
+
+// Store handles persistence for pain points.
+type Store struct {
+	db      *db.DB
+	painsDir string
+}
+
+// NewStore creates a new pain Store.
+func NewStore(database *db.DB, painsDir string) *Store {
+	return &Store{db: database, painsDir: painsDir}
+}
+
+// Create writes a Markdown file first, then INSERTs into SQLite.
+// If file write fails, no DB insert occurs (both-or-nothing).
+func (s *Store) Create(p *PainPoint) error {
+	// Ensure pains directory exists.
+	if err := os.MkdirAll(s.painsDir, 0755); err != nil {
+		return fmt.Errorf("create pains dir: %w", err)
+	}
+
+	// 1. Write Markdown file first (plan §5 R2: file-before-DB).
+	mdPath := filepath.Join(s.painsDir, p.ID+".md")
+	if err := s.writeMarkdown(mdPath, p); err != nil {
+		return fmt.Errorf("write markdown: %w", err)
+	}
+
+	// 2. INSERT into pain_points.
+	tagsJSON := strings.Join(p.Tags, `","`)
+	if tagsJSON == "" {
+		tagsJSON = "[]"
+	} else {
+		tagsJSON = `["` + tagsJSON + `"]`
+	}
+	linkedPainsJSON := strings.Join(p.LinkedPains, `","`)
+	if linkedPainsJSON == "" {
+		linkedPainsJSON = "[]"
+	} else {
+		linkedPainsJSON = `["` + linkedPainsJSON + `"]`
+	}
+
+	_, err := s.db.Conn.Exec(`
+		INSERT INTO pain_points
+			(id, title, description, status, severity, urgency, department,
+			 impact_scope, ice_score, tags, linked_pains, created_at, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+	`,
+		p.ID, p.Title, p.Description, p.Status, p.Severity, p.Urgency,
+		p.Department, p.ImpactScope, p.ICEScore, tagsJSON, linkedPainsJSON,
+		p.CreatedAt, p.UpdatedAt,
+	)
+	if err != nil {
+		// Rollback: remove the markdown file.
+		os.Remove(mdPath)
+		return fmt.Errorf("insert pain_points: %w", err)
+	}
+
+	// 3. INSERT into FTS5 index.
+	_, err = s.db.Conn.Exec(`
+		INSERT INTO pain_points_fts(rowid, title, description, tags)
+		SELECT rowid, title, description, tags FROM pain_points WHERE id = ?
+	`, p.ID)
+	if err != nil {
+		// Non-fatal: FTS index failure shouldn't break card creation.
+		// The main table has the data; FTS can be rebuilt.
+	}
+
+	return nil
+}
+
+// TodayMaxSeq returns the maximum daily sequence number for a given date prefix
+// (e.g., "pt-2026-0616"). Returns 0 if no cards created today.
+func (s *Store) TodayMaxSeq(datePrefix string) (int, error) {
+	var maxSeq sql.NullInt64
+	err := s.db.Conn.QueryRow(`
+		SELECT MAX(CAST(SUBSTR(id, -3) AS INTEGER))
+		FROM pain_points
+		WHERE id LIKE ?
+	`, datePrefix+"-%").Scan(&maxSeq)
+	if err != nil {
+		return 0, fmt.Errorf("query today max seq: %w", err)
+	}
+	if !maxSeq.Valid {
+		return 0, nil
+	}
+	return int(maxSeq.Int64), nil
+}
+
+// ── Markdown helpers ──
+
+func (s *Store) writeMarkdown(path string, p *PainPoint) error {
+	// Build YAML frontmatter with all 10 fields.
+	tagsYAML := "[]"
+	if len(p.Tags) > 0 {
+		items := make([]string, len(p.Tags))
+		for i, t := range p.Tags {
+			items[i] = `"` + t + `"`
+		}
+		tagsYAML = "[" + strings.Join(items, ", ") + "]"
+	}
+	linkedYAML := "[]"
+	if len(p.LinkedPains) > 0 {
+		items := make([]string, len(p.LinkedPains))
+		for i, lp := range p.LinkedPains {
+			items[i] = `"` + lp + `"`
+		}
+		linkedYAML = "[" + strings.Join(items, ", ") + "]"
+	}
+
+	content := fmt.Sprintf(`---
+id: "%s"
+title: "%s"
+status: %s
+severity: %s
+urgency: %s
+department: "%s"
+impact_scope: %d
+ice_score: %d
+tags: %s
+linked_pains: %s
+created_at: "%s"
+updated_at: "%s"
+---
+%s
+`, p.ID, escapeYAML(p.Title),
+		p.Status, p.Severity, p.Urgency,
+		escapeYAML(p.Department),
+		p.ImpactScope, p.ICEScore,
+		tagsYAML, linkedYAML,
+		p.CreatedAt, p.UpdatedAt,
+		p.Description)
+
+	return os.WriteFile(path, []byte(content), 0644)
+}
+
+// escapeYAML escapes double quotes in YAML string values.
+func escapeYAML(s string) string {
+	return strings.ReplaceAll(s, `"`, `\"`)
+}
