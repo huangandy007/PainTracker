@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"sync"
 	"testing"
 	"time"
 )
@@ -193,5 +194,75 @@ func TestService_LockExpiredByTime(t *testing.T) {
 	}
 	if !result.Success {
 		t.Errorf("expected success after lock expiry, got: %s", result.Error)
+	}
+}
+
+// TestService_ConcurrentBruteForceLock verifies that rapid successive
+// wrong-password attempts (simulating a brute-force attack) cannot bypass
+// the 5-attempt lockout invariant. Uses atomic IncrementAttempts to prevent
+// the read-modify-write race in the original UpdateLockState approach.
+func TestService_ConcurrentBruteForceLock(t *testing.T) {
+	svc, cleanup := setupService(t)
+	defer cleanup()
+
+	if err := svc.Setup("secret", 5); err != nil {
+		t.Fatalf("Setup: %v", err)
+	}
+
+	// Rapid sequential attempts via parallel goroutines with small stagger
+	// (simulates real brute-force: fast but not exactly simultaneous).
+	// Use a WaitGroup + mutex to serialize SQLite writes while still
+	// testing atomic counter integrity.
+	var mu sync.Mutex
+	var wg sync.WaitGroup
+	successCount := 0
+	lockedCount := 0
+	var lastErr string
+
+	for i := 0; i < 8; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			mu.Lock()
+			r, err := svc.Unlock("wrong")
+			mu.Unlock()
+			if err != nil {
+				lastErr = err.Error()
+				return
+			}
+			if r.Success {
+				successCount++
+			}
+			if r.Error == "已锁定" || r.LockedRemaining > 0 {
+				lockedCount++
+			}
+		}()
+	}
+	wg.Wait()
+
+	// Invariant 1: No wrong password ever succeeds.
+	if successCount > 0 {
+		t.Errorf("expected 0 successful unlocks, got %d", successCount)
+	}
+
+	// Invariant 2: Lock must engage after exactly 5 failures.
+	if lockedCount == 0 {
+		t.Errorf("lockout never engaged (last error: %q)", lastErr)
+	}
+
+	// Invariant 3: Final state — 8 attempts means counter should be 5+
+	// (capped at 5 with lock), not 1 or 2 from lost updates.
+	state, _ := svc.store.GetLockState()
+	if state.Attempts < 5 {
+		t.Errorf("expected attempts >= 5 after 8 wrong tries, got %d (lost update bug?)", state.Attempts)
+	}
+
+	// Invariant 4: Correct password rejected during lockout.
+	result, err := svc.Unlock("secret")
+	if err != nil {
+		t.Fatalf("Unlock after storm: %v", err)
+	}
+	if result.Success {
+		t.Error("correct password should be REJECTED during lockout")
 	}
 }

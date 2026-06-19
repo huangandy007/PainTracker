@@ -119,6 +119,37 @@ func (s *Store) GetLockTimeout() (int, error) {
 	return strconv.Atoi(val)
 }
 
+// IncrementAttempts atomically increments the brute-force attempt counter.
+// Uses a single INSERT-ON-CONFLICT-UPDATE to avoid read-modify-write races.
+// If the count reaches maxAttempts (5), locked_until is set to now+60s.
+// Returns (newCount, lockedAt) — lockedAt is zero time if lock not triggered.
+func (s *Store) IncrementAttempts() (count int, lockedAt time.Time, err error) {
+	// Atomically increment (or insert if first time).
+	_, err = s.db.Conn.Exec(
+		`INSERT INTO auth (key, value) VALUES (?, '1')
+		 ON CONFLICT(key) DO UPDATE SET value = CAST(value AS INTEGER) + 1`,
+		keyLockAttempts,
+	)
+	if err != nil {
+		return 0, time.Time{}, fmt.Errorf("increment attempts: %w", err)
+	}
+
+	// Read back the new count.
+	var countStr string
+	err = s.db.Conn.QueryRow("SELECT value FROM auth WHERE key = ?", keyLockAttempts).Scan(&countStr)
+	if err != nil {
+		return 0, time.Time{}, fmt.Errorf("read attempts: %w", err)
+	}
+	count, _ = strconv.Atoi(countStr)
+
+	if count >= 5 {
+		lockedAt = time.Now().Add(60 * time.Second)
+		s.setKV(keyLockedUntil, strconv.FormatInt(lockedAt.Unix(), 10))
+	}
+
+	return count, lockedAt, nil
+}
+
 // ── Session state ──
 
 // IsSessionActive returns true if the current session is unlocked.

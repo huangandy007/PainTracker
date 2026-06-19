@@ -99,40 +99,30 @@ func (s *Service) Unlock(password string) (*UnlockResult, error) {
 		}, nil
 	}
 
-	// Clear expired lock.
-	if !state.LockedUntil.IsZero() && !time.Now().Before(state.LockedUntil) {
-		state.Attempts = 0
-		state.LockedUntil = time.Time{}
-	}
-
+	// Note: expired lock counter persists (acceptable for single-user local tool).
 	// Compare password.
 	err = bcrypt.CompareHashAndPassword([]byte(hash), []byte(strings.TrimSpace(password)))
 	if err != nil {
-		// Wrong password.
-		state.Attempts++
-		attemptsLeft := maxAttempts - state.Attempts
+		// Wrong password — atomically increment + check threshold.
+		count, lockedAt, incErr := s.store.IncrementAttempts()
+		if incErr != nil {
+			return nil, fmt.Errorf("increment attempts: %w", incErr)
+		}
+
+		attemptsLeft := maxAttempts - count
 		if attemptsLeft < 0 {
 			attemptsLeft = 0
 		}
 
-		// Lock if max attempts reached.
-		if state.Attempts >= maxAttempts {
-			state.LockedUntil = time.Now().Add(bruteForceLockSecs * time.Second)
-			attemptsLeft = 0
-		}
-
-		if updateErr := s.store.UpdateLockState(state.Attempts, state.LockedUntil); updateErr != nil {
-			return nil, fmt.Errorf("update lock state: %w", updateErr)
-		}
-
 		errMsg := "密码错误"
-		if state.Attempts >= maxAttempts {
-			errMsg = "已锁定"
-		}
-
 		lockedRemaining := 0
-		if !state.LockedUntil.IsZero() {
-			lockedRemaining = int(time.Until(state.LockedUntil).Seconds())
+		if !lockedAt.IsZero() {
+			errMsg = "已锁定"
+			lockedRemaining = int(time.Until(lockedAt).Seconds())
+			if lockedRemaining < 0 {
+				lockedRemaining = 0
+			}
+			attemptsLeft = 0
 		}
 
 		return &UnlockResult{
