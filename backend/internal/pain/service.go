@@ -167,3 +167,37 @@ func (s *Service) Search(query string) ([]SearchResult, error) {
 	}
 	return s.store.Search(q)
 }
+
+// ── F5: Partial Update ──
+
+// UpdatePain validates and applies a partial update.
+func (s *Service) UpdatePain(id string, patch *PatchPainRequest) error {
+	if patch.Title != nil {
+		t := strings.TrimSpace(*patch.Title)
+		if t == "" {
+			return ErrTitleRequired
+		}
+		if len([]rune(t)) > maxTitleLen {
+			return ErrTitleTooLong
+		}
+	}
+	if patch.Description != nil && len([]rune(*patch.Description)) > maxDescriptionLen {
+		return ErrDescriptionTooLong
+	}
+	if patch.Severity != nil && !validSeverity(*patch.Severity) {
+		return errors.New("无效的严重度")
+	}
+	if patch.Urgency != nil && !validUrgency(*patch.Urgency) {
+		return errors.New("无效的紧迫度")
+	}
+	if patch.Status != nil && !validStatuses[*patch.Status] {
+		return ErrInvalidStatus
+	}
+	return s.store.UpdatePain(id, patch)
+}
+
+var validSeverityMap = map[string]bool{"low": true, "medium": true, "high": true, "critical": true}
+var validUrgencyMap = map[string]bool{"this_week": true, "this_month": true, "this_quarter": true, "next_year": true}
+
+func validSeverity(s string) bool { return validSeverityMap[s] }
+func validUrgency(s string) bool  { return validUrgencyMap[s] }

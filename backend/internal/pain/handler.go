@@ -76,24 +76,46 @@ func (h *Handler) GetByID(c echo.Context) error {
 }
 
 // UpdateStatus handles PATCH /api/pains/:id — partially update a pain point.
+// F3 sends {status}; F5 sends full PatchPainRequest.
 func (h *Handler) UpdateStatus(c echo.Context) error {
 	id := c.Param("id")
-	var body struct {
-		Status string `json:"status"`
-	}
-	if err := c.Bind(&body); err != nil {
+	var patch PatchPainRequest
+	if err := c.Bind(&patch); err != nil {
 		return c.JSON(http.StatusBadRequest, map[string]string{"error": "请求格式错误"})
 	}
-	if err := h.svc.UpdateStatus(id, body.Status); err != nil {
+
+	// If only status is provided (F3 drag), use simple path.
+	if patch.Status != nil && patch.Title == nil && patch.Department == nil {
+		if err := h.svc.UpdateStatus(id, *patch.Status); err != nil {
+			status := http.StatusInternalServerError
+			if errors.Is(err, ErrInvalidStatus) {
+				status = http.StatusBadRequest
+			} else if errors.Is(err, ErrPainNotFound) {
+				status = http.StatusNotFound
+			}
+			return c.JSON(status, map[string]string{"error": err.Error()})
+		}
+		return c.JSON(http.StatusOK, map[string]string{"status": *patch.Status})
+	}
+
+	// Full partial update (F5).
+	if err := h.svc.UpdatePain(id, &patch); err != nil {
 		status := http.StatusInternalServerError
-		if errors.Is(err, ErrInvalidStatus) {
+		if errors.Is(err, ErrTitleRequired) || errors.Is(err, ErrTitleTooLong) ||
+			errors.Is(err, ErrDescriptionTooLong) || errors.Is(err, ErrInvalidStatus) {
 			status = http.StatusBadRequest
 		} else if errors.Is(err, ErrPainNotFound) {
 			status = http.StatusNotFound
 		}
 		return c.JSON(status, map[string]string{"error": err.Error()})
 	}
-	return c.JSON(http.StatusOK, map[string]string{"status": body.Status})
+
+	// Return updated pain.
+	p, _ := h.svc.GetByID(id)
+	if p != nil {
+		return c.JSON(http.StatusOK, p)
+	}
+	return c.JSON(http.StatusOK, map[string]string{"id": id})
 }
 
 // Search handles GET /api/pains/search?q= — full-text search.

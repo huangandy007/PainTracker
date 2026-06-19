@@ -51,3 +51,21 @@ type CreatePainResponse struct {
 type TodayCountResponse struct {
 	Count int `json:"count"`
 }
+
+// ── F5: Patch (partial update) ──
+
+// PatchPainRequest is a partial update request. All fields are optional pointers
+// to distinguish "not provided" (nil) from "intentionally set to zero/empty".
+type PatchPainRequest struct {
+	Title       *string   `json:"title,omitempty"`
+	Description *string   `json:"description,omitempty"`
+	Department  *string   `json:"department,omitempty"`
+	Severity    *string   `json:"severity,omitempty"`
+	Urgency     *string   `json:"urgency,omitempty"`
+	ImpactScope *int      `json:"impact_scope,omitempty"`
+	Impact      *int      `json:"impact,omitempty"`     // ICE - I
+	Confidence  *int      `json:"confidence,omitempty"`  // ICE - C
+	Ease        *int      `json:"ease,omitempty"`        // ICE - E
+	Tags        *[]string `json:"tags,omitempty"`
+	Status      *string   `json:"status,omitempty"`      // F3 drag
+}

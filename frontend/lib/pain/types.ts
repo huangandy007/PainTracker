@@ -62,6 +62,24 @@ export interface SearchResult {
   rank: number;
 }
 
+// ── F5: Patch (partial update) ──
+
+export interface PatchPainRequest {
+  title?: string;
+  description?: string;
+  department?: string;
+  severity?: string;
+  urgency?: string;
+  impact_scope?: number;
+  impact?: number;     // ICE - I
+  confidence?: number;  // ICE - C
+  ease?: number;        // ICE - E
+  tags?: string[];
+  status?: string;
+}
+
+export type SaveState = "saved" | "saving" | "error";
+
 // ── Draft types ──
 
 export interface QuickCaptureDraft {

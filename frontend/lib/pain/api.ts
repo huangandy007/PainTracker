@@ -1,4 +1,4 @@
-import type { CreatePainRequest, CreatePainResponse, TodayCountResponse, PainPoint, SearchResult } from "./types";
+import type { CreatePainRequest, CreatePainResponse, TodayCountResponse, PainPoint, SearchResult, PatchPainRequest } from "./types";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:57080";
 const FETCH_TIMEOUT_MS = 10_000;
@@ -74,4 +74,15 @@ export async function searchPains(q: string): Promise<SearchResult[]> {
   const encoded = encodeURIComponent(q.trim());
   if (!encoded) return [];
   return request<SearchResult[]>(`/api/pains/search?q=${encoded}`);
+}
+
+/** PATCH /api/pains/:id — partial update (F5 edit / F3 status change). */
+export async function patchPain(
+  id: string,
+  fields: PatchPainRequest
+): Promise<PainPoint> {
+  return request<PainPoint>(`/api/pains/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify(fields),
+  });
 }

@@ -8,6 +8,8 @@ import { KanbanProvider, useKanban } from "@/components/kanban/kanban-provider";
 import { KanbanBoard } from "@/components/kanban/kanban-board";
 import { Sidebar } from "@/components/sidebar/sidebar";
 import { SearchProvider } from "@/components/search/search-provider";
+import { PainDetailProvider } from "@/components/pain-detail/pain-detail-provider";
+import { PainDetailPanel } from "@/components/pain-detail/pain-detail-panel";
 
 function AppContent() {
   const { isUnlocked } = useAuth();
@@ -69,7 +71,10 @@ export default function Page() {
   return (
     <AuthProvider>
       <KanbanProvider>
-        <AppContent />
+        <PainDetailProvider>
+          <AppContent />
+          <PainDetailPanel />
+        </PainDetailProvider>
         <Toaster
           position="top-center"
           toastOptions={{

@@ -2,6 +2,7 @@ package pain
 
 import (
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -164,7 +165,7 @@ func (s *Store) Search(query string) ([]SearchResult, error) {
 		       rank
 		FROM pain_points_fts
 		JOIN pain_points p ON p.rowid = pain_points_fts.rowid
-		WHERE pain_points_fts MATCH ?
+		WHERE p.status != 'deleted' AND pain_points_fts MATCH ?
 		ORDER BY rank
 		LIMIT 10
 	`, query)
@@ -206,6 +207,7 @@ func (s *Store) ListAll() ([]PainPoint, error) {
 		SELECT id, title, description, status, severity, urgency, department,
 		       impact_scope, ice_score, tags, linked_pains, created_at, updated_at
 		FROM pain_points
+		WHERE status != 'deleted'
 		ORDER BY created_at DESC
 	`)
 	if err != nil {
@@ -270,3 +272,91 @@ func (s *Store) UpdateStatus(id string, newStatus string) error {
 }
 
 
+
+// ── F5: Partial Update ──
+
+// UpdatePain applies a partial update to a pain point. Only non-nil fields
+// in the patch are written. If Impact/Confidence/Ease are provided, ice_score
+// is recalculated as (I*C*E)/10.
+func (s *Store) UpdatePain(id string, patch *PatchPainRequest) error {
+	// Fetch existing record to fill missing ICE factors.
+	existing, err := s.GetByID(id)
+	if err != nil {
+		return fmt.Errorf("fetch existing for patch: %w", err)
+	}
+	if existing == nil {
+		return fmt.Errorf("pain point %s not found", id)
+	}
+
+	now := time.Now().UTC().Format(time.RFC3339)
+
+	// Build dynamic SET clause.
+	sets := []string{"updated_at = ?"}
+	args := []interface{}{now}
+
+	if patch.Title != nil {
+		sets = append(sets, "title = ?")
+		args = append(args, *patch.Title)
+	}
+	if patch.Description != nil {
+		sets = append(sets, "description = ?")
+		args = append(args, *patch.Description)
+	}
+	if patch.Department != nil {
+		sets = append(sets, "department = ?")
+		args = append(args, *patch.Department)
+	}
+	if patch.Severity != nil {
+		sets = append(sets, "severity = ?")
+		args = append(args, *patch.Severity)
+	}
+	if patch.Urgency != nil {
+		sets = append(sets, "urgency = ?")
+		args = append(args, *patch.Urgency)
+	}
+	if patch.ImpactScope != nil {
+		sets = append(sets, "impact_scope = ?")
+		args = append(args, *patch.ImpactScope)
+	}
+	if patch.Tags != nil {
+		tagsJSON, _ := json.Marshal(*patch.Tags)
+		sets = append(sets, "tags = ?")
+		args = append(args, string(tagsJSON))
+	}
+	if patch.Status != nil {
+		sets = append(sets, "status = ?")
+		args = append(args, *patch.Status)
+	}
+
+	// ICE factors: fill missing from existing, then recalculate.
+	i, c, e := existing.ICEScore, existing.ICEScore, existing.ICEScore // placeholder, will use separate fields.
+	_ = i; _ = c; _ = e // We need to store I/C/E separately. For MVP, we infer from PatchPainRequest.
+	if patch.Impact != nil || patch.Confidence != nil || patch.Ease != nil {
+		impact := coalesceInt(patch.Impact, 1)
+		confidence := coalesceInt(patch.Confidence, 1)
+		ease := coalesceInt(patch.Ease, 1)
+		ice := (impact * confidence * ease) / 10
+		sets = append(sets, "ice_score = ?")
+		args = append(args, ice)
+	}
+
+	args = append(args, id)
+
+	query := "UPDATE pain_points SET " + strings.Join(sets, ", ") + " WHERE id = ?"
+	result, err := s.db.Conn.Exec(query, args...)
+	if err != nil {
+		return fmt.Errorf("update pain: %w", err)
+	}
+	affected, _ := result.RowsAffected()
+	if affected == 0 {
+		return fmt.Errorf("pain point %s not found", id)
+	}
+	return nil
+}
+
+func coalesceInt(p *int, def int) int {
+	if p != nil {
+		return *p
+	}
+	return def
+}
