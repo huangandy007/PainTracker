@@ -77,25 +77,22 @@ export function KanbanProvider({ children }: { children: ReactNode }) {
       fetchPains()
         .then((serverPains) => {
           setPainPoints((local) => {
-            // Compare by updated_at: server wins on conflict.
             const serverMap = new Map(serverPains.map((p) => [p.id, p]));
-            const localMap = new Map(local.map((p) => [p.id, p]));
 
-            // Merge: server additions + updates, keep local-only (optimistic).
+            // Merge: server always provides the base; keep local-only items.
             const merged = serverPains.slice();
             for (const lp of local) {
-              const sp = serverMap.get(lp.id);
-              if (!sp && lp.id.startsWith("pt-")) {
-                // Locally created but not yet on server (shouldn't happen with instant save).
-                // Keep it.
-                if (!localMap.has(lp.id)) merged.push(lp);
+              if (!serverMap.has(lp.id)) {
+                merged.push(lp);
               }
             }
             return merged;
           });
         })
-        .catch(() => {
-          // Silent fail on sync errors.
+        .catch((err) => {
+          if (process.env.NODE_ENV === "development") {
+            console.warn("[KanbanProvider] Background sync failed:", err);
+          }
         });
     }, 30_000);
 
@@ -124,29 +121,24 @@ export function KanbanProvider({ children }: { children: ReactNode }) {
     return groups;
   }, [painPoints]);
 
-  // ── Optimistic move ──
+  // ── Optimistic move (stable ref to avoid cascading re-renders) ──
+  const painPointsRef = useRef(painPoints);
+  painPointsRef.current = painPoints;
+
   const movePain = useCallback(
     async (painId: string, newStatus: string) => {
-      // Snapshot for rollback.
-      const snap = [...painPoints];
-
-      // Optimistic update.
+      const snap = [...painPointsRef.current];
       setPainPoints((prev) =>
         prev.map((p) => (p.id === painId ? { ...p, status: newStatus } : p))
       );
-
       try {
-        const resp = await updatePainStatus(painId, newStatus);
-        if (resp.error) {
-          throw new Error(resp.error);
-        }
+        await updatePainStatus(painId, newStatus);
       } catch {
-        // Rollback.
         setPainPoints(snap);
         toast.error("状态更新失败，请重试");
       }
     },
-    [painPoints]
+    [] // stable — uses ref for snapshot
   );
 
   // ── F2 integration: handle pain created ──

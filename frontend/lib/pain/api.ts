@@ -1,27 +1,40 @@
 import type { CreatePainRequest, CreatePainResponse, TodayCountResponse, PainPoint } from "./types";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:57080";
+const FETCH_TIMEOUT_MS = 10_000;
 
 async function request<T>(
   path: string,
   options?: RequestInit
 ): Promise<T> {
-  const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { "Content-Type": "application/json" },
-    ...options,
-  });
-  const data = await res.json();
-  if (!res.ok) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
+  try {
+    const res = await fetch(`${BASE_URL}${path}`, {
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
+      ...options,
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      const err = data as { error?: string };
+      throw new Error(err.error ?? `请求失败 (${res.status})`);
+    }
+
     return data as T;
+  } finally {
+    clearTimeout(timeout);
   }
-  return data as T;
 }
 
 /** POST /api/pains — create a new pain point. */
 export async function createPain(
   req: CreatePainRequest
-): Promise<CreatePainResponse & { error?: string }> {
-  return request<CreatePainResponse & { error?: string }>("/api/pains", {
+): Promise<CreatePainResponse> {
+  return request<CreatePainResponse>("/api/pains", {
     method: "POST",
     body: JSON.stringify(req),
   });
@@ -38,16 +51,16 @@ export async function fetchPains(): Promise<PainPoint[]> {
 }
 
 /** GET /api/pains/:id — fetch a single pain point. */
-export async function getPain(id: string): Promise<PainPoint & { error?: string }> {
-  return request<PainPoint & { error?: string }>(`/api/pains/${encodeURIComponent(id)}`);
+export async function getPain(id: string): Promise<PainPoint> {
+  return request<PainPoint>(`/api/pains/${encodeURIComponent(id)}`);
 }
 
 /** PATCH /api/pains/:id — update a pain point (status only for F3). */
 export async function updatePainStatus(
   id: string,
   status: string
-): Promise<{ status?: string; error?: string }> {
-  return request<{ status?: string; error?: string }>(
+): Promise<{ status?: string }> {
+  return request<{ status?: string }>(
     `/api/pains/${encodeURIComponent(id)}`,
     {
       method: "PATCH",

@@ -12,8 +12,8 @@ interface KanbanCardProps {
 
 const SEVERITY_COLORS: Record<string, string> = {
   critical: "var(--color-error)",
-  high:     "#f97316", // orange (not in DESIGN.md — fallback)
-  medium:   "#e8b94a", // brand-ochre
+  high:     "var(--color-brand-ochre)", // DESIGN.md brand-ochre
+  medium:   "var(--color-brand-peach)", // DESIGN.md brand-peach
   low:      "var(--color-outline-variant)",
 };
 

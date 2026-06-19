@@ -124,7 +124,7 @@ export function QuickCaptureProvider({ children }: { children: ReactNode }) {
         const id = generateId();
         const now = new Date().toISOString();
 
-        const resp = await createPain({
+        await createPain({
           id,
           title,
           description,
@@ -140,18 +140,12 @@ export function QuickCaptureProvider({ children }: { children: ReactNode }) {
           updatedAt: now,
         });
 
-        if (resp.error) {
-          // If backend returns error (e.g. ID conflict), show it and keep editor open.
-          throw new Error(resp.error);
-        }
-
         setLastCreatedPainId(id);
         clearDraft("quick-capture");
         setIsOpen(false);
         modalContentRef.current = { title: "", description: "" };
-      } catch (err) {
-        // Re-throw to let the modal handle it (or show toast).
-        throw err;
+      } catch {
+        throw new Error("保存失败，请重试");
       }
     },
     []

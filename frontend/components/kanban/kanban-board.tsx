@@ -51,7 +51,7 @@ export function KanbanBoard({
       const { active, over } = event;
       if (!over) return; // dropped outside → bounce back
 
-      const painId = active.id as string;
+      const painId = typeof active.id === "string" ? active.id : String(active.id);
       const pain = active.data.current?.pain as PainPoint | undefined;
       if (!pain) return;
 
@@ -68,6 +68,10 @@ export function KanbanBoard({
     [onMovePain]
   );
 
+  const handleDragCancel = useCallback(() => {
+    setActivePain(null);
+  }, []);
+
   // Check if all columns are empty.
   const totalCards = Object.values(groupedPains).reduce(
     (sum, cards) => sum + cards.length,
@@ -79,6 +83,7 @@ export function KanbanBoard({
       sensors={sensors}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
     >
       <div className="flex gap-4 overflow-x-auto h-full pb-4">
         {COLUMNS.map((col, idx) => (
