@@ -1,0 +1,74 @@
+package main
+
+import (
+	"fmt"
+	"log"
+	"os"
+
+	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v4/middleware"
+
+	"paintracker/internal/auth"
+	"paintracker/internal/db"
+	authmw "paintracker/internal/middleware"
+)
+
+func main() {
+	// Resolve DB path from environment or default.
+	dbPath := os.Getenv("DB_PATH")
+	if dbPath == "" {
+		dbPath = "data/paintracker.db"
+	}
+
+	// Open SQLite (auto-creates file + tables).
+	database, err := db.Open(dbPath)
+	if err != nil {
+		log.Fatalf("failed to open database: %v", err)
+	}
+	defer database.Close()
+
+	// Wire auth dependencies.
+	authStore := auth.NewStore(database)
+	authSvc := auth.NewService(authStore)
+	authHandler := auth.NewHandler(authSvc)
+
+	// Create Echo instance.
+	e := echo.New()
+
+	// Middleware stack.
+	e.Use(middleware.Logger())
+	e.Use(middleware.Recover())
+	e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
+		AllowOrigins: []string{"http://localhost:3000", "http://127.0.0.1:3000"},
+		AllowMethods: []string{"GET", "POST", "PATCH", "DELETE", "OPTIONS"},
+		AllowHeaders: []string{"Content-Type", "Authorization"},
+	}))
+
+	// Health check (no auth required).
+	e.GET("/api/health", func(c echo.Context) error {
+		return c.JSON(200, map[string]string{"status": "ok"})
+	})
+
+	// Auth routes (no middleware — these are the unlock endpoints).
+	authGroup := e.Group("/api/auth")
+	authHandler.RegisterRoutes(authGroup)
+
+	// Protected routes (require unlocked session).
+	protected := e.Group("/api")
+	protected.Use(authmw.RequireUnlock(authSvc))
+	// Future endpoints (F2-F5) will be registered on this group.
+	protected.GET("/protected-test", func(c echo.Context) error {
+		return c.JSON(200, map[string]string{"message": "已解锁"})
+	})
+
+	// Start server.
+	port := os.Getenv("BACKEND_PORT")
+	if port == "" {
+		port = "57080"
+	}
+	addr := fmt.Sprintf(":%s", port)
+	log.Printf("painTracker API starting on %s", addr)
+	if err := e.Start(addr); err != nil {
+		log.Fatalf("server error: %v", err)
+	}
+}

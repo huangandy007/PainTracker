@@ -1,0 +1,57 @@
+package db
+
+import (
+	"database/sql"
+	"fmt"
+	"os"
+	"path/filepath"
+
+	_ "modernc.org/sqlite"
+)
+
+// DB wraps the SQLite connection.
+type DB struct {
+	Conn *sql.DB
+}
+
+// Open opens (or creates) the SQLite database at dbPath and runs auto-migration.
+// It ensures the parent directory exists.
+func Open(dbPath string) (*DB, error) {
+	dir := filepath.Dir(dbPath)
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		return nil, fmt.Errorf("create data dir: %w", err)
+	}
+
+	conn, err := sql.Open("sqlite", dbPath+"?_journal_mode=WAL&_busy_timeout=5000")
+	if err != nil {
+		return nil, fmt.Errorf("open sqlite: %w", err)
+	}
+
+	if err := conn.Ping(); err != nil {
+		return nil, fmt.Errorf("ping sqlite: %w", err)
+	}
+
+	db := &DB{Conn: conn}
+	if err := db.migrate(); err != nil {
+		return nil, fmt.Errorf("migrate: %w", err)
+	}
+
+	return db, nil
+}
+
+// migrate creates tables if they don't exist.
+func (db *DB) migrate() error {
+	query := `
+	CREATE TABLE IF NOT EXISTS auth (
+		key   TEXT PRIMARY KEY,
+		value TEXT NOT NULL
+	);
+	`
+	_, err := db.Conn.Exec(query)
+	return err
+}
+
+// Close closes the database connection.
+func (db *DB) Close() error {
+	return db.Conn.Close()
+}

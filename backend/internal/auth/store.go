@@ -1,0 +1,170 @@
+package auth
+
+import (
+	"database/sql"
+	"fmt"
+	"strconv"
+	"time"
+
+	"paintracker/internal/db"
+)
+
+// Store provides persistence for auth data using the key-value auth table.
+type Store struct {
+	db *db.DB
+}
+
+// NewStore creates a new auth Store.
+func NewStore(database *db.DB) *Store {
+	return &Store{db: database}
+}
+
+// ── Password hash ──
+
+// GetPasswordHash returns the stored bcrypt password hash.
+// Returns empty string if no password has been set.
+func (s *Store) GetPasswordHash() (string, error) {
+	return s.getKV(keyPasswordHash)
+}
+
+// SetPasswordHash stores the bcrypt hash and lock timeout.
+func (s *Store) SetPasswordHash(hash string, lockTimeout int) error {
+	tx, err := s.db.Conn.Begin()
+	if err != nil {
+		return fmt.Errorf("begin tx: %w", err)
+	}
+	defer tx.Rollback()
+
+	if err := s.setKVTx(tx, keyPasswordHash, hash); err != nil {
+		return err
+	}
+	if err := s.setKVTx(tx, keyLockTimeout, strconv.Itoa(lockTimeout)); err != nil {
+		return err
+	}
+	// Reset lock state on new password.
+	if err := s.setKVTx(tx, keyLockAttempts, "0"); err != nil {
+		return err
+	}
+	if err := s.setKVTx(tx, keyLockedUntil, ""); err != nil {
+		return err
+	}
+
+	return tx.Commit()
+}
+
+// ── Lock state ──
+
+// LockState holds the brute-force lock state.
+type LockState struct {
+	Attempts    int
+	LockedUntil time.Time // zero time if not locked
+}
+
+// GetLockState returns the current lock state.
+func (s *Store) GetLockState() (*LockState, error) {
+	attemptsStr, err := s.getKV(keyLockAttempts)
+	if err != nil {
+		return nil, err
+	}
+	lockedUntilStr, err := s.getKV(keyLockedUntil)
+	if err != nil {
+		return nil, err
+	}
+
+	state := &LockState{}
+	if attemptsStr != "" {
+		state.Attempts, _ = strconv.Atoi(attemptsStr)
+	}
+	if lockedUntilStr != "" {
+		unix, _ := strconv.ParseInt(lockedUntilStr, 10, 64)
+		state.LockedUntil = time.Unix(unix, 0)
+	}
+	return state, nil
+}
+
+// UpdateLockState writes the lock state to the database.
+func (s *Store) UpdateLockState(attempts int, lockedUntil time.Time) error {
+	tx, err := s.db.Conn.Begin()
+	if err != nil {
+		return fmt.Errorf("begin tx: %w", err)
+	}
+	defer tx.Rollback()
+
+	if err := s.setKVTx(tx, keyLockAttempts, strconv.Itoa(attempts)); err != nil {
+		return err
+	}
+	lockedUntilStr := ""
+	if !lockedUntil.IsZero() {
+		lockedUntilStr = strconv.FormatInt(lockedUntil.Unix(), 10)
+	}
+	if err := s.setKVTx(tx, keyLockedUntil, lockedUntilStr); err != nil {
+		return err
+	}
+
+	return tx.Commit()
+}
+
+// GetLockTimeout returns the configured auto-lock timeout in minutes.
+func (s *Store) GetLockTimeout() (int, error) {
+	val, err := s.getKV(keyLockTimeout)
+	if err != nil {
+		return 0, err
+	}
+	if val == "" {
+		return 5, nil // default 5 minutes
+	}
+	return strconv.Atoi(val)
+}
+
+// ── Session state ──
+
+// IsSessionActive returns true if the current session is unlocked.
+func (s *Store) IsSessionActive() (bool, error) {
+	val, err := s.getKV(keySessionActive)
+	if err != nil {
+		return false, err
+	}
+	return val == "1", nil
+}
+
+// SetSessionActive sets the session unlocked state.
+func (s *Store) SetSessionActive(active bool) error {
+	val := "0"
+	if active {
+		val = "1"
+	}
+	return s.setKV(keySessionActive, val)
+}
+
+// ── Key-value helpers ──
+
+func (s *Store) getKV(key string) (string, error) {
+	var val sql.NullString
+	err := s.db.Conn.QueryRow("SELECT value FROM auth WHERE key = ?", key).Scan(&val)
+	if err == sql.ErrNoRows {
+		return "", nil
+	}
+	if err != nil {
+		return "", fmt.Errorf("get %s: %w", key, err)
+	}
+	if !val.Valid {
+		return "", nil
+	}
+	return val.String, nil
+}
+
+func (s *Store) setKV(key, value string) error {
+	_, err := s.db.Conn.Exec(
+		"INSERT INTO auth (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+		key, value,
+	)
+	return err
+}
+
+func (s *Store) setKVTx(tx *sql.Tx, key, value string) error {
+	_, err := tx.Exec(
+		"INSERT INTO auth (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+		key, value,
+	)
+	return err
+}
