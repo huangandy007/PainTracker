@@ -61,9 +61,9 @@ export function KanbanCard({ pain, isSelected = false, onClick }: KanbanCardProp
       style={{
         ...style,
         backgroundColor: "var(--color-surface-container-low)",
-        border: isSelected
-          ? "2px solid var(--color-brand-peach)"
-          : "1px solid var(--color-outline-variant)",
+        borderTop: isSelected ? "2px solid var(--color-brand-peach)" : "1px solid var(--color-outline-variant)",
+        borderRight: isSelected ? "2px solid var(--color-brand-peach)" : "1px solid var(--color-outline-variant)",
+        borderBottom: isSelected ? "2px solid var(--color-brand-peach)" : "1px solid var(--color-outline-variant)",
         borderLeft: `4px solid ${severityColor}`,
         touchAction: "none",
       }}
