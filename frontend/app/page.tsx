@@ -18,20 +18,14 @@ function AppContent() {
     >
       <div className="text-center space-y-4">
         <h1
-          style={{
-            fontSize: "var(--font-size-display-sm)",
-            lineHeight: "var(--line-height-display-sm)",
-            fontWeight: "var(--font-weight-display-sm)",
-            color: "var(--color-primary)",
-          }}
+          className="text-3xl font-medium tracking-tight"
+          style={{ color: "var(--color-primary)" }}
         >
           PainTracker
         </h1>
         <p
-          style={{
-            fontSize: "var(--font-size-body-md)",
-            color: "var(--color-on-surface-variant)",
-          }}
+          className="text-base leading-relaxed"
+          style={{ color: "var(--color-on-surface-variant)" }}
         >
           已解锁 · 六列看板将在 F3 实现
         </p>

@@ -44,7 +44,6 @@ export function PasswordSetup({ onSetupComplete }: PasswordSetupProps) {
   const handleSubmit = async () => {
     setError("");
 
-    // Client-side validation.
     if (trimmedPassword.length < 4) {
       setError("密码至少 4 位");
       return;
@@ -85,23 +84,14 @@ export function PasswordSetup({ onSetupComplete }: PasswordSetupProps) {
       {/* Header */}
       <div className="mb-8">
         <h2
-          className="mb-2"
-          style={{
-            fontSize: "var(--font-size-title-lg)",
-            lineHeight: "var(--line-height-title-lg)",
-            fontWeight: "var(--font-weight-title-lg)",
-            letterSpacing: "var(--letter-spacing-title-lg)",
-            color: "var(--color-primary)",
-          }}
+          className="mb-2 text-2xl font-semibold tracking-tight"
+          style={{ color: "var(--color-primary)" }}
         >
           设置密码
         </h2>
         <p
-          style={{
-            fontSize: "var(--font-size-body-md)",
-            lineHeight: "var(--line-height-body-md)",
-            color: "var(--color-on-surface-variant)",
-          }}
+          className="text-base leading-relaxed"
+          style={{ color: "var(--color-on-surface-variant)" }}
         >
           首次使用，请为您的痛点数据创建一个访问密码
         </p>
@@ -118,13 +108,8 @@ export function PasswordSetup({ onSetupComplete }: PasswordSetupProps) {
         {/* Password field */}
         <div className="space-y-2">
           <label
-            className="block uppercase tracking-wider"
-            style={{
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              letterSpacing: "0.125em",
-              color: "var(--color-on-surface-variant)",
-            }}
+            className="block text-xs font-semibold uppercase tracking-widest"
+            style={{ color: "var(--color-on-surface-variant)" }}
           >
             密码
           </label>
@@ -158,13 +143,8 @@ export function PasswordSetup({ onSetupComplete }: PasswordSetupProps) {
         {/* Confirm password field */}
         <div className="space-y-2">
           <label
-            className="block uppercase tracking-wider"
-            style={{
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              letterSpacing: "0.125em",
-              color: "var(--color-on-surface-variant)",
-            }}
+            className="block text-xs font-semibold uppercase tracking-widest"
+            style={{ color: "var(--color-on-surface-variant)" }}
           >
             确认密码
           </label>
@@ -198,13 +178,8 @@ export function PasswordSetup({ onSetupComplete }: PasswordSetupProps) {
         {/* Lock timeout selector */}
         <div className="space-y-2">
           <label
-            className="block uppercase tracking-wider"
-            style={{
-              fontSize: "0.75rem",
-              fontWeight: 600,
-              letterSpacing: "0.125em",
-              color: "var(--color-on-surface-variant)",
-            }}
+            className="block text-xs font-semibold uppercase tracking-widest"
+            style={{ color: "var(--color-on-surface-variant)" }}
           >
             自动锁定时间
           </label>
@@ -242,9 +217,7 @@ export function PasswordSetup({ onSetupComplete }: PasswordSetupProps) {
         {/* Security info badge */}
         <div
           className="flex items-center gap-2 p-2 rounded-lg"
-          style={{
-            backgroundColor: "var(--color-surface-container)",
-          }}
+          style={{ backgroundColor: "var(--color-surface-container)" }}
         >
           <ShieldCheck
             className="h-4 w-4 flex-shrink-0"

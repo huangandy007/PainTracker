@@ -137,21 +137,17 @@ export function LockScreen() {
             </div>
             <div className="max-w-md">
               <h1
-                className="mb-2"
+                className="mb-2 text-3xl font-medium tracking-tight"
                 style={{
-                  fontSize: "var(--font-size-display-sm)",
-                  lineHeight: "var(--line-height-display-sm)",
-                  fontWeight: "var(--font-weight-display-sm)",
-                  letterSpacing: "var(--letter-spacing-display-sm)",
+                  fontSize: "var(--design-font-display-sm)",
                   color: "var(--color-primary)",
                 }}
               >
                 PainTracker
               </h1>
               <p
+                className="text-base leading-relaxed"
                 style={{
-                  fontSize: "var(--font-size-body-md)",
-                  lineHeight: "var(--line-height-body-md)",
                   color: "var(--color-on-surface-variant)",
                 }}
               >

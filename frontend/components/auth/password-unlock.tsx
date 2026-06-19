@@ -104,23 +104,14 @@ export function PasswordUnlock({ onUnlock }: PasswordUnlockProps) {
       {/* Header */}
       <div className="mb-8">
         <h2
-          className="mb-2"
-          style={{
-            fontSize: "var(--font-size-title-lg)",
-            lineHeight: "var(--line-height-title-lg)",
-            fontWeight: "var(--font-weight-title-lg)",
-            letterSpacing: "var(--letter-spacing-title-lg)",
-            color: "var(--color-primary)",
-          }}
+          className="mb-2 text-2xl font-semibold tracking-tight"
+          style={{ color: "var(--color-primary)" }}
         >
           欢迎回来
         </h2>
         <p
-          style={{
-            fontSize: "var(--font-size-body-md)",
-            lineHeight: "var(--line-height-body-md)",
-            color: "var(--color-on-surface-variant)",
-          }}
+          className="text-base leading-relaxed"
+          style={{ color: "var(--color-on-surface-variant)" }}
         >
           请输入密码解锁您的痛点管理面板
         </p>
