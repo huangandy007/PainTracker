@@ -14,7 +14,6 @@ export function Sidebar() {
   const { isUnlocked } = useAuth();
   const { openEditor } = useQuickCapture();
   const [collapsed, setCollapsed] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const [mounted, setMounted] = useState(false);
 
   // Load collapse preference from localStorage.
@@ -86,7 +85,7 @@ export function Sidebar() {
           <div className="my-2 border-t" style={{ borderColor: "var(--color-outline-variant)" }} />
 
           {/* F4 Search box */}
-          <SidebarSearchBox value={searchQuery} onChange={setSearchQuery} />
+          <SidebarSearchBox />
 
           {/* Navigation */}
           <nav className="flex flex-col gap-1 flex-grow mt-2">

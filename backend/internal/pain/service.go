@@ -153,3 +153,17 @@ func parseJSONArray(raw string) []string {
 	}
 	return result
 }
+
+// ── F4 Search ──
+
+// Search validates and performs FTS5 full-text search.
+func (s *Service) Search(query string) ([]SearchResult, error) {
+	q := strings.TrimSpace(query)
+	if q == "" {
+		return []SearchResult{}, nil
+	}
+	if len([]rune(q)) > 200 {
+		q = string([]rune(q)[:200])
+	}
+	return s.store.Search(q)
+}

@@ -68,6 +68,23 @@ func (db *DB) migrate() error {
 		content='pain_points',
 		content_rowid='rowid'
 	);
+
+	-- FTS auto-sync triggers (plan §4.3)
+	CREATE TRIGGER IF NOT EXISTS pain_points_ai AFTER INSERT ON pain_points BEGIN
+		INSERT INTO pain_points_fts(rowid, title, description, tags)
+		VALUES (new.rowid, new.title, new.description, new.tags);
+	END;
+
+	CREATE TRIGGER IF NOT EXISTS pain_points_ad AFTER DELETE ON pain_points BEGIN
+		INSERT INTO pain_points_fts(pain_points_fts, rowid, title, description, tags)
+		VALUES ('delete', old.rowid, old.title, old.description, old.tags);
+	END;
+
+	CREATE TRIGGER IF NOT EXISTS pain_points_au AFTER UPDATE ON pain_points BEGIN
+		UPDATE pain_points_fts
+		SET title = new.title, description = new.description, tags = new.tags
+		WHERE rowid = old.rowid;
+	END;
 	`
 	_, err := db.Conn.Exec(query)
 	return err

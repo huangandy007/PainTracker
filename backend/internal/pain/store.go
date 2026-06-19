@@ -144,6 +144,55 @@ updated_at: "%s"
 	return os.WriteFile(path, []byte(content), 0644)
 }
 
+// ── F4 FTS5 Search ──
+
+// SearchResult is a pain point with snippet and rank from FTS5.
+type SearchResult struct {
+	PainPoint
+	Snippet string  `json:"snippet"`
+	Rank    float64 `json:"rank"`
+}
+
+// Search performs a full-text search via FTS5 and returns up to 10 results
+// ordered by relevance (bm25). Uses «» as snippet delimiters for safe frontend rendering.
+func (s *Store) Search(query string) ([]SearchResult, error) {
+	rows, err := s.db.Conn.Query(`
+		SELECT p.id, p.title, p.description, p.status, p.severity, p.urgency,
+		       p.department, p.impact_scope, p.ice_score, p.tags, p.linked_pains,
+		       p.created_at, p.updated_at,
+		       snippet(pain_points_fts, 4, '«', '»', '...', 40) AS snippet,
+		       rank
+		FROM pain_points_fts
+		JOIN pain_points p ON p.rowid = pain_points_fts.rowid
+		WHERE pain_points_fts MATCH ?
+		ORDER BY rank
+		LIMIT 10
+	`, query)
+	if err != nil {
+		return nil, fmt.Errorf("search fts5: %w", err)
+	}
+	defer rows.Close()
+
+	var results []SearchResult
+	for rows.Next() {
+		var r SearchResult
+		var tagsJSON, linkedJSON string
+		if err := rows.Scan(&r.ID, &r.Title, &r.Description, &r.Status,
+			&r.Severity, &r.Urgency, &r.Department, &r.ImpactScope, &r.ICEScore,
+			&tagsJSON, &linkedJSON, &r.CreatedAt, &r.UpdatedAt,
+			&r.Snippet, &r.Rank); err != nil {
+			return nil, fmt.Errorf("scan search result: %w", err)
+		}
+		r.Tags = parseJSONArray(tagsJSON)
+		r.LinkedPains = parseJSONArray(linkedJSON)
+		results = append(results, r)
+	}
+	if results == nil {
+		results = []SearchResult{}
+	}
+	return results, rows.Err()
+}
+
 // escapeYAML escapes double quotes in YAML string values.
 func escapeYAML(s string) string {
 	return strings.ReplaceAll(s, `"`, `\"`)

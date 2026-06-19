@@ -7,6 +7,7 @@ import { QuickCaptureProvider } from "@/components/quick-capture/quick-capture-p
 import { KanbanProvider, useKanban } from "@/components/kanban/kanban-provider";
 import { KanbanBoard } from "@/components/kanban/kanban-board";
 import { Sidebar } from "@/components/sidebar/sidebar";
+import { SearchProvider } from "@/components/search/search-provider";
 
 function AppContent() {
   const { isUnlocked } = useAuth();
@@ -34,6 +35,7 @@ function AppContent() {
   }
 
   return (
+    <SearchProvider>
     <div className="flex h-screen overflow-hidden" style={{ backgroundColor: "var(--color-background)" }}>
       <QuickCaptureProvider>
         <Sidebar />
@@ -59,6 +61,7 @@ function AppContent() {
         </main>
       </QuickCaptureProvider>
     </div>
+    </SearchProvider>
   );
 }
 

@@ -42,6 +42,26 @@ export interface TodayCountResponse {
   count: number;
 }
 
+// ── F4: Search ──
+
+export interface SearchResult {
+  id: string;
+  title: string;
+  description: string;
+  status: string;
+  severity: string;
+  urgency: string;
+  department: string;
+  impactScope: number;
+  iceScore: number;
+  tags: string[];
+  linkedPains: string[];
+  createdAt: string;
+  updatedAt: string;
+  snippet: string;  // FTS5 snippet with «» delimiters
+  rank: number;
+}
+
 // ── Draft types ──
 
 export interface QuickCaptureDraft {

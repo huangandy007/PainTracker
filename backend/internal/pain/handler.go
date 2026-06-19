@@ -22,6 +22,7 @@ func (h *Handler) RegisterRoutes(g *echo.Group) {
 	g.POST("", h.Create)
 	g.GET("/today-count", h.TodayCount)
 	g.GET("", h.ListAll)
+	g.GET("/search", h.Search)
 	g.GET("/:id", h.GetByID)
 	g.PATCH("/:id", h.UpdateStatus)
 }
@@ -93,4 +94,17 @@ func (h *Handler) UpdateStatus(c echo.Context) error {
 		return c.JSON(status, map[string]string{"error": err.Error()})
 	}
 	return c.JSON(http.StatusOK, map[string]string{"status": body.Status})
+}
+
+// Search handles GET /api/pains/search?q= — full-text search.
+func (h *Handler) Search(c echo.Context) error {
+	q := c.QueryParam("q")
+	if q == "" {
+		return c.JSON(http.StatusOK, []SearchResult{})
+	}
+	results, err := h.svc.Search(q)
+	if err != nil {
+		return c.JSON(http.StatusInternalServerError, map[string]string{"error": "搜索失败"})
+	}
+	return c.JSON(http.StatusOK, results)
 }

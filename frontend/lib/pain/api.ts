@@ -1,4 +1,4 @@
-import type { CreatePainRequest, CreatePainResponse, TodayCountResponse, PainPoint } from "./types";
+import type { CreatePainRequest, CreatePainResponse, TodayCountResponse, PainPoint, SearchResult } from "./types";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:57080";
 const FETCH_TIMEOUT_MS = 10_000;
@@ -67,4 +67,11 @@ export async function updatePainStatus(
       body: JSON.stringify({ status }),
     }
   );
+}
+
+/** GET /api/pains/search?q= — full-text search via FTS5. */
+export async function searchPains(q: string): Promise<SearchResult[]> {
+  const encoded = encodeURIComponent(q.trim());
+  if (!encoded) return [];
+  return request<SearchResult[]>(`/api/pains/search?q=${encoded}`);
 }
