@@ -41,11 +41,14 @@ func (s *Store) SetPasswordHash(hash string, lockTimeout int) error {
 	if err := s.setKVTx(tx, keyLockTimeout, strconv.Itoa(lockTimeout)); err != nil {
 		return err
 	}
-	// Reset lock state on new password.
+	// Reset lock state on new password + activate session.
 	if err := s.setKVTx(tx, keyLockAttempts, "0"); err != nil {
 		return err
 	}
 	if err := s.setKVTx(tx, keyLockedUntil, ""); err != nil {
+		return err
+	}
+	if err := s.setKVTx(tx, keySessionActive, "1"); err != nil {
 		return err
 	}
 

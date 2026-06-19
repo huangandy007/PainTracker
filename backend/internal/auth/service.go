@@ -178,9 +178,19 @@ func (s *Service) GetStatus() (*StatusResponse, error) {
 		return nil, fmt.Errorf("get lock state: %w", err)
 	}
 
+	// Check brute-force lock (future lockedUntil).
 	if !state.LockedUntil.IsZero() && time.Now().Before(state.LockedUntil) {
 		resp.IsLocked = true
 		resp.LockedRemaining = int(time.Until(state.LockedUntil).Seconds())
+	}
+
+	// Also check session state (manual lock via Lock() or auto-lock).
+	if !resp.IsLocked {
+		active, err := s.store.IsSessionActive()
+		if err != nil {
+			return nil, fmt.Errorf("check session active: %w", err)
+		}
+		resp.IsLocked = !active
 	}
 
 	return resp, nil

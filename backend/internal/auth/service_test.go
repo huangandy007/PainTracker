@@ -3,8 +3,6 @@ package auth
 import (
 	"testing"
 	"time"
-
-	"paintracker/internal/db"
 )
 
 func setupService(t *testing.T) (*Service, func()) {
