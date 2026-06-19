@@ -10,7 +10,14 @@ var (
 	ErrTitleRequired      = errors.New("标题不能为空")
 	ErrTitleTooLong       = errors.New("标题最多200字")
 	ErrDescriptionTooLong = errors.New("描述最多10000字")
+	ErrInvalidStatus      = errors.New("无效的状态值")
+	ErrPainNotFound       = errors.New("痛点不存在")
 )
+
+var validStatuses = map[string]bool{
+	"pending": true, "recorded": true, "analyzing": true,
+	"planning": true, "pushing": true, "resolved": true,
+}
 
 const (
 	maxTitleLen       = 200
@@ -77,6 +84,34 @@ func (s *Service) TodayCount() (*TodayCountResponse, error) {
 		return nil, err
 	}
 	return &TodayCountResponse{Count: count}, nil
+}
+
+// ── F3 Queries ──
+
+// ListAll returns all pain points.
+func (s *Service) ListAll() ([]PainPoint, error) {
+	return s.store.ListAll()
+}
+
+// GetByID returns a single pain point by ID.
+func (s *Service) GetByID(id string) (*PainPoint, error) {
+	return s.store.GetByID(id)
+}
+
+// UpdateStatus validates and updates the status of a pain point.
+func (s *Service) UpdateStatus(id string, newStatus string) error {
+	if !validStatuses[newStatus] {
+		return ErrInvalidStatus
+	}
+	// Verify pain exists.
+	p, err := s.store.GetByID(id)
+	if err != nil {
+		return err
+	}
+	if p == nil {
+		return ErrPainNotFound
+	}
+	return s.store.UpdateStatus(id, newStatus)
 }
 
 // ── helpers ──

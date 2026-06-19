@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"paintracker/internal/db"
 )
@@ -147,3 +148,76 @@ updated_at: "%s"
 func escapeYAML(s string) string {
 	return strings.ReplaceAll(s, `"`, `\"`)
 }
+
+// ── F3 Read/Update methods ──
+
+// ListAll returns all pain points ordered by creation date descending.
+func (s *Store) ListAll() ([]PainPoint, error) {
+	rows, err := s.db.Conn.Query(`
+		SELECT id, title, description, status, severity, urgency, department,
+		       impact_scope, ice_score, tags, linked_pains, created_at, updated_at
+		FROM pain_points
+		ORDER BY created_at DESC
+	`)
+	if err != nil {
+		return nil, fmt.Errorf("list pains: %w", err)
+	}
+	defer rows.Close()
+
+	var pains []PainPoint
+	for rows.Next() {
+		var p PainPoint
+		var tagsJSON, linkedJSON string
+		if err := rows.Scan(&p.ID, &p.Title, &p.Description, &p.Status,
+			&p.Severity, &p.Urgency, &p.Department, &p.ImpactScope, &p.ICEScore,
+			&tagsJSON, &linkedJSON, &p.CreatedAt, &p.UpdatedAt); err != nil {
+			return nil, fmt.Errorf("scan pain: %w", err)
+		}
+		p.Tags = parseJSONArray(tagsJSON)
+		p.LinkedPains = parseJSONArray(linkedJSON)
+		pains = append(pains, p)
+	}
+	if pains == nil {
+		pains = []PainPoint{}
+	}
+	return pains, rows.Err()
+}
+
+// GetByID returns a single pain point by its primary key.
+func (s *Store) GetByID(id string) (*PainPoint, error) {
+	var p PainPoint
+	var tagsJSON, linkedJSON string
+	err := s.db.Conn.QueryRow(`
+		SELECT id, title, description, status, severity, urgency, department,
+		       impact_scope, ice_score, tags, linked_pains, created_at, updated_at
+		FROM pain_points WHERE id = ?
+	`, id).Scan(&p.ID, &p.Title, &p.Description, &p.Status,
+		&p.Severity, &p.Urgency, &p.Department, &p.ImpactScope, &p.ICEScore,
+		&tagsJSON, &linkedJSON, &p.CreatedAt, &p.UpdatedAt)
+	if err == sql.ErrNoRows {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("get pain %s: %w", id, err)
+	}
+	p.Tags = parseJSONArray(tagsJSON)
+	p.LinkedPains = parseJSONArray(linkedJSON)
+	return &p, nil
+}
+
+// UpdateStatus updates the status and updated_at of a pain point.
+func (s *Store) UpdateStatus(id string, newStatus string) error {
+	result, err := s.db.Conn.Exec(`
+		UPDATE pain_points SET status = ?, updated_at = ? WHERE id = ?
+	`, newStatus, time.Now().UTC().Format(time.RFC3339), id)
+	if err != nil {
+		return fmt.Errorf("update status %s: %w", id, err)
+	}
+	affected, _ := result.RowsAffected()
+	if affected == 0 {
+		return fmt.Errorf("pain point %s not found", id)
+	}
+	return nil
+}
+
+
