@@ -51,3 +51,14 @@ export async function lock(): Promise<{ success: boolean }> {
     method: "POST",
   });
 }
+
+/** POST /api/auth/change-password — change login password. */
+export async function changePassword(
+  currentPassword: string,
+  newPassword: string
+): Promise<{ success?: boolean; error?: string }> {
+  return request<{ success?: boolean; error?: string }>("/api/auth/change-password", {
+    method: "POST",
+    body: JSON.stringify({ currentPassword, newPassword }),
+  });
+}

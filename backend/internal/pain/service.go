@@ -17,6 +17,7 @@ var (
 var validStatuses = map[string]bool{
 	"pending": true, "recorded": true, "analyzing": true,
 	"planning": true, "pushing": true, "resolved": true,
+	"deleted": true, // soft delete (F5)
 }
 
 const (

@@ -10,10 +10,11 @@ import {
   type ReactNode,
 } from "react";
 import { useAuth } from "@/components/auth/auth-provider";
+import { useKanban } from "@/components/kanban/kanban-provider";
 import { saveDraft, loadDraft, clearDraft } from "@/lib/auth/draft-store";
 import { createPain, getTodayPainCount } from "@/lib/pain/api";
 import { generateId, initIdGenerator } from "@/lib/pain/id-generator";
-import type { QuickCaptureDraft } from "@/lib/pain/types";
+import type { QuickCaptureDraft, PainPoint } from "@/lib/pain/types";
 import { DraftRecoveryDialog } from "./draft-recovery-dialog";
 import { QuickCaptureModal } from "./quick-capture-modal";
 
@@ -41,6 +42,7 @@ export function useQuickCapture(): QuickCaptureContextValue {
 
 export function QuickCaptureProvider({ children }: { children: ReactNode }) {
   const { isUnlocked, onLockImminent } = useAuth();
+  const { handlePainCreated } = useKanban();
 
   const [isOpen, setIsOpen] = useState(false);
   const [lastCreatedPainId, setLastCreatedPainId] = useState<string | null>(null);
@@ -140,6 +142,23 @@ export function QuickCaptureProvider({ children }: { children: ReactNode }) {
           updatedAt: now,
         });
 
+        // Immediately add to kanban so it appears without waiting for sync.
+        handlePainCreated({
+          id,
+          title,
+          description,
+          status: "recorded",
+          severity: "medium",
+          urgency: "this_month",
+          department: "跨部门",
+          impactScope: 1,
+          iceScore: 0,
+          tags: [],
+          linkedPains: [],
+          createdAt: now,
+          updatedAt: now,
+        });
+
         setLastCreatedPainId(id);
         clearDraft("quick-capture");
         setIsOpen(false);
@@ -148,7 +167,7 @@ export function QuickCaptureProvider({ children }: { children: ReactNode }) {
         throw new Error("保存失败，请重试");
       }
     },
-    []
+    [handlePainCreated]
   );
 
   // ── Close handler ──

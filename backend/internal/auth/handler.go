@@ -22,6 +22,7 @@ func (h *Handler) RegisterRoutes(g *echo.Group) {
 	g.POST("/setup", h.Setup)
 	g.POST("/unlock", h.Unlock)
 	g.POST("/lock", h.Lock)
+	g.POST("/change-password", h.ChangePassword)
 }
 
 // GetStatus returns the current auth state.
@@ -93,6 +94,30 @@ func (h *Handler) Unlock(c echo.Context) error {
 		AttemptsLeft:    result.AttemptsLeft,
 		LockedRemaining: result.LockedRemaining,
 	})
+}
+
+// ChangePassword verifies current password and sets a new one.
+// POST /api/auth/change-password
+func (h *Handler) ChangePassword(c echo.Context) error {
+	var req ChangePasswordRequest
+	if err := c.Bind(&req); err != nil {
+		return c.JSON(http.StatusBadRequest, map[string]string{
+			"error": "请求格式错误",
+		})
+	}
+
+	if err := h.svc.ChangePassword(req.CurrentPassword, req.NewPassword); err != nil {
+		status := http.StatusBadRequest
+		errMsg := err.Error()
+		if errMsg == "密码未设置" {
+			status = http.StatusUnauthorized
+		}
+		return c.JSON(status, map[string]string{
+			"error": errMsg,
+		})
+	}
+
+	return c.JSON(http.StatusOK, map[string]bool{"success": true})
 }
 
 // Lock manually locks the application.

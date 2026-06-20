@@ -31,6 +31,12 @@ type UnlockResponse struct {
 	LockedRemaining int    `json:"lockedRemaining"` // seconds, 0 if not locked
 }
 
+// ChangePasswordRequest is sent to change the login password.
+type ChangePasswordRequest struct {
+	CurrentPassword string `json:"currentPassword"`
+	NewPassword     string `json:"newPassword"`
+}
+
 // ── Internal key constants for the auth key-value store ──
 
 const (

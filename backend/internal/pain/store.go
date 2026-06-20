@@ -14,7 +14,7 @@ import (
 
 // Store handles persistence for pain points.
 type Store struct {
-	db      *db.DB
+	db       *db.DB
 	painsDir string
 }
 
@@ -62,19 +62,8 @@ func (s *Store) Create(p *PainPoint) error {
 		p.CreatedAt, p.UpdatedAt,
 	)
 	if err != nil {
-		// Rollback: remove the markdown file.
 		os.Remove(mdPath)
 		return fmt.Errorf("insert pain_points: %w", err)
-	}
-
-	// 3. INSERT into FTS5 index.
-	_, err = s.db.Conn.Exec(`
-		INSERT INTO pain_points_fts(rowid, title, description, tags)
-		SELECT rowid, title, description, tags FROM pain_points WHERE id = ?
-	`, p.ID)
-	if err != nil {
-		// Non-fatal: FTS index failure shouldn't break card creation.
-		// The main table has the data; FTS can be rebuilt.
 	}
 
 	return nil
@@ -101,7 +90,6 @@ func (s *Store) TodayMaxSeq(datePrefix string) (int, error) {
 // ── Markdown helpers ──
 
 func (s *Store) writeMarkdown(path string, p *PainPoint) error {
-	// Build YAML frontmatter with all 10 fields.
 	tagsYAML := "[]"
 	if len(p.Tags) > 0 {
 		items := make([]string, len(p.Tags))
@@ -154,47 +142,41 @@ type SearchResult struct {
 	Rank    float64 `json:"rank"`
 }
 
-// Search performs a full-text search via FTS5 and returns up to 10 results
-// ordered by relevance (bm25). Uses «» as snippet delimiters for safe frontend rendering.
+// Search finds pain points whose title, description, or tags contain the query.
+// Filtering is done in Go because the pure-Go SQLite driver has limited support
+// for LIKE / INSTR with Unicode.
 func (s *Store) Search(query string) ([]SearchResult, error) {
-	rows, err := s.db.Conn.Query(`
-		SELECT p.id, p.title, p.description, p.status, p.severity, p.urgency,
-		       p.department, p.impact_scope, p.ice_score, p.tags, p.linked_pains,
-		       p.created_at, p.updated_at,
-		       snippet(pain_points_fts, 4, '«', '»', '...', 40) AS snippet,
-		       rank
-		FROM pain_points_fts
-		JOIN pain_points p ON p.rowid = pain_points_fts.rowid
-		WHERE p.status != 'deleted' AND pain_points_fts MATCH ?
-		ORDER BY rank
-		LIMIT 10
-	`, query)
+	pains, err := s.ListAll()
 	if err != nil {
-		return nil, fmt.Errorf("search fts5: %w", err)
+		return nil, fmt.Errorf("search list: %w", err)
 	}
-	defer rows.Close()
 
+	lowerQ := strings.ToLower(query)
 	var results []SearchResult
-	for rows.Next() {
-		var r SearchResult
-		var tagsJSON, linkedJSON string
-		if err := rows.Scan(&r.ID, &r.Title, &r.Description, &r.Status,
-			&r.Severity, &r.Urgency, &r.Department, &r.ImpactScope, &r.ICEScore,
-			&tagsJSON, &linkedJSON, &r.CreatedAt, &r.UpdatedAt,
-			&r.Snippet, &r.Rank); err != nil {
-			return nil, fmt.Errorf("scan search result: %w", err)
+	for _, p := range pains {
+		if strings.Contains(strings.ToLower(p.Title), lowerQ) ||
+			strings.Contains(strings.ToLower(p.Description), lowerQ) ||
+			strings.Contains(strings.ToLower(strings.Join(p.Tags, " ")), lowerQ) {
+			snippet := p.Description
+			if len([]rune(snippet)) > 80 {
+				snippet = string([]rune(snippet)[:80]) + "..."
+			}
+			results = append(results, SearchResult{
+				PainPoint: p,
+				Snippet:   snippet,
+				Rank:      1.0,
+			})
 		}
-		r.Tags = parseJSONArray(tagsJSON)
-		r.LinkedPains = parseJSONArray(linkedJSON)
-		results = append(results, r)
 	}
 	if results == nil {
 		results = []SearchResult{}
 	}
-	return results, rows.Err()
+	if len(results) > 10 {
+		results = results[:10]
+	}
+	return results, nil
 }
 
-// escapeYAML escapes double quotes in YAML string values.
 func escapeYAML(s string) string {
 	return strings.ReplaceAll(s, `"`, `\"`)
 }
@@ -271,15 +253,10 @@ func (s *Store) UpdateStatus(id string, newStatus string) error {
 	return nil
 }
 
-
-
 // ── F5: Partial Update ──
 
-// UpdatePain applies a partial update to a pain point. Only non-nil fields
-// in the patch are written. If Impact/Confidence/Ease are provided, ice_score
-// is recalculated as (I*C*E)/10.
+// UpdatePain applies a partial update to a pain point.
 func (s *Store) UpdatePain(id string, patch *PatchPainRequest) error {
-	// Fetch existing record to fill missing ICE factors.
 	existing, err := s.GetByID(id)
 	if err != nil {
 		return fmt.Errorf("fetch existing for patch: %w", err)
@@ -289,8 +266,6 @@ func (s *Store) UpdatePain(id string, patch *PatchPainRequest) error {
 	}
 
 	now := time.Now().UTC().Format(time.RFC3339)
-
-	// Build dynamic SET clause.
 	sets := []string{"updated_at = ?"}
 	args := []interface{}{now}
 
@@ -328,9 +303,6 @@ func (s *Store) UpdatePain(id string, patch *PatchPainRequest) error {
 		args = append(args, *patch.Status)
 	}
 
-	// ICE factors: fill missing from existing, then recalculate.
-	i, c, e := existing.ICEScore, existing.ICEScore, existing.ICEScore // placeholder, will use separate fields.
-	_ = i; _ = c; _ = e // We need to store I/C/E separately. For MVP, we infer from PatchPainRequest.
 	if patch.Impact != nil || patch.Confidence != nil || patch.Ease != nil {
 		impact := coalesceInt(patch.Impact, 1)
 		confidence := coalesceInt(patch.Confidence, 1)
@@ -341,7 +313,6 @@ func (s *Store) UpdatePain(id string, patch *PatchPainRequest) error {
 	}
 
 	args = append(args, id)
-
 	query := "UPDATE pain_points SET " + strings.Join(sets, ", ") + " WHERE id = ?"
 	result, err := s.db.Conn.Exec(query, args...)
 	if err != nil {
@@ -351,6 +322,7 @@ func (s *Store) UpdatePain(id string, patch *PatchPainRequest) error {
 	if affected == 0 {
 		return fmt.Errorf("pain point %s not found", id)
 	}
+
 	return nil
 }
 

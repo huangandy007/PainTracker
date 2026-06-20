@@ -188,6 +188,43 @@ func (s *Service) GetStatus() (*StatusResponse, error) {
 
 // ── Lock ──
 
+// ── Change Password ──
+
+// ChangePassword validates the current password, then updates to newPassword.
+func (s *Service) ChangePassword(currentPassword, newPassword string) error {
+	hash, err := s.store.GetPasswordHash()
+	if err != nil {
+		return fmt.Errorf("get hash: %w", err)
+	}
+	if hash == "" {
+		return errors.New("密码未设置")
+	}
+
+	// Verify current password.
+	err = bcrypt.CompareHashAndPassword([]byte(hash), []byte(strings.TrimSpace(currentPassword)))
+	if err != nil {
+		return errors.New("当前密码错误")
+	}
+
+	// Validate new password.
+	newPassword = strings.TrimSpace(newPassword)
+	if len(newPassword) < minPasswordLen {
+		return fmt.Errorf("新密码至少 %d 位", minPasswordLen)
+	}
+	if len(newPassword) > maxPasswordLen {
+		newPassword = newPassword[:maxPasswordLen]
+	}
+
+	// Hash new password.
+	newHash, err := bcrypt.GenerateFromPassword([]byte(newPassword), bcryptCost)
+	if err != nil {
+		return fmt.Errorf("hash new password: %w", err)
+	}
+
+	// Atomically update: set new hash + reset lock attempts.
+	return s.store.UpdatePasswordHash(string(newHash))
+}
+
 // IsSessionActive returns true if the current session is unlocked.
 func (s *Service) IsSessionActive() (bool, error) {
 	return s.store.IsSessionActive()

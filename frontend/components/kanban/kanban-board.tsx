@@ -7,11 +7,13 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
+  rectIntersection,
   type DragStartEvent,
   type DragEndEvent,
 } from "@dnd-kit/core";
 import type { PainPoint } from "@/lib/pain/types";
-import { COLUMNS, COLUMN_STATUS_MAP } from "@/lib/kanban/constants";
+import { COLUMNS } from "@/lib/kanban/constants";
+import { useKanban } from "./kanban-provider";
 import { KanbanColumn } from "./kanban-column";
 import { KanbanCard } from "./kanban-card";
 
@@ -19,20 +21,19 @@ interface KanbanBoardProps {
   groupedPains: Record<string, PainPoint[]>;
   selectedPainId: string | null;
   onCardClick: (id: string) => void;
-  onMovePain: (painId: string, newStatus: string) => void;
 }
 
 export function KanbanBoard({
   groupedPains,
   selectedPainId,
   onCardClick,
-  onMovePain,
 }: KanbanBoardProps) {
+  const { movePain, updateManualOrder } = useKanban();
   const [activePain, setActivePain] = useState<PainPoint | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
-      activationConstraint: { distance: 5 }, // prevent accidental drags
+      activationConstraint: { distance: 5 },
     })
   );
 
@@ -49,30 +50,52 @@ export function KanbanBoard({
       setActivePain(null);
 
       const { active, over } = event;
-      if (!over) return; // dropped outside → bounce back
+      if (!over) return;
 
       const painId = typeof active.id === "string" ? active.id : String(active.id);
       const pain = active.data.current?.pain as PainPoint | undefined;
       if (!pain) return;
 
-      // Determine target column.
-      const targetColId = over.id as string;
-      const targetCol = COLUMNS.find((c) => c.id === targetColId);
-      if (!targetCol) return;
+      const overId = typeof over.id === "string" ? over.id : String(over.id);
 
-      // No-op if dropped in same column.
-      if (pain.status === targetCol.status) return;
+      // Case 1: Dropped onto a column (cross-column move)
+      const targetCol = COLUMNS.find((c) => c.id === overId);
+      if (targetCol) {
+        if (pain.status !== targetCol.status) {
+          movePain(painId, targetCol.status);
+        }
+        return;
+      }
 
-      onMovePain(painId, targetCol.status);
+      // Case 2: Dropped onto another card — could be same-column reorder or cross-column
+      const overPain = over.data.current?.pain as PainPoint | undefined;
+      if (!overPain) return;
+
+      // Find which column the "over" card belongs to.
+      const overCol = COLUMNS.find((c) => c.status === overPain.status);
+      if (!overCol) return;
+
+      if (pain.status === overPain.status) {
+        // Same column: internal reorder.
+        const columnCards = groupedPains[pain.status] ?? [];
+        const overIndex = columnCards.findIndex((c) => c.id === overPain.id);
+        if (overIndex >= 0) {
+          updateManualOrder(overCol.id, painId, overIndex);
+        }
+      } else {
+        // Different column: cross-column move with position.
+        const destCards = groupedPains[overPain.status] ?? [];
+        const insertIndex = destCards.findIndex((c) => c.id === overPain.id);
+        movePain(painId, overPain.status, insertIndex >= 0 ? insertIndex : undefined);
+      }
     },
-    [onMovePain]
+    [movePain, updateManualOrder, groupedPains]
   );
 
   const handleDragCancel = useCallback(() => {
     setActivePain(null);
   }, []);
 
-  // Check if all columns are empty.
   const totalCards = Object.values(groupedPains).reduce(
     (sum, cards) => sum + cards.length,
     0
@@ -81,6 +104,7 @@ export function KanbanBoard({
   return (
     <DndContext
       sensors={sensors}
+      collisionDetection={rectIntersection}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
       onDragCancel={handleDragCancel}
@@ -98,7 +122,6 @@ export function KanbanBoard({
         ))}
       </div>
 
-      {/* Drag overlay — shows the card following the cursor */}
       <DragOverlay>
         {activePain ? <KanbanCard pain={activePain} /> : null}
       </DragOverlay>

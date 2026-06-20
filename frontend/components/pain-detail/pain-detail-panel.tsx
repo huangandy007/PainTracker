@@ -2,7 +2,6 @@
 
 import { X, Trash2 } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
 import { COLUMN_STATUS_MAP } from "@/lib/kanban/constants";
 import { usePainDetail } from "./pain-detail-provider";
 import { PainSaveIndicator } from "./pain-save-indicator";
@@ -12,8 +11,8 @@ import { useState } from "react";
 
 export function PainDetailPanel() {
   const {
-    painId, pain, saveState, impact, confidence, ease, tags,
-    updateField, deletePain, closePanel,
+    painId, pain, saveState, tags,
+    updateField, savePain, deletePain, closePanel,
   } = usePainDetail();
   const [deleteOpen, setDeleteOpen] = useState(false);
 
@@ -24,6 +23,7 @@ export function PainDetailPanel() {
       <Sheet open={!!painId} onOpenChange={(open) => { if (!open) closePanel(); }}>
         <SheetContent
           side="right"
+          showCloseButton={false}
           className="w-full max-w-lg p-0 flex flex-col"
           style={{
             backgroundColor: "var(--color-surface)",
@@ -35,17 +35,16 @@ export function PainDetailPanel() {
               {/* Header */}
               <SheetHeader className="px-6 py-4 border-b flex-shrink-0" style={{ borderColor: "var(--color-outline-variant)" }}>
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <SheetTitle className="text-base font-semibold tracking-tight" style={{ color: "var(--color-primary)" }}>
-                      {pain.title.slice(0, 30)}{pain.title.length > 30 ? "…" : ""}
-                    </SheetTitle>
-                  </div>
+                  <SheetTitle className="text-base font-semibold tracking-tight truncate max-w-[240px]" style={{ color: "var(--color-primary)" }}>
+                    {pain.title}
+                  </SheetTitle>
                   <div className="flex items-center gap-2">
-                    <PainSaveIndicator saveState={saveState} onRetry={() => updateField("_retry", true)} />
+                    <PainSaveIndicator saveState={saveState} onSave={savePain} />
                     <button
                       onClick={() => setDeleteOpen(true)}
                       className="p-1.5 rounded-lg hover:bg-error-container transition-colors"
                       style={{ color: "var(--color-error)" }}
+                      aria-label="删除"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -53,6 +52,7 @@ export function PainDetailPanel() {
                       onClick={closePanel}
                       className="p-1.5 rounded-lg hover:bg-surface-container-highest transition-colors"
                       style={{ color: "var(--color-on-surface-variant)" }}
+                      aria-label="关闭"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -85,9 +85,6 @@ export function PainDetailPanel() {
                   urgency={pain.urgency}
                   impactScope={pain.impactScope}
                   tags={tags}
-                  impact={impact}
-                  confidence={confidence}
-                  ease={ease}
                   onFieldChange={updateField}
                 />
               </div>

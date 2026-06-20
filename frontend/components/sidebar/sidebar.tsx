@@ -3,10 +3,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import {
-  PanelLeftClose, PanelLeft, Kanban, CalendarDays, Tag, Zap,
+  PanelLeftClose, PanelLeft, Kanban, CalendarDays, Tag, Zap, Lock,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { useQuickCapture } from "@/components/quick-capture/quick-capture-provider";
+import { PasswordChangeDialog } from "@/components/password-change/password-change-dialog";
 import { SidebarNavItem } from "./sidebar-nav-item";
 import { SidebarSearchBox } from "./sidebar-search-box";
 
@@ -15,6 +16,7 @@ export function Sidebar() {
   const { openEditor } = useQuickCapture();
   const [collapsed, setCollapsed] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
 
   // Load collapse preference from localStorage.
   useEffect(() => {
@@ -108,6 +110,21 @@ export function Sidebar() {
               onClick={() => toast("即将推出", { description: "标签管理功能将在后续版本上线" })}
             />
           </nav>
+
+          {/* Spacer */}
+          <div className="flex-grow" />
+
+          {/* Password change entry */}
+          <div className="border-t pt-3" style={{ borderColor: "var(--color-outline-variant)" }}>
+            <button
+              onClick={() => setPasswordDialogOpen(true)}
+              className="flex items-center gap-2 px-3 py-2 w-full rounded-lg hover:bg-surface-container-highest transition-colors text-sm font-medium"
+              style={{ color: "var(--color-on-surface-variant)" }}
+            >
+              <Lock className="h-4 w-4" />
+              🔒 修改密码
+            </button>
+          </div>
         </>
       )}
 
@@ -142,6 +159,22 @@ export function Sidebar() {
           </button>
         </nav>
       )}
+
+      {collapsed && (
+        <button
+          onClick={() => setPasswordDialogOpen(true)}
+          className="p-2 rounded-lg hover:bg-surface-container-highest transition-colors mt-auto"
+          title="修改密码"
+          style={{ color: "var(--color-on-surface-variant)" }}
+        >
+          <Lock className="h-5 w-5" />
+        </button>
+      )}
+
+      <PasswordChangeDialog
+        open={passwordDialogOpen}
+        onClose={() => setPasswordDialogOpen(false)}
+      />
     </aside>
   );
 }

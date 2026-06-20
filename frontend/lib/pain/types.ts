@@ -78,7 +78,7 @@ export interface PatchPainRequest {
   status?: string;
 }
 
-export type SaveState = "saved" | "saving" | "error";
+export type SaveState = "saved" | "dirty" | "saving" | "error";
 
 // ── Draft types ──
 

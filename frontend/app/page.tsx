@@ -17,7 +17,6 @@ function AppContent() {
     groupedPains,
     selectedPainId,
     setSelectedPainId,
-    movePain,
     isLoading,
   } = useKanban();
 
@@ -57,7 +56,6 @@ function AppContent() {
               groupedPains={groupedPains}
               selectedPainId={selectedPainId}
               onCardClick={setSelectedPainId}
-              onMovePain={movePain}
             />
           </div>
         </main>

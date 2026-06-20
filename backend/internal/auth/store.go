@@ -161,6 +161,30 @@ func (s *Store) IsSessionActive() (bool, error) {
 	return val == "1", nil
 }
 
+// UpdatePasswordHash atomically replaces the password hash and resets lock state
+// (but preserves session — user stays logged in after changing password).
+func (s *Store) UpdatePasswordHash(hash string) error {
+	tx, err := s.db.Conn.Begin()
+	if err != nil {
+		return fmt.Errorf("begin tx: %w", err)
+	}
+	defer tx.Rollback()
+
+	if err := s.setKVTx(tx, keyPasswordHash, hash); err != nil {
+		return err
+	}
+	// Reset brute-force counter (successful password change clears lock state).
+	if err := s.setKVTx(tx, keyLockAttempts, "0"); err != nil {
+		return err
+	}
+	if err := s.setKVTx(tx, keyLockedUntil, ""); err != nil {
+		return err
+	}
+	// Preserve session_active — user stays logged in.
+
+	return tx.Commit()
+}
+
 // SetSessionActive sets the session unlocked state.
 func (s *Store) SetSessionActive(active bool) error {
 	val := "0"

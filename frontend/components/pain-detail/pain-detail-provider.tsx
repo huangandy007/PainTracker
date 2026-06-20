@@ -16,6 +16,7 @@ interface PainDetailContextValue {
   ease: number;
   tags: string[];
   updateField: (field: string, value: unknown) => void;
+  savePain: () => void;
   deletePain: () => void;
   closePanel: () => void;
 }
@@ -29,7 +30,7 @@ export function usePainDetail(): PainDetailContextValue {
 }
 
 export function PainDetailProvider({ children }: { children: ReactNode }) {
-  const { selectedPainId, setSelectedPainId, handlePainUpdated } = useKanban();
+  const { selectedPainId, setSelectedPainId, handlePainUpdated, handlePainDeleted } = useKanban();
   const { onLockImminent } = useAuth();
 
   const [painId, setPainId] = useState<string | null>(null);
@@ -41,9 +42,13 @@ export function PainDetailProvider({ children }: { children: ReactNode }) {
   const [tags, setTags] = useState<string[]>([]);
 
   const draftRef = useRef<PatchPainRequest>({});
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const painRef = useRef<PainPoint | null>(null);
   painRef.current = pain;
+
+  // Check if there are unsaved changes.
+  const hasDirty = useCallback(() => {
+    return Object.keys(draftRef.current).length > 0;
+  }, []);
 
   // Load pain when selectedPainId changes.
   useEffect(() => {
@@ -54,10 +59,8 @@ export function PainDetailProvider({ children }: { children: ReactNode }) {
     }
     if (selectedPainId === painId) return; // same card
 
-    // Flush pending save for previous card.
-    if (draftRef.current && Object.keys(draftRef.current).length > 0) {
-      doSave(painId!, draftRef.current);
-    }
+    // Discard unsaved changes when switching cards (user can save first before switching).
+    draftRef.current = {};
 
     getPain(selectedPainId)
       .then((p) => {
@@ -68,7 +71,7 @@ export function PainDetailProvider({ children }: { children: ReactNode }) {
         }
         setPainId(p.id);
         setPain(p);
-        setImpact(p.iceScore > 0 ? 5 : 5); // Default, actual I/C/E not persisted
+        setImpact(5);
         setConfidence(5);
         setEase(5);
         setTags(p.tags ?? []);
@@ -81,14 +84,15 @@ export function PainDetailProvider({ children }: { children: ReactNode }) {
   // F1 lock-imminent: force save.
   useEffect(() => {
     const unreg = onLockImminent(() => {
-      if (draftRef.current && Object.keys(draftRef.current).length > 0 && painId) {
-        doSave(painId, draftRef.current);
+      if (hasDirty() && painId) {
+        savePainInternal(painId, { ...draftRef.current });
       }
     });
     return unreg;
   }, [painId, onLockImminent]);
 
-  const doSave = useCallback(async (id: string, draft: PatchPainRequest) => {
+  // Internal save — called by both manual save and lock-imminent force save.
+  const savePainInternal = useCallback(async (id: string, draft: PatchPainRequest) => {
     setSaveState("saving");
     try {
       const updated = await patchPain(id, draft);
@@ -98,13 +102,15 @@ export function PainDetailProvider({ children }: { children: ReactNode }) {
       draftRef.current = {};
     } catch {
       setSaveState("error");
+      toast.error("保存失败，请检查网络连接后重试");
     }
   }, [handlePainUpdated]);
 
-  const debouncedSave = useCallback((id: string, draft: PatchPainRequest) => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => doSave(id, draft), 1000);
-  }, [doSave]);
+  // Public manual save — user clicks "保存" button.
+  const savePain = useCallback(() => {
+    if (!painId || !hasDirty()) return;
+    savePainInternal(painId, { ...draftRef.current });
+  }, [painId, hasDirty, savePainInternal]);
 
   const updateField = useCallback((field: string, value: unknown) => {
     if (!painId) return;
@@ -126,31 +132,35 @@ export function PainDetailProvider({ children }: { children: ReactNode }) {
       (draftRef.current as Record<string, unknown>)[field] = value;
     }
 
-    setSaveState("saving");
-    debouncedSave(painId, { ...draftRef.current });
-  }, [painId, debouncedSave]);
+    // Also update pain state so controlled inputs show the current edit.
+    if (field !== "impact" && field !== "confidence" && field !== "ease" && field !== "tags") {
+      const painKey = field === "impact_scope" ? "impactScope" : field;
+      setPain((prev) => prev ? { ...prev, [painKey]: value } : prev);
+    }
+
+    setSaveState("dirty");
+    // No auto-save — user must click "保存" button explicitly.
+  }, [painId]);
 
   const deletePain = useCallback(async () => {
     if (!painId) return;
     try {
       await patchPain(painId, { status: "deleted" });
+      handlePainDeleted(painId);
       setSelectedPainId(null);
       toast.success("已删除");
     } catch {
       toast.error("删除失败");
     }
-  }, [painId, setSelectedPainId]);
+  }, [painId, setSelectedPainId, handlePainDeleted]);
 
   const closePanel = useCallback(() => {
-    if (draftRef.current && Object.keys(draftRef.current).length > 0 && painId) {
-      doSave(painId, draftRef.current);
-    }
     setSelectedPainId(null);
-  }, [painId, setSelectedPainId, doSave]);
+  }, [setSelectedPainId]);
 
   return (
     <PainDetailContext.Provider
-      value={{ painId, pain, saveState, impact, confidence, ease, tags, updateField, deletePain, closePanel }}
+      value={{ painId, pain, saveState, impact, confidence, ease, tags, updateField, savePain, deletePain, closePanel }}
     >
       {children}
     </PainDetailContext.Provider>

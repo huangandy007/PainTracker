@@ -13,6 +13,8 @@ import {
 import { toast } from "sonner";
 import { useAuth } from "@/components/auth/auth-provider";
 import { fetchPains, updatePainStatus } from "@/lib/pain/api";
+import { useManualSort, type SortMode } from "@/hooks/use-manual-sort";
+import { COLUMNS } from "@/lib/kanban/constants";
 import type { PainPoint } from "@/lib/pain/types";
 
 // ── Context ──
@@ -22,9 +24,13 @@ interface KanbanContextValue {
   groupedPains: Record<string, PainPoint[]>;
   selectedPainId: string | null;
   setSelectedPainId: (id: string | null) => void;
-  movePain: (painId: string, newStatus: string) => void;
+  movePain: (painId: string, newStatus: string, insertIndex?: number) => void;
   handlePainCreated: (pain: PainPoint) => void;
   handlePainUpdated: (pain: PainPoint) => void;
+  handlePainDeleted: (deletedId: string) => void;
+  updateManualOrder: (columnId: string, cardId: string, newIndex: number) => void;
+  getManualSortMode: (columnId: string) => SortMode;
+  resetManualSort: (columnId: string) => void;
   isLoading: boolean;
 }
 
@@ -44,6 +50,7 @@ export function KanbanProvider({ children }: { children: ReactNode }) {
   const [selectedPainId, setSelectedPainId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const syncTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const manualSort = useManualSort();
 
   // ── Load pains on unlock ──
   useEffect(() => {
@@ -101,7 +108,7 @@ export function KanbanProvider({ children }: { children: ReactNode }) {
     };
   }, [isUnlocked]);
 
-  // ── Group by status (ICE descending, then created_at descending) ──
+  // ── Group by status (manual order > ICE descending > created_at descending) ──
   const groupedPains = useMemo(() => {
     const groups: Record<string, PainPoint[]> = {};
     for (const p of painPoints) {
@@ -109,36 +116,74 @@ export function KanbanProvider({ children }: { children: ReactNode }) {
       if (!groups[status]) groups[status] = [];
       groups[status].push(p);
     }
-    // Sort each group: ICE>0 descending, then ICE=0 by created_at descending
     for (const key of Object.keys(groups)) {
-      groups[key].sort((a, b) => {
-        if (a.iceScore > 0 && b.iceScore > 0) return b.iceScore - a.iceScore;
-        if (a.iceScore > 0) return -1;
-        if (b.iceScore > 0) return 1;
-        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-      });
+      const colDef = COLUMNS.find((c) => c.status === key);
+      const colId = colDef?.id ?? key;
+      const mode = manualSort.getMode(colId);
+      if (mode === "manual") {
+        groups[key] = manualSort.sortedCards(colId, groups[key]);
+      } else {
+        groups[key].sort((a, b) => {
+          if (a.iceScore > 0 && b.iceScore > 0) return b.iceScore - a.iceScore;
+          if (a.iceScore > 0) return -1;
+          if (b.iceScore > 0) return 1;
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        });
+      }
     }
     return groups;
-  }, [painPoints]);
+  }, [painPoints, manualSort]);
 
   // ── Optimistic move (stable ref to avoid cascading re-renders) ──
   const painPointsRef = useRef(painPoints);
   painPointsRef.current = painPoints;
 
   const movePain = useCallback(
-    async (painId: string, newStatus: string) => {
+    async (painId: string, newStatus: string, insertIndex?: number) => {
+      const oldPain = painPointsRef.current.find((p) => p.id === painId);
       const snap = [...painPointsRef.current];
       setPainPoints((prev) =>
         prev.map((p) => (p.id === painId ? { ...p, status: newStatus } : p))
       );
       try {
         await updatePainStatus(painId, newStatus);
+        // If dropped in a manually-sorted column at a specific position, insert there.
+        if (insertIndex !== undefined && oldPain) {
+          const destCol = COLUMNS.find((c) => c.status === newStatus);
+          if (destCol) {
+            manualSort.insertCard(destCol.id, painId, insertIndex, painPointsRef.current);
+          }
+        }
+        // Remove from old column if it was manually sorted.
+        if (oldPain) {
+          const srcCol = COLUMNS.find((c) => c.status === oldPain.status);
+          if (srcCol) {
+            manualSort.removeCard(srcCol.id, painId);
+          }
+        }
       } catch {
         setPainPoints(snap);
         toast.error("状态更新失败，请重试");
       }
     },
-    [] // stable — uses ref for snapshot
+    [manualSort]
+  );
+
+  const updateManualOrder = useCallback(
+    (columnId: string, cardId: string, newIndex: number) => {
+      manualSort.moveCard(columnId, cardId, newIndex, painPointsRef.current);
+    },
+    [manualSort]
+  );
+
+  const getManualSortMode = useCallback(
+    (columnId: string): SortMode => manualSort.getMode(columnId),
+    [manualSort]
+  );
+
+  const resetManualSort = useCallback(
+    (columnId: string) => manualSort.resetToAuto(columnId),
+    [manualSort]
   );
 
   // ── F2 integration: handle pain created ──
@@ -153,6 +198,11 @@ export function KanbanProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  // ── F5 integration: handle pain deleted ──
+  const handlePainDeleted = useCallback((deletedId: string) => {
+    setPainPoints((prev) => prev.filter((p) => p.id !== deletedId));
+  }, []);
+
   const value: KanbanContextValue = {
     painPoints,
     groupedPains,
@@ -161,6 +211,10 @@ export function KanbanProvider({ children }: { children: ReactNode }) {
     movePain,
     handlePainCreated,
     handlePainUpdated,
+    handlePainDeleted,
+    updateManualOrder,
+    getManualSortMode,
+    resetManualSort,
     isLoading,
   };
 

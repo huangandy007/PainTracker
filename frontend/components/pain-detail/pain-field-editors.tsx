@@ -3,7 +3,6 @@
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PainTagInput } from "./pain-tag-input";
-import { PainIceFactors } from "./pain-ice-factors";
 
 interface PainFieldEditorsProps {
   title: string;
@@ -13,9 +12,6 @@ interface PainFieldEditorsProps {
   urgency: string;
   impactScope: number;
   tags: string[];
-  impact: number;
-  confidence: number;
-  ease: number;
   onFieldChange: (field: string, value: unknown) => void;
 }
 
@@ -60,7 +56,7 @@ export function PainFieldEditors(props: PainFieldEditorsProps) {
           value={props.description}
           onChange={(e) => onFieldChange("description", e.target.value)}
           maxLength={10000}
-          rows={4}
+          rows={8}
           className="w-full rounded-xl p-3 resize-none text-base leading-relaxed focus:outline-none focus:ring-2"
           style={{ ...inputBg, fontSize: "var(--design-font-body-md, 1rem)" }}
         />
@@ -107,14 +103,6 @@ export function PainFieldEditors(props: PainFieldEditorsProps) {
 
       {/* Tags */}
       <PainTagInput tags={props.tags} onChange={(tags) => onFieldChange("tags", tags)} />
-
-      {/* ICE Factors */}
-      <PainIceFactors
-        impact={props.impact}
-        confidence={props.confidence}
-        ease={props.ease}
-        onChange={(field, value) => onFieldChange(field, value)}
-      />
     </div>
   );
 }

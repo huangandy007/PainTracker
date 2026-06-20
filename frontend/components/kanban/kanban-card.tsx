@@ -8,6 +8,7 @@ interface KanbanCardProps {
   pain: PainPoint;
   isSelected?: boolean;
   onClick?: () => void;
+  accentColor?: string;
 }
 
 const SEVERITY_COLORS: Record<string, string> = {
@@ -33,7 +34,7 @@ function relativeTime(iso: string): string {
   return new Date(iso).toLocaleDateString("zh-CN");
 }
 
-export function KanbanCard({ pain, isSelected = false, onClick }: KanbanCardProps) {
+export function KanbanCard({ pain, isSelected = false, onClick, accentColor }: KanbanCardProps) {
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({ id: pain.id, data: { pain } });
 
@@ -47,6 +48,7 @@ export function KanbanCard({ pain, isSelected = false, onClick }: KanbanCardProp
     : undefined;
 
   const severityColor = SEVERITY_COLORS[pain.severity] ?? SEVERITY_COLORS.low;
+  const leftBorderColor = accentColor ?? severityColor;
   const tags = pain.tags ?? [];
   const visibleTags = tags.slice(0, 3);
   const extraTagCount = tags.length - 3;
@@ -64,7 +66,7 @@ export function KanbanCard({ pain, isSelected = false, onClick }: KanbanCardProp
         borderTop: isSelected ? "2px solid var(--color-brand-peach)" : "1px solid var(--color-outline-variant)",
         borderRight: isSelected ? "2px solid var(--color-brand-peach)" : "1px solid var(--color-outline-variant)",
         borderBottom: isSelected ? "2px solid var(--color-brand-peach)" : "1px solid var(--color-outline-variant)",
-        borderLeft: `4px solid ${severityColor}`,
+        borderLeft: `4px solid ${leftBorderColor}`,
         touchAction: "none",
       }}
     >

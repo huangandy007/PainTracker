@@ -238,6 +238,30 @@ func TestService_UpdateStatus(t *testing.T) {
 		t.Errorf("expected status analyzing, got %s", p.Status)
 	}
 
+	// Soft delete — "deleted" must be a valid status (F5).
+	err = svc.UpdateStatus("pt-2026-0619-300", "deleted")
+	if err != nil {
+		t.Fatalf("UpdateStatus deleted: %v", err)
+	}
+	p, err = svc.GetByID("pt-2026-0619-300")
+	if err != nil {
+		t.Fatalf("GetByID after delete: %v", err)
+	}
+	if p.Status != "deleted" {
+		t.Errorf("expected status deleted, got %s", p.Status)
+	}
+
+	// Deleted pains should NOT appear in ListAll.
+	pains, err := svc.ListAll()
+	if err != nil {
+		t.Fatalf("ListAll after delete: %v", err)
+	}
+	for _, pain := range pains {
+		if pain.ID == "pt-2026-0619-300" {
+			t.Error("deleted pain should not appear in ListAll")
+		}
+	}
+
 	// Invalid status.
 	err = svc.UpdateStatus("pt-2026-0619-300", "invalid")
 	if err != ErrInvalidStatus {

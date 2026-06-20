@@ -1,21 +1,34 @@
 "use client";
 
-import { Check, Loader2, AlertTriangle, RefreshCw } from "lucide-react";
+import { Check, Loader2, AlertTriangle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { SaveState } from "@/lib/pain/types";
 
 interface PainSaveIndicatorProps {
   saveState: SaveState;
-  onRetry?: () => void;
+  onSave?: () => void;
 }
 
-export function PainSaveIndicator({ saveState, onRetry }: PainSaveIndicatorProps) {
+export function PainSaveIndicator({ saveState, onSave }: PainSaveIndicatorProps) {
   switch (saveState) {
     case "saved":
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs" style={{ color: "#22c55e" }}>
+        <span className="inline-flex items-center gap-1 text-xs" style={{ color: "var(--color-on-surface-variant)" }}>
           <Check className="h-3.5 w-3.5" />
           已保存
         </span>
+      );
+    case "dirty":
+      return (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onSave}
+          className="h-8 px-3 text-xs rounded-xl"
+          style={{ borderColor: "var(--color-primary)", color: "var(--color-primary)" }}
+        >
+          保存
+        </Button>
       );
     case "saving":
       return (
@@ -26,15 +39,16 @@ export function PainSaveIndicator({ saveState, onRetry }: PainSaveIndicatorProps
       );
     case "error":
       return (
-        <span className="inline-flex items-center gap-1.5 text-xs" style={{ color: "var(--color-error)" }}>
-          <AlertTriangle className="h-3.5 w-3.5" />
-          保存失败
-          {onRetry && (
-            <button onClick={onRetry} className="ml-1 underline hover:opacity-80">
-              <RefreshCw className="h-3 w-3 inline" /> 重试
-            </button>
-          )}
-        </span>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={onSave}
+          className="h-8 px-3 text-xs rounded-xl"
+          style={{ borderColor: "var(--color-error)", color: "var(--color-error)" }}
+        >
+          <AlertTriangle className="h-3.5 w-3.5 mr-1" />
+          重试
+        </Button>
       );
   }
 }
