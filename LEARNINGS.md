@@ -4,6 +4,50 @@
 
 条目模板：
 
+## 2026-06-20 · decision-rethink · 006-kanban-reorder-password
+
+**现象 / 决策**: MVP 阶段引入 FTS5 全文搜索是过早优化。`modernc.org/sqlite` 纯 Go 驱动对 FTS5 兼容性极差——`LIKE`/`INSTR` 对 Unicode 无效，`content=` 外部内容表 + UPDATE 触发器直接损坏数据库文件（SQLITE_CORRUPT 267）。最终回退到 Go 侧 `strings.Contains` 过滤，代码更简单且实际可用。
+
+**应对**: 本地单用户 SQLite 项目在 ≤10k 数据量时，不要引入 FTS5。用 Go/Python/JS 侧内存过滤即可。真需要全文搜索时优先评估 CGO 版 `mattn/go-sqlite3` 而非纯 Go 版。
+
+**应用范围**: 所有涉及搜索或 SQLite 高级特性的 feature。
+**相关文件**: `backend/internal/db/sqlite.go`, `backend/internal/pain/store.go`
+
+## 2026-06-20 · pitfall · 006-kanban-reorder-password
+
+**现象 / 决策**: `EnterWorktree` 从 master HEAD 创建干净分支，但不携带之前会话中手动修改但已 commit 的文件。工作树中 `pain-detail-provider.tsx`、`quick-capture-provider.tsx`、`sidebar.tsx` 等均为旧版本，导致反复调试"已修复的 bug"——卡片详情无法输入、快速捕获不显示、修改密码入口缺失。从 git log 看两者指向同一 commit，但实际文件内容不同。
+
+**应对**: 创建 worktree 后立即验证关键文件的预期内容：`grep -c "预期关键字" <文件>`。确认包含预期修改再开始工作。跨会话的累积修复优先 commit 到 master，再开 worktree。
+
+**应用范围**: 工作树中开发的所有 feature。
+**相关文件**: `frontend/components/pain-detail/pain-detail-provider.tsx`, `frontend/components/quick-capture/quick-capture-provider.tsx`, `frontend/components/sidebar/sidebar.tsx`
+
+## 2026-06-20 · pattern · 006-kanban-reorder-password
+
+**现象 / 决策**: fullstack-slice-testing 需要起真栈做接缝断言，但不需要重量级框架。用 bash 写了一份自包含集成测试脚本（`integration_test.sh`），验证契约真实性（JSON shape + HTTP status）和接缝粘合（error mapping + session 保持 + brute-force lock），无需额外依赖，一键可跑。配合 `set -euo pipefail` + `assert_contains` / `assert_not_contains` helper 即可覆盖局部前后端的 ②③ 缺口。
+
+**应对**: 后续 fullstack-slice 补测时复用此模板：圈切片 → 起真栈 → curl 驱动 → bash 断言。复杂场景再引入 Playwright/gstack。
+
+**应用范围**: 所有后端 REST + 前端 fetch 的 fullstack-slice 测试。
+**相关文件**: `backend/tests/integration_test.sh`
+
+## 2026-06-20 · ai-stuck · 006-kanban-reorder-password
+
+**现象 / 决策**: 本 feature 开发中至少 15 次 Edit tool 失败（"String to replace not found"），全部发生在 Go（Tab 缩进）和大段 TSX 替换场景。每次失败后重试不同锚点字符串，平均消耗 2-5 分钟。根本原因是工具对 tab/space 不可见差异高度敏感，且文件在 Read→Edit 之间可能已被 linter 改写。
+
+**应对**: Edit 连续失败 2 次 → 立即改用 Read + Write 全文件替换。多写 10 行代码比反复调试 Edit 快得多。Go 文件尤其优先用 Write。
+
+**应用范围**: 所有需要修改的 Go 文件（Tab 缩进）和超过 5 行替换的 TSX 文件。
+
+## 2026-06-20 · tool-quirk · 006-kanban-reorder-password
+
+**现象 / 决策**: `git worktree remove` 在 Windows 上因文件锁（`Device or resource busy`）和残留工作树文件（`contains modified or untracked files`）反复失败。`--force` 也无效。此外，当 CWD 在 worktree 内部时，`git branch -d` 和 `git worktree remove` 均静默失败或报错。
+
+**应对**: 删除 worktree 前先 `cd` 到主 repo 根目录。如果 `git worktree remove --force` 仍失败，手动 `rm -rf` 目录后 `git worktree prune`。Windows 上可能需要先 `taskkill` 占用 worktree 目录的进程。
+
+**应用范围**: 工作树收尾流程。
+**相关文件**: `.claude/worktrees/`
+
     ## <日期> · <type> · <feature 编号-名>
     **现象 / 决策**: 一句话讲清问题。
     **应对**: 下次怎么做。
