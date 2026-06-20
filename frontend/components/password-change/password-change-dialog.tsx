@@ -83,6 +83,7 @@ export function PasswordChangeDialog({ open, onClose }: PasswordChangeDialogProp
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) handleClose(); }}>
       <DialogContent
+        showCloseButton={false}
         className="sm:max-w-md"
         style={{
           backgroundColor: "var(--color-surface)",

@@ -56,7 +56,7 @@ export function PainFieldEditors(props: PainFieldEditorsProps) {
           value={props.description}
           onChange={(e) => onFieldChange("description", e.target.value)}
           maxLength={10000}
-          rows={8}
+          rows={12}
           className="w-full rounded-xl p-3 resize-none text-base leading-relaxed focus:outline-none focus:ring-2"
           style={{ ...inputBg, fontSize: "var(--design-font-body-md, 1rem)" }}
         />
