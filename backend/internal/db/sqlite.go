@@ -39,7 +39,7 @@ func Open(dbPath string) (*DB, error) {
 	return db, nil
 }
 
-// migrate creates tables if they don't exist.
+// migrate creates tables if they don't exist and applies schema additions.
 func (db *DB) migrate() error {
 	query := `
 	CREATE TABLE IF NOT EXISTS auth (
@@ -65,8 +65,25 @@ func (db *DB) migrate() error {
 
 	`
 
-	_, err := db.Conn.Exec(query)
-	return err
+	if _, err := db.Conn.Exec(query); err != nil {
+		return err
+	}
+
+	// 007-daily-notes: SM-2 columns (idempotent — ignored if already present)
+	sm2Columns := []string{
+		`ALTER TABLE pain_points ADD COLUMN review_interval INTEGER NOT NULL DEFAULT 1`,
+		`ALTER TABLE pain_points ADD COLUMN review_count INTEGER NOT NULL DEFAULT 0`,
+		`ALTER TABLE pain_points ADD COLUMN next_review_date TEXT`,
+		`ALTER TABLE pain_points ADD COLUMN last_review_date TEXT`,
+		`ALTER TABLE pain_points ADD COLUMN last_review_score INTEGER NOT NULL DEFAULT -1`,
+	}
+	for _, col := range sm2Columns {
+		db.Conn.Exec(col) // best-effort; ignore "duplicate column" errors
+	}
+	// Backfill existing rows: set next_review_date = created_at + 1 day for unset rows
+	db.Conn.Exec(`UPDATE pain_points SET next_review_date = datetime(created_at, '+1 day') WHERE next_review_date IS NULL`)
+
+	return nil
 }
 
 // Close closes the database connection.

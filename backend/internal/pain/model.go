@@ -17,6 +17,13 @@ type PainPoint struct {
 	LinkedPains  []string `json:"linkedPains"`
 	CreatedAt    string   `json:"createdAt"`    // ISO 8601
 	UpdatedAt    string   `json:"updatedAt"`    // ISO 8601
+
+	// SM-2 review fields (007-daily-notes)
+	ReviewInterval  int    `json:"reviewInterval"`
+	ReviewCount     int    `json:"reviewCount"`
+	NextReviewDate  string `json:"nextReviewDate,omitempty"`
+	LastReviewDate  string `json:"lastReviewDate,omitempty"`
+	LastReviewScore int    `json:"lastReviewScore"`
 }
 
 // ── Request types ──
@@ -68,4 +75,11 @@ type PatchPainRequest struct {
 	Ease        *int      `json:"ease,omitempty"`        // ICE - E
 	Tags        *[]string `json:"tags,omitempty"`
 	Status      *string   `json:"status,omitempty"`      // F3 drag
+
+	// SM-2 review fields (007-daily-notes)
+	ReviewInterval  *int    `json:"reviewInterval,omitempty"`
+	ReviewCount     *int    `json:"reviewCount,omitempty"`
+	NextReviewDate  *string `json:"nextReviewDate,omitempty"`
+	LastReviewDate  *string `json:"lastReviewDate,omitempty"`
+	LastReviewScore *int    `json:"lastReviewScore,omitempty"`
 }

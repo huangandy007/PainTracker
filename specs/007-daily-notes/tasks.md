@@ -36,11 +36,11 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 [BE] Add SM-2 columns migration to `backend/internal/db/sqlite.go` — 5 new columns: review_interval, review_count, next_review_date, last_review_date, last_review_score per data-model.md
-- [ ] T004 [P] [BE] Add SM-2 fields to `PainPoint` struct + `PatchPainRequest` in `backend/internal/pain/model.go` per `specs/007-daily-notes/data-model.md`
-- [ ] T005 [P] [FE] Enable "📅 每日记录" button in `frontend/components/sidebar/sidebar.tsx` — change `disabled` to link to `/daily-notes` route
+- [x] T003 [BE] Add SM-2 columns migration to `backend/internal/db/sqlite.go` — 5 new columns: review_interval, review_count, next_review_date, last_review_date, last_review_score per data-model.md
+- [x] T004 [P] [BE] Add SM-2 fields to `PainPoint` struct + `PatchPainRequest` in `backend/internal/pain/model.go` per `specs/007-daily-notes/data-model.md`
+- [x] T005 [P] [FE] Enable "📅 每日记录" button in `frontend/components/sidebar/sidebar.tsx` — change `disabled` to link to `/daily-notes` route
   - **DESIGN.md**: `§colors` (on-surface-variant), `§typography` (nav-link)
-- [ ] T006 [FE] Create page skeleton `frontend/app/daily-notes/page.tsx` with `DailyNotesProvider` wrapper, verify route accessible at `/daily-notes`
+- [x] T006 [FE] Create page skeleton `frontend/app/daily-notes/page.tsx` with `DailyNotesProvider` wrapper, verify route accessible at `/daily-notes`
   - **DESIGN.md**: `§colors` (canvas 底色), `§typography` (title-lg 页面标题), `§spacing` (xl section 间距)
   - **ref**: `kanban_board_painmanager/code.html` (整体页面布局节奏)
 

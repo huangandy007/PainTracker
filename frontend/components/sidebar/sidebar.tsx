@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   PanelLeftClose, PanelLeft, Kanban, CalendarDays, Tag, Zap, Lock,
@@ -14,6 +15,7 @@ import { SidebarSearchBox } from "./sidebar-search-box";
 export function Sidebar() {
   const { isUnlocked } = useAuth();
   const { openEditor } = useQuickCapture();
+  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
@@ -100,8 +102,7 @@ export function Sidebar() {
             <SidebarNavItem
               icon={CalendarDays}
               label="📅 每日记录"
-              disabled
-              onClick={() => toast("即将推出", { description: "每日记录功能将在后续版本上线" })}
+              onClick={() => router.push("/daily-notes")}
             />
             <SidebarNavItem
               icon={Tag}
