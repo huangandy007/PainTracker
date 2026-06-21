@@ -79,12 +79,29 @@ function DailyNotesContent() {
         {/* Two-panel: heatmap left, date columns right */}
         <div className="flex-1 flex gap-4 overflow-hidden" style={{}}>
           {/* Heatmap sidebar */}
-          <div style={{ width: 280, flexShrink: 0 }}>
+          <div className="flex flex-col gap-4 overflow-y-auto" style={{ width: 280, flexShrink: 0 }}>
             <MonthHeatmap
               year={year} month={month} dates={dates}
               selectedDate={selectedDate} onSelectDate={selectDate}
               onPrevMonth={handlePrevMonth} onNextMonth={handleNextMonth}
             />
+
+            {/* Selected date detail — directly below heatmap */}
+            {selectedDate && selectedPains.length > 0 && (
+              <div className="flex-shrink-0 max-h-80 overflow-y-auto p-3 rounded-xl"
+                style={{ backgroundColor: "var(--color-surface-container-low)" }}>
+                <h3 className="mb-2 text-sm font-semibold" style={{ color: "var(--color-ink)" }}>
+                  {selectedDate} · {selectedPains.length} 条
+                </h3>
+                <DailyPainCardList pains={selectedPains} reviewDueIds={reviewDueIds}
+                  onCardClick={handleCardClick} onReviewClick={handleReviewClick} />
+              </div>
+            )}
+            {selectedDate && selectedPains.length === 0 && (
+              <p className="text-sm text-center py-4" style={{ color: "var(--color-muted)" }}>
+                这天没有记录
+              </p>
+            )}
           </div>
 
           {/* Date group columns — horizontal row (like kanban lanes) */}
@@ -153,17 +170,6 @@ function DailyNotesContent() {
           </div>
         </div>
 
-        {/* Selected date detail — outside scroll container so it's visible */}
-        {selectedDate && selectedPains.length > 0 && (
-          <div className="flex-shrink-0 max-h-64 overflow-y-auto p-4 rounded-xl"
-            style={{ backgroundColor: "var(--color-surface-container-low)" }}>
-            <h3 className="mb-3" style={{ color: "var(--color-ink)", fontSize: "var(--design-font-title-md, 18px)", fontWeight: 600 }}>
-              {selectedDate}
-            </h3>
-            <DailyPainCardList pains={selectedPains} reviewDueIds={reviewDueIds}
-              onCardClick={handleCardClick} onReviewClick={handleReviewClick} />
-          </div>
-        )}
       </main>
 
       {reviewPain && (
