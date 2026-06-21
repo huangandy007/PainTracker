@@ -106,15 +106,15 @@
   - **DESIGN.md**: `§colors` (primary 确认按钮, on-primary 按钮文字, error 删除强调, surface 对话框背景, brand-ochre 回顾主题色), `§typography` (body-md 选项文字, button 按钮), `§rounded` (xl 对话框, md 按钮), `§spacing` (md 选项间 gap, lg 对话框内 padding)
   - **ref**: `card_details_painmanager/code.html` (对话框/面板模式)
   - **shadcn**: `Dialog`（对话框容器）, `Button`（确认/取消）
-- [ ] T023 [FE] [US2] Wire review-due query into `DailyNotesProvider` — fetch `GET /api/pains/review-due` on page load, mark overdue cards
-- [ ] T024 [FE] [US2] Apply orange highlight to due cards in `DailyPainCardList`
+- [x] T023 [FE] [US2] Wire review-due query into `DailyNotesProvider` — fetch `GET /api/pains/review-due` on page load, mark overdue cards
+- [x] T024 [FE] [US2] Apply orange highlight to due cards in `DailyPainCardList`
   - Left border `var(--color-brand-ochre)`, orange "回顾" badge per spec FR-005
   - **DESIGN.md**: `§colors` (brand-ochre 左边框 + 角标底色, on-dark 角标文字), `§rounded` (pill 角标), `§typography` (caption-uppercase 角标文字)
-- [ ] T025 [FE] [US2] Add "待回顾 N" badge to date group header in `DailyDateGroup`
+- [x] T025 [FE] [US2] Add "待回顾 N" badge to date group header in `DailyDateGroup`
   - **DESIGN.md**: `§colors` (brand-ochre 底色, on-dark 文字), `§rounded` (pill), `§typography` (caption-uppercase), `§spacing` (xxs 内 padding)
-- [ ] T026 [FE] [US2] Wire review flow: click due card → `ReviewRatingDialog` → submit score → POST review → close dialog → open `PainDetailPanel` per spec FR-007
+- [x] T026 [FE] [US2] Wire review flow: click due card → `ReviewRatingDialog` → submit score → POST review → close dialog → open `PainDetailPanel` per spec FR-007
   - **ref**: `card_details_painmanager/code.html` (详情面板滑入)
-- [ ] T027 [FE] [US2] Add API function `fetchReviewDue()` + `submitReview()` in `frontend/lib/pain/api.ts`
+- [x] T027 [FE] [US2] Add API function `fetchReviewDue()` + `submitReview()` in `frontend/lib/pain/api.ts`
 
 **Checkpoint**: US2 fully functional — SM-2 cards auto-highlight, rating dialog works, intervals advance/regress/reset correctly
 
@@ -129,12 +129,12 @@
 ### Implementation for User Story 3
 
 - [x] T028 [BE] [US3] Add SM-2 reset on status change in `backend/internal/pain/service.go` — when status changes from "resolved" to any other, reset reviewInterval=1, reviewCount=0, nextReviewDate=today+1 per spec FR-011
-- [ ] T029 [FE] [US3] Add status dropdown to daily-note cards in `frontend/components/daily-notes/daily-pain-card-list.tsx`
+- [x] T029 [FE] [US3] Add status dropdown to daily-note cards in `frontend/components/daily-notes/daily-pain-card-list.tsx`
   - Reuse existing `Select` component for status options per spec FR-012
   - **DESIGN.md**: `§colors` (surface-container-low 下拉底色, outline-variant 边框), `§rounded` (md 下拉框)
   - **ref**: `card_details_painmanager/code.html` (表单下拉样式)
   - **shadcn**: `Select`（项目已有组件，复用不改样式）
-- [ ] T030 [FE] [US3] Wire status change handler in `DailyNotesProvider` — call existing `PATCH /api/pains/:id` with new status, update local state immediately per US3 Acceptance Scenarios
+- [x] T030 [FE] [US3] Wire status change handler in `DailyNotesProvider` — call existing `PATCH /api/pains/:id` with new status, update local state immediately per US3 Acceptance Scenarios
 
 **Checkpoint**: US3 fully functional — status switching works, SM-2 resets on "已解决→其他"
 
@@ -144,10 +144,10 @@
 
 **Purpose**: Tests, validation, final quality
 
-- [ ] T031 [P] [FE] Write frontend component test for `ReviewRatingDialog` in `frontend/tests/007-daily-notes.test.tsx` — test: renders 3 options, submit triggers callback with correct score
-- [ ] T032 [P] [FE] Write frontend component test for `MonthHeatmap` in `frontend/tests/007-daily-notes.test.tsx` — test: renders correct grid cells, highlights today
-- [ ] T033 [BE] Run backend tests `cd backend && go test ./...` — all existing + new SM-2 tests must pass
-- [ ] T034 [INT] Run frontend tests `cd frontend && npx vitest run` — all existing + new daily-notes tests must pass
+- [x] T031 [P] [FE] Write frontend component test for `ReviewRatingDialog` in `frontend/tests/007-daily-notes.test.tsx` — test: renders 3 options, submit triggers callback with correct score
+- [x] T032 [P] [FE] Write frontend component test for `MonthHeatmap` in `frontend/tests/007-daily-notes.test.tsx` — test: renders correct grid cells, highlights today
+- [x] T033 [BE] Run backend tests `cd backend && go test ./...` — all existing + new SM-2 tests must pass
+- [x] T034 [INT] Run frontend tests `cd frontend && npx vitest run` — all existing + new daily-notes tests must pass
 - [ ] T035 [INT] Run quickstart.md validation scenarios — manual verification per `specs/007-daily-notes/quickstart.md` scenarios S1-S8
 
 ---

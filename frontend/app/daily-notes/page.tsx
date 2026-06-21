@@ -24,27 +24,21 @@ function DailyNotesContent() {
     yesterdayPains,
     lastWeekPains,
     olderPains,
+    reviewDueIds,
     isEmpty,
+    changePainStatus,
   } = useDailyNotes();
 
   const { openEditor } = useQuickCapture();
   const router = useRouter();
 
   const [reviewPain, setReviewPain] = useState<PainPoint | null>(null);
+  const [statusChangeId, setStatusChangeId] = useState<string | null>(null);
 
-  // Compute review-due IDs cross all groups
-  const today = new Date().toISOString().slice(0, 10);
-  const allPains = [...todayPains, ...yesterdayPains, ...lastWeekPains, ...olderPains];
-  const reviewDueIds = new Set(
-    allPains
-      .filter(
-        (p) =>
-          p.nextReviewDate &&
-          p.nextReviewDate <= today &&
-          p.reviewCount < 5
-      )
-      .map((p) => p.id)
-  );
+  async function handleStatusChange(id: string, newStatus: string) {
+    await changePainStatus(id, newStatus);
+    setStatusChangeId(null);
+  }
 
   function handleCardClick(pain: PainPoint) {
     // Navigate to kanban to view detail (detail panel requires kanban context)

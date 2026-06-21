@@ -3,29 +3,25 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import type { DateInfo, PainPoint } from "@/lib/pain/types";
-import { fetchDates, fetchPainsByDateRange } from "@/lib/pain/api";
+import { fetchDates, fetchPainsByDateRange, fetchReviewDue, updatePainStatus } from "@/lib/pain/api";
 
 interface DailyNotesContextValue {
-  // Month state
   year: number;
   month: number;
   setYear: (y: number) => void;
   setMonth: (m: number) => void;
-  // Date data
   dates: DateInfo[];
   loading: boolean;
-  // Selected date
   selectedDate: string | null;
   selectDate: (date: string) => void;
-  // Pain cards for selected date
   selectedPains: PainPoint[];
-  // Group levels (today, yesterday, lastWeek, older)
   todayPains: PainPoint[];
   yesterdayPains: PainPoint[];
   lastWeekPains: PainPoint[];
   olderPains: PainPoint[];
-  // Empty state
+  reviewDueIds: Set<string>;
   isEmpty: boolean;
+  changePainStatus: (id: string, status: string) => Promise<void>;
 }
 
 const DailyNotesContext = createContext<DailyNotesContextValue | null>(null);
@@ -53,89 +49,98 @@ export function DailyNotesProvider({ children }: { children: ReactNode }) {
   const [dates, setDates] = useState<DateInfo[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [reviewDueIds, setReviewDueIds] = useState<Set<string>>(new Set());
 
   const [todayPains, setTodayPains] = useState<PainPoint[]>([]);
   const [yesterdayPains, setYesterdayPains] = useState<PainPoint[]>([]);
   const [lastWeekPains, setLastWeekPains] = useState<PainPoint[]>([]);
   const [olderPains, setOlderPains] = useState<PainPoint[]>([]);
-
   const [selectedPains, setSelectedPains] = useState<PainPoint[]>([]);
 
-  const dateSet = new Set(dates.map((d) => d.date));
-
-  // Fetch dates list
-  const loadDates = useCallback(async () => {
+  // Fetch dates + review-due on mount
+  const loadData = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetchDates();
-      setDates(res.dates);
+      const [datesRes, reviewRes] = await Promise.all([
+        fetchDates(),
+        fetchReviewDue(),
+      ]);
+      setDates(datesRes.dates);
+      setReviewDueIds(new Set(reviewRes.pains.map((p) => p.id)));
     } catch {
-      toast.error("加载日期列表失败");
+      toast.error("加载数据失败");
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    loadDates();
-  }, [loadDates]);
+    loadData();
+  }, [loadData]);
 
-  // Load today's pains
+  // Load group pains
   useEffect(() => {
     const todayStr = dateStr(now);
     const tomorrowStr = dateStr(addDays(now, 1));
     fetchPainsByDateRange(tomorrowStr, todayStr).then(setTodayPains).catch(() => {});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Load yesterday's pains
   useEffect(() => {
     const yesterdayStr = dateStr(addDays(now, -1));
     const todayStr = dateStr(now);
     fetchPainsByDateRange(todayStr, yesterdayStr).then(setYesterdayPains).catch(() => {});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Load last week's pains (2-7 days ago)
   useEffect(() => {
     const weekAgo = dateStr(addDays(now, -7));
     const yesterday = dateStr(addDays(now, -1));
     fetchPainsByDateRange(yesterday, weekAgo).then(setLastWeekPains).catch(() => {});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Load older pains (>7 days)
   useEffect(() => {
     const weekAgo = dateStr(addDays(now, -7));
     fetchPainsByDateRange(weekAgo, "1970-01-01").then(setOlderPains).catch(() => {});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Load selected date pains
-  const selectDate = useCallback(
-    (date: string) => {
-      setSelectedDate(date);
-      const nextDay = dateStr(addDays(new Date(date + "T00:00:00"), 1));
-      fetchPainsByDateRange(nextDay, date).then(setSelectedPains).catch(() => {});
-    },
-    []
-  );
+  const selectDate = useCallback((date: string) => {
+    setSelectedDate(date);
+    const nextDay = dateStr(addDays(new Date(date + "T00:00:00"), 1));
+    fetchPainsByDateRange(nextDay, date).then(setSelectedPains).catch(() => {});
+  }, []);
+
+  const changePainStatus = useCallback(async (id: string, status: string) => {
+    await updatePainStatus(id, status);
+    // Refresh all data
+    const todayStr = dateStr(now);
+    const tomorrowStr = dateStr(addDays(now, 1));
+    const yesterdayStr = dateStr(addDays(now, -1));
+    const weekAgo = dateStr(addDays(now, -7));
+
+    const [t, y, lw, old, rd] = await Promise.all([
+      fetchPainsByDateRange(tomorrowStr, todayStr),
+      fetchPainsByDateRange(todayStr, yesterdayStr),
+      fetchPainsByDateRange(yesterdayStr, weekAgo),
+      fetchPainsByDateRange(weekAgo, "1970-01-01"),
+      fetchReviewDue(),
+    ]);
+    setTodayPains(t);
+    setYesterdayPains(y);
+    setLastWeekPains(lw);
+    setOlderPains(old);
+    setReviewDueIds(new Set(rd.pains.map((p) => p.id)));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const isEmpty = !loading && dates.length === 0;
 
   return (
     <DailyNotesContext.Provider
       value={{
-        year,
-        month,
-        setYear,
-        setMonth,
-        dates,
-        loading,
-        selectedDate,
-        selectDate,
-        selectedPains,
-        todayPains,
-        yesterdayPains,
-        lastWeekPains,
-        olderPains,
-        isEmpty,
+        year, month, setYear, setMonth,
+        dates, loading,
+        selectedDate, selectDate, selectedPains,
+        todayPains, yesterdayPains, lastWeekPains, olderPains,
+        reviewDueIds, isEmpty,
+        changePainStatus,
       }}
     >
       {children}
