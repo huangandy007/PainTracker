@@ -107,8 +107,9 @@ export function DailyNotesProvider({ children }: { children: ReactNode }) {
 
   const selectDate = useCallback((date: string) => {
     setSelectedDate(date);
+    setSelectedPains([]); // clear stale data immediately
     const nextDay = dateStr(addDays(new Date(date + "T00:00:00"), 1));
-    fetchPainsByDateRange(nextDay, date).then(setSelectedPains).catch(() => {});
+    fetchPainsByDateRange(nextDay, date).then(setSelectedPains).catch(() => setSelectedPains([]));
   }, []);
 
   const changePainStatus = useCallback(async (id: string, status: string) => {

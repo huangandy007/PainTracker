@@ -87,20 +87,27 @@ function DailyNotesContent() {
             />
 
             {/* Selected date detail — directly below heatmap */}
-            {selectedDate && selectedPains.length > 0 && (
-              <div className="flex-shrink-0 max-h-80 overflow-y-auto p-3 rounded-xl"
-                style={{ backgroundColor: "var(--color-surface-container-low)" }}>
-                <h3 className="mb-2 text-sm font-semibold" style={{ color: "var(--color-ink)" }}>
-                  {selectedDate} · {selectedPains.length} 条
-                </h3>
-                <DailyPainCardList pains={selectedPains} reviewDueIds={reviewDueIds}
-                  onCardClick={handleCardClick} onReviewClick={handleReviewClick} />
-              </div>
-            )}
-            {selectedDate && selectedPains.length === 0 && (
-              <p className="text-sm text-center py-4" style={{ color: "var(--color-muted)" }}>
-                这天没有记录
-              </p>
+            {selectedDate && (
+              selectedPains.length > 0 ? (
+                <div className="flex-shrink-0 max-h-80 overflow-y-auto p-3 rounded-xl"
+                  style={{ backgroundColor: "var(--color-surface-container-low)" }}>
+                  <h3 className="mb-2 text-sm font-semibold" style={{ color: "var(--color-ink)" }}>
+                    {selectedDate} · {selectedPains.length} 条
+                  </h3>
+                  <DailyPainCardList pains={selectedPains} reviewDueIds={reviewDueIds}
+                    onCardClick={handleCardClick} onReviewClick={handleReviewClick} />
+                </div>
+              ) : (
+                <div className="text-center py-6 px-3 rounded-xl"
+                  style={{ backgroundColor: "var(--color-surface-container-low)" }}>
+                  <p className="text-sm" style={{ color: "var(--color-on-surface-variant)" }}>
+                    {selectedDate}
+                  </p>
+                  <p className="text-xs mt-1" style={{ color: "var(--color-muted)" }}>
+                    这天没有记录
+                  </p>
+                </div>
+              )
             )}
           </div>
 
