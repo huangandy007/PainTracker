@@ -25,8 +25,8 @@
 
 **Purpose**: 确保依赖就绪，创建组件目录
 
-- [ ] T001 [INT] Verify `@dnd-kit/sortable` installed in `frontend/package.json` — run `npm install` if missing
-- [ ] T002 [INT] Create directory structure: `frontend/app/daily-notes/` and `frontend/components/daily-notes/`
+- [x] T001 [INT] Verify `@dnd-kit/sortable` installed in `frontend/package.json` — run `npm install` if missing
+- [x] T002 [INT] Create directory structure: `frontend/app/daily-notes/` and `frontend/components/daily-notes/`
 
 ---
 

@@ -2,11 +2,12 @@
 
 ## 当前任务
 
-[>] T001 · 验证 `@dnd-kit/sortable` 依赖 + 创建组件目录结构
+[>] T003 · 添加 SM-2 columns 迁移到 backend/internal/db/sqlite.go
 
 ## 已完成
 
-（尚未开始实现）
+- [x] T001 — 验证 @dnd-kit/sortable 依赖 + npm install
+- [x] T002 — 创建 frontend/app/daily-notes/ + frontend/components/daily-notes/
 
 ## 阻塞项
 
@@ -14,4 +15,4 @@
 
 ## 最后更新
 
-2026-06-21 16:00
+2026-06-21 16:15
