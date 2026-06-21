@@ -122,8 +122,7 @@ export function Sidebar() {
               className="flex items-center gap-2 px-3 py-2 w-full rounded-lg hover:bg-surface-container-highest transition-colors text-sm font-medium"
               style={{ color: "var(--color-on-surface-variant)" }}
             >
-              <Lock className="h-4 w-4" />
-              🔒 修改密码
+              <Lock className="h-4 w-4" />修改密码
             </button>
           </div>
         </>

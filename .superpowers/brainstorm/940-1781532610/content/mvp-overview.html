@@ -1,0 +1,98 @@
+<h2>痛点梳理工具 — MVP 产品形态概览</h2>
+<p class="subtitle">基于 01-产品形态.md 调研：Obsidian（本地+链接）+ Notion（多视图）+ Daily Notes（零摩擦）融合方案</p>
+
+<div class="section">
+  <h3>整体信息架构</h3>
+
+<div class="mockup">
+  <div class="mockup-header">痛点梳理工具 — 个人工作台</div>
+  <div class="mockup-body">
+    <div style="display: flex; height: 360px;">
+      <!-- 左侧边栏 -->
+      <div class="mock-sidebar" style="width: 180px; min-width: 180px; padding: 10px;">
+        <div style="font-weight: bold; margin-bottom: 12px;">📋 PainTracker</div>
+        <div style="background: #e8f0fe; padding: 6px 8px; border-radius: 4px; margin-bottom: 8px;">📥 快速捕获</div>
+        <div style="padding: 6px 8px; margin-bottom: 4px;">📅 每日记录</div>
+        <div style="padding: 6px 8px; margin-bottom: 4px; background: #d4e6ff; border-radius: 4px; font-weight: bold;">📌 看板视图</div>
+        <div style="padding: 6px 8px; margin-bottom: 4px;">🏷 标签管理</div>
+        <div style="padding: 6px 8px; margin-bottom: 4px;">🔍 搜索</div>
+        <div style="margin-top: 24px; border-top: 1px solid #ddd; padding-top: 10px;">
+          <div style="padding: 4px 8px; font-size: 11px; color: #999;">📊 图谱（v2）</div>
+          <div style="padding: 4px 8px; font-size: 11px; color: #999;">🤖 AI 分析（v2）</div>
+          <div style="padding: 4px 8px; font-size: 11px; color: #999;">🔗 双向链接（v2）</div>
+        </div>
+      </div>
+
+      <!-- 主区域 — 六列看板 -->
+      <div class="mock-content" style="flex: 1; padding: 10px; overflow-x: auto;">
+        <div style="font-size: 12px; font-weight: bold; margin-bottom: 8px;">痛点工作流（六列看板）</div>
+        <div style="display: flex; gap: 8px; min-width: 780px;">
+          <div style="background: #f0f0f0; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+            <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #666;">📥 待收集</div>
+            <div class="placeholder" style="font-size: 10px;">跨部门数据不一致</div>
+            <div class="placeholder" style="font-size: 10px; margin-top: 4px;">审批流程太慢</div>
+          </div>
+          <div style="background: #fff3e0; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+            <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #e65100;">📝 已记录</div>
+            <div class="placeholder" style="font-size: 10px;">#流程 #跨部门</div>
+          </div>
+          <div style="background: #e3f2fd; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+            <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #1565c0;">🔍 分析中</div>
+            <div class="placeholder" style="font-size: 10px;">鱼骨图根因分析</div>
+          </div>
+          <div style="background: #e8f5e9; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+            <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #2e7d32;">💡 方案中</div>
+            <div class="placeholder" style="font-size: 10px;">建议：统一数据出口</div>
+          </div>
+          <div style="background: #fce4ec; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+            <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #c62828;">🚀 推动中</div>
+            <div class="placeholder" style="font-size: 10px;">已提给技术部 Q3</div>
+          </div>
+          <div style="background: #f5f5f5; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+            <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #333;">✅ 已解决</div>
+            <div class="placeholder" style="font-size: 10px; opacity: 0.5;">历史归档</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+  <h3>核心设计原则（来自调研结论）</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+    <div style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+      <h4>✅ 做这些</h4>
+      <ul style="margin: 0; padding-left: 16px; font-size: 13px;">
+        <li>看板视图 — 痛点工作流核心界面（★★★★★）</li>
+        <li>零摩擦录入 — Daily Notes 模式打开即写</li>
+        <li>本地存储 — Markdown + SQLite，数据自主</li>
+        <li>标签体系 — 多维分类（#部门 #类型 #紧急度）</li>
+        <li>ICE 优先级 — 影响 × 信心 × 容易度</li>
+      </ul>
+    </div>
+    <div style="background: #fff5f5; padding: 12px; border-radius: 8px;">
+      <h4>❌ 砍掉这些</h4>
+      <ul style="margin: 0; padding-left: 16px; font-size: 13px;">
+        <li>实时协作编辑 — 个人工具不需要</li>
+        <li>@提及 / 权限 / SSO — 团队功能的噪音</li>
+        <li>审批工作流 — 完全不需要</li>
+        <li>知识图谱 — Phase 3 再说</li>
+        <li>AI RAG 自动分析 — Phase 2 再说</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>技术架构（方案7，7.0/10）</h3>
+  <div style="background: #f0f4ff; padding: 12px; border-radius: 8px; font-size: 13px;">
+    <code style="background: #e0e7ff; padding: 2px 6px; border-radius: 3px;">Go 后端</code> +
+    <code style="background: #e0e7ff; padding: 2px 6px; border-radius: 3px;">Next.js 15 + React 19</code> +
+    <code style="background: #e0e7ff; padding: 2px 6px; border-radius: 3px;">shadcn/ui</code> +
+    <code style="background: #e0e7ff; padding: 2px 6px; border-radius: 3px;">SQLite</code> +
+    <code style="background: #e0e7ff; padding: 2px 6px; border-radius: 3px;">Markdown 文件</code>
+    <br>参考 Memos API 设计 · 自建全栈 · 零许可证负担 · 本地优先
+  </div>
+</div>

@@ -1,0 +1,126 @@
+<h2>每日记录 (F6) + 标签管理 (F8) — 设计总结</h2>
+<p class="subtitle">以下为本次 brainstorming 确认的全部设计决策，确认后将写入 spec 文档</p>
+
+<div class="section">
+  <h3>📅 每日记录 (F6) · 设计决策清单</h3>
+  <div class="mockup">
+    <div class="mockup-body" style="padding:16px; text-align:left; font-size:13px;">
+      <table style="width:100%; border-collapse:collapse;">
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <th style="text-align:left; padding:8px; color:var(--color-on-surface-variant); width:30%;">维度</th>
+          <th style="text-align:left; padding:8px; color:var(--color-on-surface-variant);">决策</th>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">定位</td>
+          <td style="padding:8px;">纯痛点时间线 — 日期为索引，不包含独立日记正文</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">导航方式</td>
+          <td style="padding:8px;">月度小型热力图 — 有痛点日期用色块标记（深浅=数量），点击日期下方展开当天痛点</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">日期分组</td>
+          <td style="padding:8px;">今天 / 昨天 / 上周 / 更早 — 有痛点日期标出，无痛点日期不显示</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">卡片展示</td>
+          <td style="padding:8px;">复用 KanbanCard 组件，与看板卡片完全一致</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">卡片交互</td>
+          <td style="padding:8px;">点击 → 右侧详情面板（复用 F5）；状态切换按钮直接改 status（不跨视图拖拽）</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">SM-2 触发</td>
+          <td style="padding:8px;">自动标记模式 — 打开页面即显示到期回顾卡片（橙色左边框 + 橙色"回顾"角标）</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">SM-2 回顾流程</td>
+          <td style="padding:8px;">点击待回顾卡片 → 弹出回顾打分（0轻松/1模糊/2忘记）→ 打完分再打开详情</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">SM-2 间隔</td>
+          <td style="padding:8px;">1 → 3 → 7 → 14 → 30 天 → 已内化；答错回退一档/归零</td>
+        </tr>
+        <tr>
+          <td style="padding:8px; font-weight:600;">路由</td>
+          <td style="padding:8px;">侧边栏"📅 每日记录"按钮 → 切换到独立全屏页面</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>🏷 标签管理 (F8) · 设计决策清单</h3>
+  <div class="mockup">
+    <div class="mockup-body" style="padding:16px; text-align:left; font-size:13px;">
+      <table style="width:100%; border-collapse:collapse;">
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <th style="text-align:left; padding:8px; color:var(--color-on-surface-variant); width:30%;">维度</th>
+          <th style="text-align:left; padding:8px; color:var(--color-on-surface-variant);">决策</th>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">布局</td>
+          <td style="padding:8px;">侧边抽屉（右侧滑出），看板作为背景可见</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">标签结构</td>
+          <td style="padding:8px;">层级标签树 #领域/类别，/ 分隔层级</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">排序</td>
+          <td style="padding:8px;">按使用频率降序，每个标签显示关联痛点计数</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">新建标签</td>
+          <td style="padding:8px;">抽屉顶部"新建标签"按钮 — 可独立创建空标签（支持 #领域/类别 层级语法）</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">操作触发</td>
+          <td style="padding:8px;">每个标签右侧 ⋯ 三点按钮 → 弹出菜单（重命名 / 合并到... / 删除）</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">重命名</td>
+          <td style="padding:8px;">内联编辑，回车保存/Esc取消；所有关联痛点标签自动更新</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">合并</td>
+          <td style="padding:8px;">拖拽标签 A 到标签 B = 合并 → 确认弹窗 → A 下全部痛点标签改为 B → 删除 A</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--color-outline-variant);">
+          <td style="padding:8px; font-weight:600;">删除</td>
+          <td style="padding:8px;">⋯ → 删除 → 二次确认（说明 N 条关联痛点不受影响）→ 仅删标签，不移除痛点</td>
+        </tr>
+        <tr>
+          <td style="padding:8px; font-weight:600;">筛选</td>
+          <td style="padding:8px;">点击标签 → 筛选标签下的痛点列表（在抽屉内显示或切换看板过滤 — 待细化）</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>架构预览</h3>
+  <div class="mockup">
+    <div class="mockup-body" style="padding:16px; text-align:left; font-size:13px;">
+      <p><strong>每日记录 · 后端新增：</strong></p>
+      <p style="font-size:12px; color:var(--color-on-surface-variant); padding-left:12px;">
+        GET /api/pains?before=&after=&limit= (按日期范围查询)<br>
+        GET /api/pains/review-due (SM-2 到期卡片)<br>
+        POST /api/pains/:id/review (记录回顾结果，更新 SM-2 间隔)<br>
+        GET /api/pains/dates (返回有痛点的日期列表，用于热力图)
+      </p>
+      <p style="margin-top:12px;"><strong>标签管理 · 后端新增：</strong></p>
+      <p style="font-size:12px; color:var(--color-on-surface-variant); padding-left:12px;">
+        GET /api/tags (全部标签 + 频率排序 + 痛点计数)<br>
+        POST /api/tags (新建空标签)<br>
+        PUT /api/tags/:name/rename (重命名，更新全部关联痛点)<br>
+        PUT /api/tags/:name/merge (合并到目标标签)<br>
+        DELETE /api/tags/:name (仅删标签，不移除痛点)<br>
+        GET /api/pains?tag=xxx (按标签筛选痛点)
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,300 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - link "Skip to content" [ref=e4] [cursor=pointer]:
+        - /url: "#start-of-content"
+      - banner [ref=e6]:
+        - heading "Navigation Menu" [level=2] [ref=e7]
+        - generic [ref=e9]:
+          - button "Toggle navigation" [ref=e11] [cursor=pointer]
+          - link "Homepage" [ref=e17] [cursor=pointer]:
+            - /url: /
+            - img [ref=e18]
+          - generic [ref=e20]:
+            - link "Sign in" [ref=e21] [cursor=pointer]:
+              - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fusememos%2Fmemos%2Ftree%2Fmain%2Finternal
+            - button "Appearance settings" [ref=e24] [cursor=pointer]:
+              - img
+    - main [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e32]:
+            - img [ref=e33]
+            - link "usememos" [ref=e36] [cursor=pointer]:
+              - /url: /usememos
+            - generic [ref=e37]: /
+            - strong [ref=e38]:
+              - link "memos" [ref=e39] [cursor=pointer]:
+                - /url: /usememos/memos
+            - generic [ref=e40]: Public
+          - generic [ref=e41]:
+            - list:
+              - listitem [ref=e42]:
+                - link "Sponsor @usememos" [ref=e43] [cursor=pointer]:
+                  - /url: /sponsors/usememos
+                  - generic [ref=e45]:
+                    - img [ref=e46]
+                    - text: Sponsor
+              - listitem [ref=e48]:
+                - link "You must be signed in to change notification settings" [ref=e49] [cursor=pointer]:
+                  - /url: /login?return_to=%2Fusememos%2Fmemos
+                  - img [ref=e50]
+                  - text: Notifications
+              - listitem [ref=e52]:
+                - link "Fork 4.5k" [ref=e53] [cursor=pointer]:
+                  - /url: /login?return_to=%2Fusememos%2Fmemos
+                  - img [ref=e54]
+                  - text: Fork
+                  - generic "4,473" [ref=e56]: 4.5k
+              - listitem [ref=e57]:
+                - link "You must be signed in to star a repository" [ref=e59] [cursor=pointer]:
+                  - /url: /login?return_to=%2Fusememos%2Fmemos
+                  - img [ref=e60]
+                  - text: Star
+                  - generic "60787 users starred this repository" [ref=e62]: 60.8k
+        - navigation "Repository" [ref=e63]:
+          - list [ref=e64]:
+            - listitem [ref=e65]:
+              - link "Code" [ref=e66] [cursor=pointer]:
+                - /url: /usememos/memos
+                - img [ref=e67]
+                - generic [ref=e69]: Code
+            - listitem [ref=e70]:
+              - link "Issues 11" [ref=e71] [cursor=pointer]:
+                - /url: /usememos/memos/issues
+                - img [ref=e72]
+                - generic [ref=e75]: Issues
+                - generic "11" [ref=e76]
+            - listitem [ref=e77]:
+              - link "Pull requests 14" [ref=e78] [cursor=pointer]:
+                - /url: /usememos/memos/pulls
+                - img [ref=e79]
+                - generic [ref=e81]: Pull requests
+                - generic "14" [ref=e82]
+            - listitem [ref=e83]:
+              - link "Discussions" [ref=e84] [cursor=pointer]:
+                - /url: /usememos/memos/discussions
+                - img [ref=e85]
+                - generic [ref=e87]: Discussions
+            - listitem [ref=e88]:
+              - link "Actions" [ref=e89] [cursor=pointer]:
+                - /url: /usememos/memos/actions
+                - img [ref=e90]
+                - generic [ref=e92]: Actions
+            - listitem [ref=e93]:
+              - link "Security and quality 1" [ref=e94] [cursor=pointer]:
+                - /url: /usememos/memos/security
+                - img [ref=e95]
+                - generic [ref=e97]: Security and quality
+                - generic "1" [ref=e98]
+            - listitem [ref=e99]
+          - button "Additional navigation options" [ref=e103] [cursor=pointer]:
+            - img
+      - generic [ref=e114]:
+        - generic [ref=e118]:
+          - generic [ref=e119]:
+            - heading "Expand file tree" [level=2] [ref=e121]:
+              - button "Expand file tree" [ref=e122] [cursor=pointer]:
+                - img [ref=e123]
+            - button "main branch" [ref=e127] [cursor=pointer]:
+              - generic [ref=e128]:
+                - generic [ref=e130]:
+                  - img [ref=e132]
+                  - generic [ref=e135]: main
+                - generic:
+                  - img
+            - generic [ref=e137]:
+              - navigation "Breadcrumbs" [ref=e138]:
+                - heading "Breadcrumbs" [level=2] [ref=e139]
+                - list [ref=e140]:
+                  - listitem [ref=e141]:
+                    - link "memos" [ref=e142] [cursor=pointer]:
+                      - /url: /usememos/memos/tree/main
+              - generic [ref=e143]:
+                - text: /
+                - heading "internal" [level=1] [ref=e144]
+                - text: /
+              - button "Copy path" [ref=e145] [cursor=pointer]:
+                - img [ref=e146]
+          - generic [ref=e151]:
+            - heading "Directory actions" [level=2] [ref=e152]
+            - generic [ref=e155]:
+              - img [ref=e157]
+              - combobox "Go to file" [ref=e159]
+            - heading "More options" [level=2] [ref=e160]
+            - button "More options" [ref=e161] [cursor=pointer]:
+              - img [ref=e162]
+        - generic [ref=e164]:
+          - generic [ref=e166]:
+            - heading "Latest commit" [level=2] [ref=e167]
+            - generic [ref=e170]:
+              - heading "History" [level=2] [ref=e171]
+              - link "View commit history for this file." [ref=e173] [cursor=pointer]:
+                - /url: /usememos/memos/commits/main/internal
+                - generic [ref=e174]:
+                  - generic:
+                    - img
+          - generic [ref=e176]:
+            - heading "Folders and files" [level=2] [ref=e177]
+            - table "Folders and files" [ref=e178]:
+              - rowgroup [ref=e179]:
+                - row "Name Last commit message Last commit date" [ref=e180]:
+                  - columnheader "Name" [ref=e181]
+                  - columnheader "Last commit message" [ref=e182]:
+                    - generic "Last commit message" [ref=e183]
+                  - columnheader "Last commit date" [ref=e184]:
+                    - generic "Last commit date" [ref=e185]
+              - rowgroup [ref=e186]:
+                - row "parent directory Parent directory" [ref=e187]:
+                  - cell "parent directory Parent directory" [ref=e188]:
+                    - heading "parent directory" [level=3] [ref=e189]
+                    - link "Parent directory" [ref=e190] [cursor=pointer]:
+                      - /url: /usememos/memos/tree/main
+                      - generic [ref=e191]:
+                        - img [ref=e192]
+                        - text: ..
+                - row "ai, (Directory)" [ref=e194]:
+                  - cell "ai, (Directory)" [ref=e195]:
+                    - generic [ref=e196]:
+                      - img [ref=e197]
+                      - link "ai, (Directory)" [ref=e202] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/ai
+                        - text: ai
+                  - cell [ref=e203]
+                  - cell [ref=e205]
+                - row "base, (Directory)" [ref=e208]:
+                  - cell "base, (Directory)" [ref=e209]:
+                    - generic [ref=e210]:
+                      - img [ref=e211]
+                      - link "base, (Directory)" [ref=e216] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/base
+                        - text: base
+                  - cell [ref=e217]
+                  - cell [ref=e219]
+                - row "cron, (Directory)" [ref=e222]:
+                  - cell "cron, (Directory)" [ref=e223]:
+                    - generic [ref=e224]:
+                      - img [ref=e225]
+                      - link "cron, (Directory)" [ref=e230] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/cron
+                        - text: cron
+                  - cell [ref=e231]
+                  - cell [ref=e233]
+                - row "email, (Directory)" [ref=e236]:
+                  - cell "email, (Directory)" [ref=e237]:
+                    - generic [ref=e238]:
+                      - img [ref=e239]
+                      - link "email, (Directory)" [ref=e244] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/email
+                        - text: email
+                  - cell [ref=e245]
+                  - cell [ref=e247]
+                - row "filter, (Directory)" [ref=e250]:
+                  - cell "filter, (Directory)" [ref=e251]:
+                    - generic [ref=e252]:
+                      - img [ref=e253]
+                      - link "filter, (Directory)" [ref=e258] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/filter
+                        - text: filter
+                  - cell [ref=e259]
+                  - cell [ref=e261]
+                - row "httpgetter, (Directory)" [ref=e264]:
+                  - cell "httpgetter, (Directory)" [ref=e265]:
+                    - generic [ref=e266]:
+                      - img [ref=e267]
+                      - link "httpgetter, (Directory)" [ref=e272] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/httpgetter
+                        - text: httpgetter
+                  - cell [ref=e273]
+                  - cell [ref=e275]
+                - row "idp, (Directory)" [ref=e278]:
+                  - cell "idp, (Directory)" [ref=e279]:
+                    - generic [ref=e280]:
+                      - img [ref=e281]
+                      - link "idp, (Directory)" [ref=e286] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/idp
+                        - text: idp
+                  - cell [ref=e287]
+                  - cell [ref=e289]
+                - row "markdown, (Directory)" [ref=e292]:
+                  - cell "markdown, (Directory)" [ref=e293]:
+                    - generic [ref=e294]:
+                      - img [ref=e295]
+                      - link "markdown, (Directory)" [ref=e300] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/markdown
+                        - text: markdown
+                  - cell [ref=e301]
+                  - cell [ref=e303]
+                - row "motionphoto, (Directory)" [ref=e306]:
+                  - cell "motionphoto, (Directory)" [ref=e307]:
+                    - generic [ref=e308]:
+                      - img [ref=e309]
+                      - link "motionphoto, (Directory)" [ref=e314] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/motionphoto
+                        - text: motionphoto
+                  - cell [ref=e315]
+                  - cell [ref=e317]
+                - row "profile, (Directory)" [ref=e320]:
+                  - cell "profile, (Directory)" [ref=e321]:
+                    - generic [ref=e322]:
+                      - img [ref=e323]
+                      - link "profile, (Directory)" [ref=e328] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/profile
+                        - text: profile
+                  - cell [ref=e329]
+                  - cell [ref=e331]
+                - row "scheduler, (Directory)" [ref=e334]:
+                  - cell "scheduler, (Directory)" [ref=e335]:
+                    - generic [ref=e336]:
+                      - img [ref=e337]
+                      - link "scheduler, (Directory)" [ref=e342] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/scheduler
+                        - text: scheduler
+                  - cell [ref=e343]
+                  - cell [ref=e345]
+                - row "storage/s3, (Directory)" [ref=e348]:
+                  - cell "storage/s3, (Directory)" [ref=e349]:
+                    - generic [ref=e350]:
+                      - img [ref=e351]
+                      - link "storage/s3, (Directory)" [ref=e356] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/storage/s3
+                        - text: storage/s3
+                  - cell [ref=e357]
+                  - cell [ref=e359]
+                - row "testutil, (Directory)" [ref=e362]:
+                  - cell "testutil, (Directory)" [ref=e363]:
+                    - generic [ref=e364]:
+                      - img [ref=e365]
+                      - link "testutil, (Directory)" [ref=e370] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/testutil
+                        - text: testutil
+                  - cell [ref=e371]
+                  - cell [ref=e373]
+                - row "util, (Directory)" [ref=e376]:
+                  - cell "util, (Directory)" [ref=e377]:
+                    - generic [ref=e378]:
+                      - img [ref=e379]
+                      - link "util, (Directory)" [ref=e384] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/util
+                        - text: util
+                  - cell [ref=e385]
+                  - cell [ref=e387]
+                - row "version, (Directory)" [ref=e390]:
+                  - cell "version, (Directory)" [ref=e391]:
+                    - generic [ref=e392]:
+                      - img [ref=e393]
+                      - link "version, (Directory)" [ref=e398] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/version
+                        - text: version
+                  - cell [ref=e399]
+                  - cell [ref=e401]
+                - row "webhook, (Directory)" [ref=e404]:
+                  - cell "webhook, (Directory)" [ref=e405]:
+                    - generic [ref=e406]:
+                      - img [ref=e407]
+                      - link "webhook, (Directory)" [ref=e412] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/internal/webhook
+                        - text: webhook
+                  - cell [ref=e413]
+                  - cell [ref=e415]
+  - alert [ref=e421]

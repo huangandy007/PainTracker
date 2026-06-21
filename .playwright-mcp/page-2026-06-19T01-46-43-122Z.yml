@@ -1,0 +1,17 @@
+- generic [ref=e1]:
+  - button [active] [ref=e14]:
+    - img [ref=e55]
+  - main [ref=e17]:
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - img [ref=e23]
+        - generic [ref=e25]:
+          - heading "PainTracker" [level=1] [ref=e26]
+          - paragraph [ref=e27]: 痛点梳理工具——纯本地跨部门痛点管理系统。 六列看板 + ICE 优先级排序 + SM-2 回顾提醒。
+      - generic [ref=e51]:
+        - generic [ref=e53]: 已锁定 00:48
+        - paragraph [ref=e54]: 连续 5 次密码错误，请等待倒计时结束
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e47]

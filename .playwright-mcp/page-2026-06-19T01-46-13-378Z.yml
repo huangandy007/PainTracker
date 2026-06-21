@@ -1,0 +1,31 @@
+- generic [ref=e1]:
+  - button [ref=e14]:
+    - img [ref=e15]
+  - main [ref=e17]:
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - img [ref=e23]
+        - generic [ref=e25]:
+          - heading "PainTracker" [level=1] [ref=e26]
+          - paragraph [ref=e27]: 痛点梳理工具——纯本地跨部门痛点管理系统。 六列看板 + ICE 优先级排序 + SM-2 回顾提醒。
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - heading "欢迎回来" [level=2] [ref=e31]
+          - paragraph [ref=e32]: 请输入密码解锁您的痛点管理面板
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - generic [ref=e35]: 密码
+            - generic [ref=e36]:
+              - textbox "••••••••" [active] [ref=e37]
+              - button [ref=e38]:
+                - img [ref=e39]
+          - generic [ref=e42]:
+            - img [ref=e43]
+            - paragraph [ref=e46]: bcrypt 加密保护中
+          - button "解锁" [disabled]:
+            - img
+            - generic: 解锁
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e47]

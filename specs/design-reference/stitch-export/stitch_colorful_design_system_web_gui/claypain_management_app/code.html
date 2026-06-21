@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClayPain - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "brand-lavender": "#b8a4ed",
+                "outline": "#747878",
+                "outline-variant": "#c4c7c7",
+                "primary-fixed": "#e5e2e1",
+                "secondary-container": "#c4e6e6",
+                "on-surface-variant": "#444748",
+                "surface-container-lowest": "#ffffff",
+                "primary": "#000000",
+                "on-background": "#1d1c16",
+                "brand-pink": "#ff4d8b",
+                "inverse-primary": "#c9c6c5",
+                "brand-ochre": "#e8b94a",
+                "error": "#ba1a1a",
+                "surface": "#fef9ef",
+                "brand-peach": "#ffb084",
+                "primary-container": "#1c1b1b",
+                "surface-tint": "#5f5e5e",
+                "on-tertiary": "#ffffff",
+                "inverse-surface": "#32302a",
+                "brand-mint": "#a4d4c5",
+                "on-primary-fixed-variant": "#474646",
+                "on-tertiary-fixed-variant": "#484645",
+                "secondary": "#446464",
+                "dark-surface": "#141c1c",
+                "brand-teal": "#1a3a3a",
+                "surface-variant": "#e7e2d8",
+                "primary-fixed-dim": "#c9c6c5",
+                "inverse-on-surface": "#f5f0e6",
+                "on-primary-fixed": "#1c1b1b",
+                "on-secondary-fixed-variant": "#2d4c4c",
+                "surface-container-low": "#f8f3e9",
+                "on-tertiary-container": "#868381",
+                "on-error-container": "#93000a",
+                "secondary-fixed-dim": "#abcdcc",
+                "tertiary-fixed": "#e6e1df",
+                "on-secondary-fixed": "#002020",
+                "dark-navy": "#0d1515",
+                "surface-container-high": "#ece8de",
+                "surface-bright": "#fef9ef",
+                "on-primary-container": "#858383",
+                "tertiary-container": "#1d1b1a",
+                "surface-dim": "#dedad0",
+                "on-error": "#ffffff",
+                "tertiary": "#000000",
+                "on-primary": "#ffffff",
+                "on-secondary-container": "#496868",
+                "background": "#fef9ef",
+                "error-container": "#ffdad6",
+                "tertiary-fixed-dim": "#cac6c3",
+                "secondary-fixed": "#c7e9e8",
+                "surface-container-highest": "#e7e2d8",
+                "on-tertiary-fixed": "#1d1b1a",
+                "on-surface": "#1d1c16",
+                "surface-container": "#f2ede4",
+                "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "lg": "24px",
+                "unit": "4px",
+                "xl": "32px",
+                "xs": "8px",
+                "md": "16px",
+                "section": "96px"
+            },
+            "fontFamily": {
+                "display-sm": ["Inter"],
+                "display-md": ["Inter"],
+                "display-lg": ["Inter"],
+                "display-xl": ["Inter"],
+                "title-lg": ["Inter"],
+                "caption-caps": ["Inter"],
+                "body-md": ["Inter"]
+            },
+            "fontSize": {
+                "display-sm": ["32px", {"lineHeight": "1.15", "letterSpacing": "-0.015em", "fontWeight": "500"}],
+                "display-md": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.025em", "fontWeight": "500"}],
+                "display-lg": ["56px", {"lineHeight": "1.05", "letterSpacing": "-0.035em", "fontWeight": "500"}],
+                "display-xl": ["72px", {"lineHeight": "1.0", "letterSpacing": "-0.035em", "fontWeight": "500"}],
+                "title-lg": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+                "caption-caps": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.125em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.55", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fef9ef; /* background from config */
+        }
+        .clay-card {
+            background-color: #f8f3e9; /* surface-container-low */
+            border: 1px solid #e5e2e1; /* primary-fixed */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for brand consistency */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c4c7c7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background transition-colors duration-300">
+<!-- Global Theme Toggle -->
+<div class="fixed top-lg right-lg z-50">
+<button class="p-xs rounded-full bg-surface-container-high dark:bg-dark-navy text-primary dark:text-brand-peach hover:scale-110 transition-transform active:scale-95 shadow-sm" id="theme-toggle">
+<span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+</button>
+</div>
+<!-- Main Content Canvas -->
+<main class="min-h-screen flex items-center justify-center p-md">
+<!-- Focused Login Section (Excludes Global Nav as per Shell Visibility Rule) -->
+<div class="w-full max-w-[1100px] grid grid-cols-1 md:grid-cols-2 gap-xl items-center">
+<!-- Branding & Illustration Side -->
+<div class="hidden md:flex flex-col items-center text-center space-y-lg">
+<div class="relative group">
+<!-- Background Soft Glow -->
+<div class="absolute -inset-4 bg-brand-peach/20 rounded-full blur-2xl group-hover:bg-brand-lavender/30 transition-all duration-700"></div>
+<!-- 3D Claymation Mascot Image -->
+<div class="relative w-80 h-80 flex items-center justify-center">
+<img alt="Clay Mountain Mascot" class="w-full h-full object-contain animate-bounce" data-alt="A whimsical 3D claymation-style mountain mascot with soft, rounded peaks and a friendly face. The mountain is rendered in warm peach and soft lavender tones, sitting on a floating cream-colored pedestal. The lighting is high-key and diffused, typical of a tactile minimalism aesthetic, with gentle shadows and a matte clay texture that feels physically tangible and approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4XxiqBerjBKNinKpw80hvwFRFqfxt4j6lgSxrlz6lXBAFtPRVjst6GC-R7jEBI2C6IneBzUmm-OIeAHP6CWx9Hh1WByGr9QPt2PwJtJMQG2hC6bh9pUILjeeuWIgCtwPws3R_giqkgRcZ9_7fwwtLS9KaJIB7zigenqgnoV2HDIArX239lyT9TwadLyzqsA2JaAp0qARv0ag9CE2omehdTKuRk1OzzASld4YBn0h6dPRCx2t8X0rhNOKOTq2iqaI3GlJG8tsKEEU" style="animation-duration: 3s;"/>
+</div>
+</div>
+<div class="max-w-md">
+<h1 class="font-display-md text-display-md text-primary dark:text-brand-peach mb-xs">ClayPain</h1>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">
+                        Tactile tracking for modern pain management. Transform the complex into the manageable with our hand-crafted dashboard.
+                    </p>
+</div>
+</div>
+<!-- Login Form Card -->
+<div class="w-full flex justify-center">
+<div class="clay-card w-full max-w-[420px] p-xl rounded-[24px] shadow-sm border border-outline-variant/30 dark:bg-dark-surface dark:border-outline/20">
+<!-- Mobile Branding -->
+<div class="md:hidden flex items-center gap-xs mb-lg">
+<span class="material-symbols-outlined text-brand-peach" style="font-variation-settings: 'FILL' 1;">landscape</span>
+<span class="font-display-sm text-display-sm text-primary dark:text-brand-peach">ClayPain</span>
+</div>
+<div class="mb-xl">
+<h2 class="font-title-lg text-title-lg text-primary dark:text-brand-peach">Welcome back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant">Access your record management dashboard.</p>
+</div>
+<form action="#" class="space-y-lg">
+<!-- Email Field -->
+<div class="space-y-xs">
+<label class="font-caption-caps text-caption-caps text-on-surface-variant dark:text-outline" for="email">EMAIL ADDRESS</label>
+<input class="w-full h-12 px-md rounded-xl bg-surface dark:bg-dark-navy border border-outline-variant focus:ring-2 focus:ring-brand-peach focus:border-brand-peach transition-all outline-none text-body-md" id="email" placeholder="name@example.com" required="" type="email"/>
+</div>
+<!-- Password Field (Bcrypt-Ready UI) -->
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="font-caption-caps text-caption-caps text-on-surface-variant dark:text-outline" for="password">PASSWORD</label>
+<a class="font-caption-caps text-caption-caps text-brand-peach hover:underline" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<input class="w-full h-12 px-md pr-12 rounded-xl bg-surface dark:bg-dark-navy border border-outline-variant focus:ring-2 focus:ring-brand-peach focus:border-brand-peach transition-all outline-none text-body-md" id="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-brand-peach" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Password Strength/Encryption Hint -->
+<div class="flex items-center gap-xs p-xs rounded-lg bg-surface-container dark:bg-surface-container-highest/10">
+<span class="material-symbols-outlined text-[16px] text-brand-mint" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<p class="text-[11px] text-on-surface-variant dark:text-outline-variant font-medium">Standard bcrypt encryption active for your security.</p>
+</div>
+<!-- Action Buttons -->
+<div class="pt-md space-y-md">
+<button class="w-full h-12 bg-primary dark:bg-brand-peach text-on-primary dark:text-primary font-bold rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-xs" type="submit">
+<span>Sign In</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<div class="relative py-xs">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-outline-variant dark:border-outline/30"></div></div>
+<div class="relative flex justify-center text-xs uppercase"><span class="bg-surface-container-low dark:bg-dark-surface px-md text-outline">or continue with</span></div>
+</div>
+<button class="w-full h-12 bg-surface dark:bg-dark-navy border border-outline-variant dark:border-outline/30 text-primary dark:text-on-primary-fixed font-semibold rounded-xl flex items-center justify-center gap-md hover:bg-surface-container-high transition-colors" type="button">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="currentColor"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+<span>Google</span>
+</button>
+</div>
+</form>
+<!-- First-time User Guide (Set Password) -->
+<div class="mt-xl p-md rounded-xl bg-brand-peach/10 dark:bg-brand-peach/5 border border-brand-peach/20">
+<div class="flex items-start gap-md">
+<div class="mt-xs">
+<span class="material-symbols-outlined text-brand-peach" style="font-variation-settings: 'FILL' 1;">waving_hand</span>
+</div>
+<div>
+<h4 class="text-[14px] font-bold text-primary dark:text-brand-peach">First time here?</h4>
+<p class="text-[13px] text-on-surface-variant dark:text-outline-variant leading-snug mt-1">
+                                    Click your invitation link to <a class="text-brand-peach font-semibold hover:underline" href="#">set your initial password</a> and initialize your secure vault.
+                                </p>
+</div>
+</div>
+</div>
+<p class="mt-xl text-center text-xs text-on-surface-variant dark:text-outline leading-relaxed">
+                        By logging in, you agree to our <a class="underline hover:text-primary" href="#">Terms of Service</a> and <a class="underline hover:text-primary" href="#">Privacy Policy</a>.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        // Load preference
+        if (localStorage.getItem('theme') === 'dark') {
+            html.classList.add('dark');
+            themeIcon.innerText = 'light_mode';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            themeIcon.innerText = isDark ? 'light_mode' : 'dark_mode';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            // Add a little pop effect
+            themeToggle.classList.add('scale-125');
+            setTimeout(() => themeToggle.classList.remove('scale-125'), 200);
+        });
+
+        // Simple button active state visual feedback
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

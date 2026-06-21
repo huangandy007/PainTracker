@@ -1,0 +1,110 @@
+<h2>痛点梳理工具 — 登录 + MVP 形态（修订版）</h2>
+<p class="subtitle">新增：简单密码登录保护 · 个人数据安全</p>
+
+<div class="section">
+  <h3>登录页</h3>
+  <div class="mockup" style="max-width: 420px; margin: 0 auto;">
+    <div class="mockup-header">PainTracker — 登录</div>
+    <div class="mockup-body" style="padding: 30px; text-align: center;">
+      <div style="font-size: 48px; margin-bottom: 16px;">🔐</div>
+      <h3 style="margin-bottom: 4px;">痛点梳理工具</h3>
+      <p style="color: #999; font-size: 13px; margin-bottom: 20px;">个人工作台 · 本地数据 · 加密存储</p>
+      <div style="text-align: left; margin-bottom: 16px;">
+        <div class="label" style="margin-bottom: 4px;">密码</div>
+        <input class="mock-input" placeholder="输入密码解锁" style="width: 100%; box-sizing: border-box;">
+      </div>
+      <button class="mock-button" style="width: 100%;">🔓 解锁</button>
+      <p style="font-size: 11px; color: #bbb; margin-top: 16px;">无注册 · 无云端 · 纯本地 · SQLite 加密</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>登录后 → 主界面（六列看板）</h3>
+  <div class="mockup">
+    <div class="mockup-header">PainTracker — 工作台</div>
+    <div class="mockup-body">
+      <div style="display: flex; height: 360px;">
+        <div class="mock-sidebar" style="width: 180px; min-width: 180px; padding: 10px;">
+          <div style="font-weight: bold; margin-bottom: 12px;">📋 PainTracker</div>
+          <div style="background: #e8f0fe; padding: 6px 8px; border-radius: 4px; margin-bottom: 8px;">📥 快速捕获</div>
+          <div style="padding: 6px 8px; margin-bottom: 4px;">📅 每日记录</div>
+          <div style="padding: 6px 8px; margin-bottom: 4px; background: #d4e6ff; border-radius: 4px; font-weight: bold;">📌 看板视图</div>
+          <div style="padding: 6px 8px; margin-bottom: 4px;">🏷 标签管理</div>
+          <div style="padding: 6px 8px; margin-bottom: 4px;">🔍 搜索</div>
+          <div style="margin-top: auto; border-top: 1px solid #ddd; padding-top: 10px;">
+            <div style="padding: 4px 8px; font-size: 11px; color: #999;">⚙️ 设置</div>
+            <div style="padding: 4px 8px; font-size: 11px; color: #999;">🔒 锁定</div>
+          </div>
+        </div>
+
+        <div class="mock-content" style="flex: 1; padding: 10px; overflow-x: auto;">
+          <div style="font-size: 12px; font-weight: bold; margin-bottom: 8px;">痛点工作流</div>
+          <div style="display: flex; gap: 8px; min-width: 780px;">
+            <div style="background: #f0f0f0; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+              <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #666;">📥 待收集<span style="float: right; background: #999; color: #fff; border-radius: 10px; padding: 0 6px; font-size: 10px;">3</span></div>
+              <div class="placeholder" style="font-size: 10px;">跨部门数据不一致</div>
+              <div class="placeholder" style="font-size: 10px; margin-top: 4px;">审批流程太慢</div>
+            </div>
+            <div style="background: #fff3e0; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+              <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #e65100;">📝 已记录<span style="float: right; background: #e65100; color: #fff; border-radius: 10px; padding: 0 6px; font-size: 10px;">2</span></div>
+              <div class="placeholder" style="font-size: 10px;">#流程 #跨部门</div>
+            </div>
+            <div style="background: #e3f2fd; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+              <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #1565c0;">🔍 分析中<span style="float: right; background: #1565c0; color: #fff; border-radius: 10px; padding: 0 6px; font-size: 10px;">1</span></div>
+              <div class="placeholder" style="font-size: 10px;">鱼骨图根因分析</div>
+            </div>
+            <div style="background: #e8f5e9; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+              <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #2e7d32;">💡 方案中</div>
+              <div class="placeholder" style="font-size: 10px;">建议：统一数据出口</div>
+            </div>
+            <div style="background: #fce4ec; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+              <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #c62828;">🚀 推动中</div>
+              <div class="placeholder" style="font-size: 10px;">已提给技术部 Q3</div>
+            </div>
+            <div style="background: #f5f5f5; border-radius: 8px; padding: 8px; width: 130px; min-width: 130px;">
+              <div style="font-weight: bold; font-size: 11px; margin-bottom: 6px; color: #333;">✅ 已解决</div>
+              <div class="placeholder" style="font-size: 10px; opacity: 0.5;">历史归档</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>登录设计要点</h3>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+    <div style="background: #f8f9fa; padding: 12px; border-radius: 8px;">
+      <h4>✅ 做这些</h4>
+      <ul style="margin: 0; padding-left: 16px; font-size: 13px;">
+        <li>单密码登录 — 输入密码即解锁，无需用户名</li>
+        <li>SQLite 加密 — SQLCipher 或 SEE 扩展</li>
+        <li>自动锁定 — N 分钟无操作后锁屏</li>
+        <li>本地优先 — 密码哈希存本地，不上传</li>
+      </ul>
+    </div>
+    <div style="background: #fff5f5; padding: 12px; border-radius: 8px;">
+      <h4>❌ 不做这些</h4>
+      <ul style="margin: 0; padding-left: 16px; font-size: 13px;">
+        <li>多用户 / 注册 / 找回密码 — 个人工具</li>
+        <li>SSO / OAuth / OIDC — 过度设计</li>
+        <li>角色权限 RBAC — 不需要</li>
+        <li>云端同步 — MVP 纯本地</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>更新后的 MVP 范围</h3>
+  <div style="background: #f0f4ff; padding: 12px; border-radius: 8px; font-size: 13px;">
+    <strong>Phase 1（12-15 周）：</strong>
+    <code>① 密码登录 + 自动锁定</code> +
+    <code>② 快速录入</code> +
+    <code>③ 六列看板</code> +
+    <code>④ SQLite 加密存储</code> +
+    <code>⑤ 标签 + ICE 优先级</code>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+- generic [active] [ref=e1]:
+  - main [ref=e48]:
+    - generic [ref=e49]:
+      - heading "PainTracker" [level=1] [ref=e50]
+      - paragraph [ref=e51]: 已解锁 · 六列看板将在 F3 实现
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e41] [cursor=pointer]:
+    - img [ref=e42]
+  - alert [ref=e45]

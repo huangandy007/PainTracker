@@ -1,0 +1,213 @@
+<h2>标签管理 — 操作交互方式对比</h2>
+<p class="subtitle">重命名、合并、删除三种操作的触发方式选择</p>
+
+<div class="section">
+  <h3>整体布局：B · 侧边抽屉</h3>
+  <div class="mockup">
+    <div class="mockup-header">从右侧滑出，看板在背景可见</div>
+    <div class="mockup-body" style="padding:16px;">
+      <div style="display:flex; gap:12px; min-height:280px;">
+        <!-- Left: Kanban (background) -->
+        <div style="width:55%; background:var(--color-surface-container-low); border-radius:10px; padding:10px; font-size:10px; text-align:left; color:var(--color-on-surface-variant);">
+          <div style="font-weight:600; margin-bottom:6px;">📌 看板视图（背景）</div>
+          <div style="display:flex; gap:4px;">
+            <div style="flex:1; background:var(--color-surface); border-radius:4px; padding:4px; min-height:120px;"><strong>待收集</strong><br><span style="font-size:9px;">3张卡片</span></div>
+            <div style="flex:1; background:var(--color-surface); border-radius:4px; padding:4px; min-height:120px;"><strong>已记录</strong><br><span style="font-size:9px;">8张卡片</span></div>
+            <div style="flex:1; background:var(--color-surface); border-radius:4px; padding:4px; min-height:120px;"><strong>分析中</strong><br><span style="font-size:9px;">5张卡片</span></div>
+          </div>
+        </div>
+        <!-- Right: Tag drawer -->
+        <div style="width:45%; border:2px solid var(--color-primary); border-radius:10px; padding:10px; background:var(--color-surface); text-align:left; font-size:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="color:var(--color-primary);">🏷 标签管理</strong>
+            <span style="font-size:10px; color:var(--color-on-surface-variant); cursor:pointer;">× 关闭</span>
+          </div>
+          <div style="margin-bottom:6px; padding:4px 6px; background:var(--color-primary); color:white; border-radius:6px; font-size:11px; text-align:center; font-weight:600;">+ 新建标签</div>
+          <div style="border-top:1px solid var(--color-outline-variant); padding-top:6px;">
+            <!-- Tag items -->
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 6px; margin-bottom:2px; border-radius:6px; background:var(--color-surface-container-low);">
+              <span>#数据 <span style="font-size:10px; color:var(--color-on-surface-variant);">📊8</span></span>
+              <span style="font-size:14px; color:var(--color-on-surface-variant); cursor:pointer;">⋯</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 6px; margin-bottom:2px; border-radius:6px; background:var(--color-surface-container-low); margin-left:14px;">
+              <span style="font-size:11px;">#数据/口径 <span style="font-size:10px; color:var(--color-on-surface-variant);">📊3</span></span>
+              <span style="font-size:14px; color:var(--color-on-surface-variant); cursor:pointer;">⋯</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 6px; margin-bottom:2px; border-radius:6px; background:var(--color-surface-container-low);">
+              <span>#流程 <span style="font-size:10px; color:var(--color-on-surface-variant);">📊5</span></span>
+              <span style="font-size:14px; color:var(--color-on-surface-variant); cursor:pointer;">⋯</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 6px; margin-bottom:2px; border-radius:6px; background:var(--color-surface-container-low);">
+              <span>#技术 <span style="font-size:10px; color:var(--color-on-surface-variant);">📊12</span></span>
+              <span style="font-size:14px; color:var(--color-on-surface-variant); cursor:pointer;">⋯</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>三种操作触发方式对比</h3>
+</div>
+
+<div class="cards">
+  <div class="card" data-choice="contextmenu" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>A · 右键菜单</h3>
+      <div class="mockup" style="font-size:11px; margin-top:8px;">
+        <div style="text-align:left; padding:12px; border:1px solid var(--color-outline-variant); border-radius:8px; background:var(--color-surface); max-width:220px; margin:0 auto;">
+          <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">右键点击 #数据</div>
+          <div style="border:1px solid var(--color-outline-variant); border-radius:8px; padding:6px; box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+            <div style="padding:5px 8px; border-radius:4px;">✏️ 重命名</div>
+            <div style="padding:5px 8px; border-radius:4px;">🔗 合并到...</div>
+            <div style="padding:5px 8px; border-radius:4px; color:var(--color-error);">🗑 删除</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:12px; margin-top:8px; color:var(--color-on-surface-variant);">优点：桌面用户习惯，不占界面空间<br>缺点：移动端/触屏不可用</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="dotsbutton" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>B · ⋯ 三点按钮</h3>
+      <div class="mockup" style="font-size:11px; margin-top:8px;">
+        <div style="text-align:left; padding:12px; border:1px solid var(--color-outline-variant); border-radius:8px; background:var(--color-surface); max-width:220px; margin:0 auto;">
+          <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">点击 #数据 右侧的 ⋯</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 6px; border-radius:6px; background:var(--color-surface-container-low); margin-bottom:6px;">
+            <span>#数据 📊8</span>
+            <span style="font-size:14px; background:var(--color-surface-container-high); border-radius:4px; padding:2px 6px; cursor:pointer; font-weight:bold;">⋯</span>
+          </div>
+          <div style="border:1px solid var(--color-outline-variant); border-radius:8px; padding:6px; box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+            <div style="padding:5px 8px; border-radius:4px;">✏️ 重命名</div>
+            <div style="padding:5px 8px; border-radius:4px;">🔗 合并到...</div>
+            <div style="padding:5px 8px; border-radius:4px; color:var(--color-error);">🗑 删除</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:12px; margin-top:8px; color:var(--color-on-surface-variant);">优点：可见、可发现、触屏友好<br>缺点：界面更拥挤</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="both" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>C · 两者都要</h3>
+      <div class="mockup" style="font-size:11px; margin-top:8px;">
+        <div style="text-align:left; padding:12px; border:1px solid var(--color-outline-variant); border-radius:8px; background:var(--color-surface); max-width:260px; margin:0 auto;">
+          <div style="display:flex; gap:8px;">
+            <div style="flex:1;">
+              <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">方式一：点击 ⋯</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 6px; border-radius:6px; background:var(--color-surface-container-low); margin-bottom:4px;">
+                <span style="font-size:10px;">#数据 📊8</span>
+                <span style="font-size:13px; font-weight:bold; cursor:pointer;">⋯</span>
+              </div>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">方式二：右键</div>
+              <div style="border:1px solid var(--color-outline-variant); border-radius:8px; padding:6px; box-shadow:0 4px 12px rgba(0,0,0,0.12); font-size:10px;">
+                <div style="padding:3px 6px; border-radius:3px;">✏️ 重命名</div>
+                <div style="padding:3px 6px; border-radius:3px;">🔗 合并到...</div>
+                <div style="padding:3px 6px; border-radius:3px; color:var(--color-error);">🗑 删除</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:10px; margin-top:6px; color:var(--color-on-surface-variant);">同一下拉菜单，两个入口均可触发</p>
+        </div>
+      </div>
+      <p style="font-size:12px; margin-top:8px; color:var(--color-on-surface-variant);">优点：兼顾桌面+触屏<br>缺点：实现量 ×2</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px;">
+  <h3>具体操作流程示例（以 ⋯ 菜单为例）</h3>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">重命名：#数据 → #数据治理</div>
+  <div class="mockup-body" style="padding:12px; text-align:left; display:flex; gap:12px;">
+    <div style="flex:1; padding:10px; border:1px solid var(--color-outline-variant); border-radius:8px;">
+      <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">步骤 1：点击 ⋯ → 重命名</div>
+      <div style="border:1px solid var(--color-outline-variant); border-radius:8px; padding:6px; font-size:11px; box-shadow:0 4px 12px rgba(0,0,0,0.12); max-width:140px;">
+        <div style="padding:4px 6px; border-radius:3px; background:var(--color-surface-container-high);">✏️ 重命名</div>
+        <div style="padding:4px 6px; border-radius:3px;">🔗 合并到...</div>
+        <div style="padding:4px 6px; border-radius:3px; color:var(--color-error);">🗑 删除</div>
+      </div>
+    </div>
+    <div style="flex:1; padding:10px; border:1px solid var(--color-outline-variant); border-radius:8px;">
+      <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">步骤 2：内联编辑</div>
+      <div style="padding:5px 6px; border-radius:6px; background:var(--color-surface-container-low); border:2px solid var(--color-primary);">
+        <input value="#数据治理" style="border:none; background:transparent; font-size:12px; width:100%;">
+      </div>
+      <div style="font-size:10px; color:var(--color-on-surface-variant); margin-top:4px;">回车保存，Esc 取消</div>
+    </div>
+    <div style="flex:1; padding:10px; border:1px solid var(--color-outline-variant); border-radius:8px;">
+      <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">步骤 3：结果</div>
+      <div style="font-size:10px; padding:4px 6px; background:var(--color-brand-teal); color:white; border-radius:4px; margin-bottom:4px;">✅ 已更新 8 条痛点的标签</div>
+      <div style="font-size:11px;">#数据治理 <span style="font-size:10px; color:var(--color-on-surface-variant);">📊8</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="mockup" style="margin-top:12px;">
+  <div class="mockup-header">拖拽合并：#流程/审批 → 拖到 #流程</div>
+  <div class="mockup-body" style="padding:12px; text-align:left; display:flex; gap:12px;">
+    <div style="flex:1; padding:10px; border:1px solid var(--color-outline-variant); border-radius:8px;">
+      <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">步骤 1：拖拽 #流程/审批</div>
+      <div style="padding:5px 6px; border-radius:6px; background:var(--color-brand-peach); margin-bottom:2px; border:2px dashed var(--color-primary);">#流程/审批 📊2</div>
+      <div style="padding:5px 6px; border-radius:6px; background:var(--color-surface-container-low); margin-bottom:2px; border:2px solid var(--color-primary);">#流程 📊5</div>
+      <div style="padding:5px 6px; border-radius:6px; background:var(--color-surface-container-low);">#技术 📊12</div>
+    </div>
+    <div style="flex:1; padding:10px; border:1px solid var(--color-outline-variant); border-radius:8px;">
+      <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">步骤 2：确认弹窗</div>
+      <div style="border:1px solid var(--color-outline-variant); border-radius:8px; padding:10px; font-size:11px;">
+        <p>将标签 <strong>#流程/审批</strong> 合并到 <strong>#流程</strong>？</p>
+        <p style="font-size:10px; color:var(--color-on-surface-variant);">2 条痛点将更新标签，#流程/审批 将被删除</p>
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <span style="padding:4px 10px; border:1px solid var(--color-outline-variant); border-radius:6px; font-size:11px;">取消</span>
+          <span style="padding:4px 10px; background:var(--color-primary); color:white; border-radius:6px; font-size:11px;">合并</span>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; padding:10px; border:1px solid var(--color-outline-variant); border-radius:8px;">
+      <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">步骤 3：结果</div>
+      <div style="padding:5px 6px; border-radius:6px; background:var(--color-surface-container-low); margin-bottom:2px;">#流程 📊7</div>
+      <div style="padding:5px 6px; border-radius:6px; background:var(--color-surface-container-low);">#技术 📊12</div>
+      <div style="font-size:10px; color:var(--color-brand-teal); margin-top:4px;">#流程/审批 已消失</div>
+    </div>
+  </div>
+</div>
+
+<div class="mockup" style="margin-top:12px;">
+  <div class="mockup-header">删除：#技术 → 确认后删除</div>
+  <div class="mockup-body" style="padding:12px; text-align:left; display:flex; gap:12px;">
+    <div style="flex:1; padding:10px; border:1px solid var(--color-outline-variant); border-radius:8px;">
+      <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">步骤 1：⋯ → 删除</div>
+      <div style="border:1px solid var(--color-outline-variant); border-radius:8px; padding:6px; font-size:11px; box-shadow:0 4px 12px rgba(0,0,0,0.12); max-width:140px;">
+        <div style="padding:4px 6px; border-radius:3px;">✏️ 重命名</div>
+        <div style="padding:4px 6px; border-radius:3px;">🔗 合并到...</div>
+        <div style="padding:4px 6px; border-radius:3px; color:var(--color-error); background:var(--color-surface-container-high);">🗑 删除</div>
+      </div>
+    </div>
+    <div style="flex:1; padding:10px; border:1px solid var(--color-outline-variant); border-radius:8px;">
+      <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">步骤 2：二次确认</div>
+      <div style="border:1px solid var(--color-error); border-radius:8px; padding:10px; font-size:11px;">
+        <p style="color:var(--color-error);"><strong>⚠️ 确认删除标签？</strong></p>
+        <p>标签 <strong>#技术</strong> 将被永久删除。</p>
+        <p style="font-size:10px; color:var(--color-on-surface-variant);">⚠ 12 条关联痛点<strong>不会</strong>被删除，仅移除该标签</p>
+        <div style="display:flex; gap:6px; margin-top:8px;">
+          <span style="padding:4px 10px; border:1px solid var(--color-outline-variant); border-radius:6px; font-size:11px;">取消</span>
+          <span style="padding:4px 10px; background:var(--color-error); color:white; border-radius:6px; font-size:11px;">确认删除</span>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; padding:10px; border:1px solid var(--color-outline-variant); border-radius:8px;">
+      <div style="font-size:10px; color:var(--color-on-surface-variant); margin-bottom:4px;">步骤 3：结果</div>
+      <div style="padding:5px 6px; border-radius:6px; background:var(--color-surface-container-low); margin-bottom:2px;">#数据 📊8</div>
+      <div style="padding:5px 6px; border-radius:6px; background:var(--color-surface-container-low);">#流程 📊5</div>
+      <div style="font-size:10px; color:var(--color-brand-teal); margin-top:4px;">#技术 已删除<br>12条痛点标签已移除</div>
+    </div>
+  </div>
+</div>

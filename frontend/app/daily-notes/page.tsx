@@ -7,7 +7,9 @@ import { MonthHeatmap } from "@/components/daily-notes/month-heatmap";
 import { DailyDateGroup } from "@/components/daily-notes/daily-date-group";
 import { DailyPainCardList } from "@/components/daily-notes/daily-pain-card-list";
 import { ReviewRatingDialog } from "@/components/daily-notes/review-rating-dialog";
-import { useQuickCapture } from "@/components/quick-capture/quick-capture-provider";
+import { AuthProvider } from "@/components/auth/auth-provider";
+import { KanbanProvider } from "@/components/kanban/kanban-provider";
+import { QuickCaptureProvider, useQuickCapture } from "@/components/quick-capture/quick-capture-provider";
 import type { PainPoint } from "@/lib/pain/types";
 import { submitReview } from "@/lib/pain/api";
 
@@ -233,8 +235,14 @@ function DailyNotesContent() {
 
 export default function DailyNotesPage() {
   return (
-    <DailyNotesProvider>
-      <DailyNotesContent />
-    </DailyNotesProvider>
+    <AuthProvider>
+      <KanbanProvider>
+        <QuickCaptureProvider>
+          <DailyNotesProvider>
+            <DailyNotesContent />
+          </DailyNotesProvider>
+        </QuickCaptureProvider>
+      </KanbanProvider>
+    </AuthProvider>
   );
 }

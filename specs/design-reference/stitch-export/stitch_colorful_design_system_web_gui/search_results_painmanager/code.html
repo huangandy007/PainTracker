@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClayPain | Global Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "brand-lavender": "#b8a4ed",
+                        "outline": "#747878",
+                        "outline-variant": "#c4c7c7",
+                        "primary-fixed": "#e5e2e1",
+                        "secondary-container": "#c4e6e6",
+                        "on-surface-variant": "#444748",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#000000",
+                        "on-background": "#1d1c16",
+                        "brand-pink": "#ff4d8b",
+                        "inverse-primary": "#c9c6c5",
+                        "brand-ochre": "#e8b94a",
+                        "error": "#ba1a1a",
+                        "surface": "#fef9ef",
+                        "brand-peach": "#ffb084",
+                        "primary-container": "#1c1b1b",
+                        "surface-tint": "#5f5e5e",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#32302a",
+                        "brand-mint": "#a4d4c5",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-tertiary-fixed-variant": "#484645",
+                        "secondary": "#446464",
+                        "dark-surface": "#141c1c",
+                        "brand-teal": "#1a3a3a",
+                        "surface-variant": "#e7e2d8",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "inverse-on-surface": "#f5f0e6",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#2d4c4c",
+                        "surface-container-low": "#f8f3e9",
+                        "on-tertiary-container": "#868381",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#abcdcc",
+                        "tertiary-fixed": "#e6e1df",
+                        "on-secondary-fixed": "#002020",
+                        "dark-navy": "#0d1515",
+                        "surface-container-high": "#ece8de",
+                        "surface-bright": "#fef9ef",
+                        "on-primary-container": "#858383",
+                        "tertiary-container": "#1d1b1a",
+                        "surface-dim": "#dedad0",
+                        "on-error": "#ffffff",
+                        "tertiary": "#000000",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#496868",
+                        "background": "#fef9ef",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#cac6c3",
+                        "secondary-fixed": "#c7e9e8",
+                        "surface-container-highest": "#e7e2d8",
+                        "on-tertiary-fixed": "#1d1b1a",
+                        "on-surface": "#1d1c16",
+                        "surface-container": "#f2ede4",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "unit": "4px",
+                        "xl": "32px",
+                        "xs": "8px",
+                        "md": "16px",
+                        "section": "96px"
+                    },
+                    "fontFamily": {
+                        "display-sm": ["Inter"],
+                        "display-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-xl": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "caption-caps": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-sm": ["32px", {"lineHeight": "1.15", "letterSpacing": "-0.015em", "fontWeight": "500"}],
+                        "display-md": ["40px", {"lineHeight": "1.1", "letterSpacing": "-0.025em", "fontWeight": "500"}],
+                        "display-lg": ["56px", {"lineHeight": "1.05", "letterSpacing": "-0.035em", "fontWeight": "500"}],
+                        "display-xl": ["72px", {"lineHeight": "1.0", "letterSpacing": "-0.035em", "fontWeight": "500"}],
+                        "title-lg": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+                        "caption-caps": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.125em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.55", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .clay-card {
+            background: #fffaf0;
+            border: 1px solid #e5e5e5;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .clay-card:hover {
+            transform: translateY(-4px);
+        }
+        .highlight-match {
+            background-color: rgba(232, 185, 74, 0.2);
+            border-bottom: 2px solid #e8b94a;
+            font-weight: 600;
+        }
+        .search-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="hidden md:flex flex-col h-screen left-0 w-64 rounded-r-xl bg-surface-container-low dark:bg-dark-navy shadow-sm p-md gap-xs fixed z-50">
+<div class="mb-lg px-xs">
+<h1 class="font-display-sm text-display-sm font-bold text-brand-teal dark:text-brand-mint">PainManager</h1>
+<p class="font-caption-caps text-caption-caps text-on-surface-variant opacity-70 uppercase tracking-widest">Tactile Tracking</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">view_kanban</span>
+<span class="font-caption-caps text-caption-caps">Kanban</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-caption-caps text-caption-caps">Daily Records</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-highest transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-caption-caps text-caption-caps">Quick Capture</span>
+</a>
+<!-- Active State Logic: Search page -->
+<a class="flex items-center gap-md p-md bg-brand-peach text-primary rounded-lg font-bold translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-caption-caps text-caption-caps">Search</span>
+</a>
+</nav>
+<div class="mt-auto pt-lg border-t border-outline-variant/30 space-y-1">
+<button class="w-full mb-md bg-primary text-on-primary py-md rounded-xl font-bold flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined">add</span>
+                New Entry
+            </button>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-caption-caps text-caption-caps">Settings</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-caption-caps text-caption-caps">Help</span>
+</a>
+<div class="flex items-center gap-md p-md mt-md">
+<div class="w-8 h-8 rounded-full bg-brand-lavender overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmIuNzDQMA67V2ZOt-SZPiklHKklhIqmOTkplXZEOiyUKtOFSgjuEZbq8bqx4q0IeBv_IIqaCw86lEoEzM9a0SFC6b1we58d07FdP58-hUgI-mdD4bjSVH2OPjnL6plV-zNT6_HGAjwvH3QQsqTpp0vCkpQdv8b-d4MCOYWoluJ_ugGpR_Phkx6jxtuwBoeoWmZgeISGQln8azGKadFto6WsfAnYItfl2NxWMsyrzhl4GliEbzRrLhSgifMp5VG88WIM-aREvC8p4"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold leading-none">Alex Clay</span>
+<span class="text-[10px] opacity-60">Admin</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Authority Source: JSON) -->
+<header class="bg-background dark:bg-dark-surface border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-lg h-16 sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<h2 class="text-title-lg font-title-lg text-primary dark:text-brand-peach">ClayPain</h2>
+<div class="h-6 w-px bg-outline-variant mx-xs hidden md:block"></div>
+<div class="hidden md:flex gap-md items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Global Results</span>
+</div>
+</div>
+<div class="flex-1 max-w-xl mx-lg relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-xl pr-md py-xs bg-surface-container-low border border-outline-variant rounded-full font-body-md text-body-md focus:ring-2 focus:ring-brand-peach focus:border-transparent outline-none transition-all" type="text" value="Chronic lumbar"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary dark:text-on-primary-fixed hover:text-brand-peach transition-colors scale-95 active:transition-transform">lock_open</button>
+<button class="material-symbols-outlined text-primary dark:text-on-primary-fixed hover:text-brand-peach transition-colors scale-95 active:transition-transform">settings</button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="search-container p-lg md:p-xl space-y-section">
+<!-- Filters & Sorting (Bento-lite style) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-lg items-end">
+<div class="md:col-span-8">
+<h3 class="font-display-md text-display-md mb-xs">Search Results</h3>
+<p class="text-on-surface-variant">Showing 12 entries found for <span class="text-primary font-bold">"Chronic lumbar"</span></p>
+</div>
+<div class="md:col-span-4 flex flex-wrap gap-xs justify-end">
+<div class="flex items-center gap-xs bg-surface-container rounded-lg p-unit">
+<button class="px-md py-xs bg-white rounded-md shadow-sm font-bold text-xs">Grid</button>
+<button class="px-md py-xs text-xs text-on-surface-variant hover:bg-white/50 rounded-md transition-all">List</button>
+</div>
+<select class="bg-surface-container-low border border-outline-variant rounded-lg px-md py-xs text-xs font-bold appearance-none cursor-pointer focus:ring-1 focus:ring-brand-peach outline-none">
+<option>Sort by: ICE Priority</option>
+<option>Sort by: Most Recent</option>
+<option>Sort by: Severity</option>
+</select>
+</div>
+</section>
+<!-- Results Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Result Card 1: High ICE -->
+<article class="clay-card rounded-xl p-lg flex flex-col gap-md relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-brand-peach/10 -mr-8 -mt-8 rounded-full blur-2xl group-hover:bg-brand-peach/20 transition-all"></div>
+<div class="flex justify-between items-start">
+<span class="px-xs py-0.5 bg-brand-pink/10 text-brand-pink text-[10px] font-bold uppercase tracking-widest rounded-full border border-brand-pink/20">Critical</span>
+<div class="flex items-center gap-xs bg-primary text-white px-md py-0.5 rounded-full text-[10px] font-bold">
+                            ICE: 9.2
+                        </div>
+</div>
+<div class="space-y-xs">
+<h4 class="font-title-lg text-title-lg leading-tight">
+                            Persistent <span class="highlight-match">lumbar</span> stiffness after morning wake
+                        </h4>
+<p class="text-on-surface-variant text-sm line-clamp-2">
+                            Observed <span class="highlight-match">chronic</span> inflammation markers in the lower spinal region. Patient reports 8/10 discomfort...
+                        </p>
+</div>
+<div class="flex flex-wrap gap-xs mt-auto">
+<span class="bg-surface-container-highest px-md py-0.5 rounded-md text-[10px] font-bold text-outline">#spine</span>
+<span class="bg-surface-container-highest px-md py-0.5 rounded-md text-[10px] font-bold text-outline">#morning</span>
+</div>
+<div class="pt-md border-t border-outline-variant flex justify-between items-center text-[10px] text-outline font-bold">
+<span>Updated 2h ago</span>
+<button class="material-symbols-outlined text-sm hover:text-primary transition-colors">open_in_new</button>
+</div>
+</article>
+<!-- Result Card 2: Visual Heavy Card -->
+<article class="clay-card rounded-xl overflow-hidden flex flex-col group border-none">
+<div class="h-32 bg-brand-mint relative overflow-hidden">
+<div class="absolute inset-0 bg-black/5"></div>
+<img alt="Medical Scan" class="w-full h-full object-cover mix-blend-overlay opacity-60" data-alt="A detailed, hyper-realistic 3D rendering of a human skeletal spine against a clean, warm cream background. The anatomical model is softly lit with warm studio lights, emphasizing the lumbar vertebrae. The aesthetic is clean and modern, following a clay-like tactile minimalist style with soft shadows and pastel green accents to signify medical precision and healing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB26V_xvxVarqUW-LEE6yTIbIh_R6bnt2XKw9RTUTBhhTfJT8B32ZhO6uqNHG99uJqJ02JTCDNmpENMsGbuki4smsibrARPnLB0R963W1GEuw7U0KGcQdJy2FTp8YDSi-X7Vrz3WxS0BKjtsxEv9OVe8blnIPakuM-8-JEka5YW-NQbhTkFmB2KuUSzxORHwvvZG9wNr79md-RlLXaYh8Oo-Dy-_EJGNtqbZQDXvs3da7Ta_Ix4XX2gLEdsuqFdSujOIZQxJDupaU"/>
+<div class="absolute top-md left-md bg-white/90 backdrop-blur-md px-md py-0.5 rounded-full text-[10px] font-bold">Attachment: Scan_01.png</div>
+</div>
+<div class="p-lg bg-white flex-1 flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<span class="px-xs py-0.5 bg-brand-ochre/10 text-brand-ochre text-[10px] font-bold uppercase tracking-widest rounded-full border border-brand-ochre/20">Ongoing</span>
+<div class="flex items-center gap-xs bg-primary text-white px-md py-0.5 rounded-full text-[10px] font-bold">ICE: 7.5</div>
+</div>
+<div class="space-y-xs">
+<h4 class="font-title-lg text-title-lg leading-tight">
+<span class="highlight-match">Chronic</span> <span class="highlight-match">lumbar</span> imaging review
+                            </h4>
+<p class="text-on-surface-variant text-sm line-clamp-2">
+                                MRI results confirm compression in L4-L5 segments. Physical therapy initiated...
+                            </p>
+</div>
+<div class="pt-md border-t border-outline-variant flex justify-between items-center text-[10px] text-outline font-bold mt-auto">
+<span>Updated Yesterday</span>
+<button class="material-symbols-outlined text-sm hover:text-primary transition-colors">open_in_new</button>
+</div>
+</div>
+</article>
+<!-- Result Card 3 -->
+<article class="clay-card rounded-xl p-lg flex flex-col gap-md relative overflow-hidden group">
+<div class="flex justify-between items-start">
+<span class="px-xs py-0.5 bg-brand-mint/20 text-brand-teal text-[10px] font-bold uppercase tracking-widest rounded-full border border-brand-mint/40">Resolved</span>
+<div class="flex items-center gap-xs bg-primary text-white px-md py-0.5 rounded-full text-[10px] font-bold">
+                            ICE: 4.1
+                        </div>
+</div>
+<div class="space-y-xs">
+<h4 class="font-title-lg text-title-lg leading-tight opacity-70">
+                            Acute <span class="highlight-match">lumbar</span> muscle strain
+                        </h4>
+<p class="text-on-surface-variant text-sm line-clamp-2">
+                            Initial flare-up noted on Jan 12. Patient responded well to ergonomic changes...
+                        </p>
+</div>
+<div class="flex flex-wrap gap-xs mt-auto">
+<span class="bg-surface-container-highest px-md py-0.5 rounded-md text-[10px] font-bold text-outline">#ergonomics</span>
+<span class="bg-surface-container-highest px-md py-0.5 rounded-md text-[10px] font-bold text-outline">#archive</span>
+</div>
+<div class="pt-md border-t border-outline-variant flex justify-between items-center text-[10px] text-outline font-bold">
+<span>Updated 12d ago</span>
+<button class="material-symbols-outlined text-sm hover:text-primary transition-colors">history</button>
+</div>
+</article>
+</section>
+<!-- No Results Logic Demonstration (Hidden by default but exists in DOM) -->
+<section class="hidden flex-col items-center justify-center py-section text-center" id="no-results-state">
+<div class="w-64 h-64 bg-surface-container rounded-full flex items-center justify-center mb-lg relative overflow-hidden">
+<div class="absolute inset-0 opacity-20">
+
+</div>
+<span class="material-symbols-outlined text-6xl text-outline-variant relative z-10">search_off</span>
+</div>
+<h3 class="font-display-sm text-display-sm mb-xs">No matches found</h3>
+<p class="text-on-surface-variant max-w-md mx-auto">We couldn't find any records for <span class="font-bold text-primary">"Xylophone resonance"</span>. Try adjusting your filters or checking for typos.</p>
+<button class="mt-lg px-xl py-md bg-primary text-white rounded-xl font-bold hover:scale-105 transition-transform">Clear Filters</button>
+</section>
+<!-- ICE Priority Guide (Feature Card) -->
+<section class="bg-brand-lavender p-xl rounded-2xl relative overflow-hidden group">
+<div class="absolute right-[-10%] top-[-20%] w-64 h-64 bg-white/20 rounded-full blur-3xl pointer-events-none group-hover:scale-110 transition-transform duration-700"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center gap-xl">
+<div class="md:w-2/3">
+<h4 class="font-display-sm text-display-sm text-primary mb-md">Understanding ICE Priority</h4>
+<p class="text-primary/70 mb-lg max-w-xl">
+                            Search results are prioritized by <b>Impact</b>, <b>Confidence</b>, and <b>Ease</b>. High ICE scores indicate pain points that are significantly affecting workflow and have verified solutions.
+                        </p>
+<div class="flex flex-wrap gap-md">
+<div class="bg-white/40 backdrop-blur-md p-md rounded-xl border border-white/50 flex-1">
+<span class="block text-xs font-bold uppercase mb-1">Impact</span>
+<span class="text-lg font-bold">Severity Level</span>
+</div>
+<div class="bg-white/40 backdrop-blur-md p-md rounded-xl border border-white/50 flex-1">
+<span class="block text-xs font-bold uppercase mb-1">Confidence</span>
+<span class="text-lg font-bold">Evidence Check</span>
+</div>
+<div class="bg-white/40 backdrop-blur-md p-md rounded-xl border border-white/50 flex-1">
+<span class="block text-xs font-bold uppercase mb-1">Ease</span>
+<span class="text-lg font-bold">Remedy Effort</span>
+</div>
+</div>
+</div>
+<div class="md:w-1/3 flex justify-center">
+<div class="w-48 h-48 relative">
+<img alt="ICE Score Visualization" class="w-full h-full object-contain drop-shadow-xl" data-alt="A stylized, clay-like 3D dial showing a score of 9.2 on a circular meter. The object has soft, rounded edges and a matte tactile texture. It is set against a vibrant lavender background with soft, volumetric lighting. The visual style is playful yet professional, echoing high-end SaaS product illustrations with a human-centric, hand-molded feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-z9rcxFQNvV2ZO5g8l3t7MpLwl_kReqSfX-tkUYUMA4hR4iGB7wphQtBaxu01nGC6cjr7zMzGw9cRWvjYbhaIaCTisml8Q6SZT0z9QBZ2kLdHGeoSYqi22jjpQkvltIKX2u11ur5bYqOQTuuGCD2XScATZD3jZZkXYdP2MIszmwoAUaeCxJnVdhN8nMlVjcDjeDwWWBiZrHwXytHqhYSAYcXe5xfrGkYQKVPkQHX2L7gNrEpKVBGhzOuTJXAzTg5LGWqo2EhRw2c"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Pagination / Footer -->
+<footer class="mt-auto border-t border-outline-variant/30 p-lg flex justify-between items-center">
+<div class="flex gap-xs">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<p class="text-[10px] font-bold text-outline uppercase tracking-widest">PainManager v2.4.0 • Results synced 5m ago</p>
+</footer>
+</main>
+<!-- Interactive script for search demonstration -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.querySelector('input[type="text"]');
+            const resultsGrid = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-3');
+            const noResultsState = document.getElementById('no-results-state');
+
+            searchInput.addEventListener('input', (e) => {
+                const value = e.target.value.toLowerCase();
+                if (value === 'empty' || value === '') {
+                    // Logic to toggle no results state (for demonstration)
+                    if(value === 'empty') {
+                        resultsGrid.classList.add('hidden');
+                        noResultsState.classList.remove('hidden');
+                        noResultsState.classList.add('flex');
+                    } else {
+                        resultsGrid.classList.remove('hidden');
+                        noResultsState.classList.add('hidden');
+                        noResultsState.classList.remove('flex');
+                    }
+                }
+            });
+
+            // Hover interactions for clay cards
+            const cards = document.querySelectorAll('.clay-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.borderColor = '#ffb084'; // brand-peach
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.borderColor = '#e5e5e5';
+                });
+            });
+        });
+    </script>
+</body></html>

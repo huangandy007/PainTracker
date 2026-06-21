@@ -1,0 +1,636 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - link "Skip to content" [ref=e4] [cursor=pointer]:
+        - /url: "#start-of-content"
+      - banner [ref=e6]:
+        - heading "Navigation Menu" [level=2] [ref=e7]
+        - generic [ref=e8]:
+          - link "Homepage" [ref=e10] [cursor=pointer]:
+            - /url: /
+            - img [ref=e11]
+          - generic [ref=e13]:
+            - navigation "Global" [ref=e16]:
+              - list [ref=e17]:
+                - listitem [ref=e18]:
+                  - button "Platform" [ref=e20] [cursor=pointer]:
+                    - text: Platform
+                    - img [ref=e21]
+                - listitem [ref=e23]:
+                  - button "Solutions" [ref=e25] [cursor=pointer]:
+                    - text: Solutions
+                    - img [ref=e26]
+                - listitem [ref=e28]:
+                  - button "Resources" [ref=e30] [cursor=pointer]:
+                    - text: Resources
+                    - img [ref=e31]
+                - listitem [ref=e33]:
+                  - button "Open Source" [ref=e35] [cursor=pointer]:
+                    - text: Open Source
+                    - img [ref=e36]
+                - listitem [ref=e38]:
+                  - button "Enterprise" [ref=e40] [cursor=pointer]:
+                    - text: Enterprise
+                    - img [ref=e41]
+                - listitem [ref=e43]:
+                  - link "Pricing" [ref=e44] [cursor=pointer]:
+                    - /url: https://github.com/pricing
+                    - generic [ref=e45]: Pricing
+            - generic [ref=e46]:
+              - button "Search or jump to…" [ref=e49] [cursor=pointer]:
+                - img [ref=e51]
+                - generic [ref=e53]: Search or jump to...
+                - img [ref=e55]
+              - link "Sign in" [ref=e59] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fusememos%2Fmemos%2Ftree%2Fmain%2Fweb%2Fsrc
+              - link "Sign up" [ref=e60] [cursor=pointer]:
+                - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E%2Ffiles%2Fdisambiguate&source=header-repo&source_repo=usememos%2Fmemos
+              - button "Appearance settings" [ref=e63] [cursor=pointer]:
+                - img
+    - main [ref=e67]:
+      - generic [ref=e68]:
+        - generic [ref=e69]:
+          - generic [ref=e71]:
+            - img [ref=e72]
+            - link "usememos" [ref=e75] [cursor=pointer]:
+              - /url: /usememos
+            - generic [ref=e76]: /
+            - strong [ref=e77]:
+              - link "memos" [ref=e78] [cursor=pointer]:
+                - /url: /usememos/memos
+            - generic [ref=e79]: Public
+          - generic [ref=e80]:
+            - list:
+              - listitem [ref=e81]:
+                - link "Sponsor @usememos" [ref=e82] [cursor=pointer]:
+                  - /url: /sponsors/usememos
+                  - generic [ref=e84]:
+                    - img [ref=e85]
+                    - text: Sponsor
+              - listitem [ref=e87]:
+                - link "You must be signed in to change notification settings" [ref=e88] [cursor=pointer]:
+                  - /url: /login?return_to=%2Fusememos%2Fmemos
+                  - img [ref=e89]
+                  - text: Notifications
+              - listitem [ref=e91]:
+                - link "Fork 4.5k" [ref=e92] [cursor=pointer]:
+                  - /url: /login?return_to=%2Fusememos%2Fmemos
+                  - img [ref=e93]
+                  - text: Fork
+                  - generic "4,473" [ref=e95]: 4.5k
+              - listitem [ref=e96]:
+                - link "You must be signed in to star a repository" [ref=e98] [cursor=pointer]:
+                  - /url: /login?return_to=%2Fusememos%2Fmemos
+                  - img [ref=e99]
+                  - text: Star
+                  - generic "60787 users starred this repository" [ref=e101]: 60.8k
+        - navigation "Repository" [ref=e102]:
+          - list [ref=e103]:
+            - listitem [ref=e104]:
+              - link "Code" [ref=e105] [cursor=pointer]:
+                - /url: /usememos/memos
+                - img [ref=e106]
+                - generic [ref=e108]: Code
+            - listitem [ref=e109]:
+              - link "Issues 11" [ref=e110] [cursor=pointer]:
+                - /url: /usememos/memos/issues
+                - img [ref=e111]
+                - generic [ref=e114]: Issues
+                - generic "11" [ref=e115]
+            - listitem [ref=e116]:
+              - link "Pull requests 14" [ref=e117] [cursor=pointer]:
+                - /url: /usememos/memos/pulls
+                - img [ref=e118]
+                - generic [ref=e120]: Pull requests
+                - generic "14" [ref=e121]
+            - listitem [ref=e122]:
+              - link "Discussions" [ref=e123] [cursor=pointer]:
+                - /url: /usememos/memos/discussions
+                - img [ref=e124]
+                - generic [ref=e126]: Discussions
+            - listitem [ref=e127]:
+              - link "Actions" [ref=e128] [cursor=pointer]:
+                - /url: /usememos/memos/actions
+                - img [ref=e129]
+                - generic [ref=e131]: Actions
+            - listitem [ref=e132]:
+              - link "Security and quality 1" [ref=e133] [cursor=pointer]:
+                - /url: /usememos/memos/security
+                - img [ref=e134]
+                - generic [ref=e136]: Security and quality
+                - generic "1" [ref=e137]
+            - listitem [ref=e138]:
+              - link "Insights" [ref=e139] [cursor=pointer]:
+                - /url: /usememos/memos/pulse
+                - img [ref=e140]
+                - generic [ref=e142]: Insights
+      - generic [ref=e150]:
+        - generic [ref=e152]:
+          - generic [ref=e155]:
+            - generic [ref=e156]:
+              - generic [ref=e157]:
+                - heading "Collapse file tree" [level=2] [ref=e158]:
+                  - button "Collapse file tree" [expanded] [ref=e159] [cursor=pointer]:
+                    - img [ref=e160]
+                - heading "Files" [level=2] [ref=e163]
+              - generic [ref=e164]:
+                - button "main branch" [ref=e166] [cursor=pointer]:
+                  - generic [ref=e167]:
+                    - generic [ref=e169]:
+                      - img [ref=e171]
+                      - generic [ref=e174]: main
+                    - generic:
+                      - img
+                - button "Search this repository (forward slash)" [ref=e176] [cursor=pointer]:
+                  - img [ref=e177]
+            - generic [ref=e180]:
+              - img [ref=e182]
+              - combobox "Go to file" [ref=e184]
+            - navigation "File Tree Navigation" [ref=e190]:
+              - tree "Files" [ref=e192]:
+                - treeitem ".github" [level=1] [ref=e193]:
+                  - generic [ref=e194] [cursor=pointer]:
+                    - img [ref=e196]
+                    - generic [ref=e198]:
+                      - img [ref=e202]
+                      - generic [ref=e204]: .github
+                - treeitem "cmd" [level=1] [ref=e205]:
+                  - generic [ref=e206] [cursor=pointer]:
+                    - img [ref=e208]
+                    - generic [ref=e210]:
+                      - img [ref=e214]
+                      - generic [ref=e216]: cmd
+                - treeitem "docs" [level=1] [ref=e217]:
+                  - generic [ref=e218] [cursor=pointer]:
+                    - img [ref=e220]
+                    - generic [ref=e222]:
+                      - img [ref=e226]
+                      - generic [ref=e228]: docs
+                - treeitem "internal" [level=1] [ref=e229]:
+                  - generic [ref=e230] [cursor=pointer]:
+                    - img [ref=e232]
+                    - generic [ref=e234]:
+                      - img [ref=e238]
+                      - generic [ref=e240]: internal
+                - treeitem "proto" [level=1] [ref=e241]:
+                  - generic [ref=e242] [cursor=pointer]:
+                    - img [ref=e244]
+                    - generic [ref=e246]:
+                      - img [ref=e250]
+                      - generic [ref=e252]: proto
+                - treeitem "scripts" [level=1] [ref=e253]:
+                  - generic [ref=e254] [cursor=pointer]:
+                    - img [ref=e256]
+                    - generic [ref=e258]:
+                      - img [ref=e262]
+                      - generic [ref=e264]: scripts
+                - treeitem "server" [level=1] [ref=e265]:
+                  - generic [ref=e266] [cursor=pointer]:
+                    - img [ref=e268]
+                    - generic [ref=e270]:
+                      - img [ref=e274]
+                      - generic [ref=e276]: server
+                - treeitem "store" [level=1] [ref=e277]:
+                  - generic [ref=e278] [cursor=pointer]:
+                    - img [ref=e280]
+                    - generic [ref=e282]:
+                      - img [ref=e286]
+                      - generic [ref=e288]: store
+                - treeitem "web" [expanded] [level=1] [ref=e289]:
+                  - generic [ref=e290] [cursor=pointer]:
+                    - img [ref=e292]
+                    - generic [ref=e294]:
+                      - img [ref=e298]
+                      - generic [ref=e300]: web
+                  - group "web" [ref=e301]:
+                    - treeitem "docs" [level=2] [ref=e302]:
+                      - generic [ref=e303] [cursor=pointer]:
+                        - img [ref=e308]
+                        - generic [ref=e310]:
+                          - img [ref=e314]
+                          - generic [ref=e316]: docs
+                    - treeitem "public" [level=2] [ref=e317]:
+                      - generic [ref=e318] [cursor=pointer]:
+                        - img [ref=e323]
+                        - generic [ref=e325]:
+                          - img [ref=e329]
+                          - generic [ref=e331]: public
+                    - treeitem "src" [expanded] [level=2] [ref=e332]:
+                      - generic [ref=e333] [cursor=pointer]:
+                        - img [ref=e338]
+                        - generic [ref=e340]:
+                          - img [ref=e344]
+                          - generic [ref=e346]: src
+                      - group "src" [ref=e347]:
+                        - treeitem "components" [level=3] [ref=e348]:
+                          - generic [ref=e349] [cursor=pointer]:
+                            - img [ref=e355]
+                            - generic [ref=e357]:
+                              - img [ref=e361]
+                              - generic [ref=e363]: components
+                        - treeitem "contexts" [level=3] [ref=e364]:
+                          - generic [ref=e365] [cursor=pointer]:
+                            - img [ref=e371]
+                            - generic [ref=e373]:
+                              - img [ref=e377]
+                              - generic [ref=e379]: contexts
+                        - treeitem "helpers" [level=3] [ref=e380]:
+                          - generic [ref=e381] [cursor=pointer]:
+                            - img [ref=e387]
+                            - generic [ref=e389]:
+                              - img [ref=e393]
+                              - generic [ref=e395]: helpers
+                        - treeitem "hooks" [level=3] [ref=e396]:
+                          - generic [ref=e397] [cursor=pointer]:
+                            - img [ref=e403]
+                            - generic [ref=e405]:
+                              - img [ref=e409]
+                              - generic [ref=e411]: hooks
+                        - treeitem "layouts" [level=3] [ref=e412]:
+                          - generic [ref=e413] [cursor=pointer]:
+                            - img [ref=e419]
+                            - generic [ref=e421]:
+                              - img [ref=e425]
+                              - generic [ref=e427]: layouts
+                        - treeitem "lib" [level=3] [ref=e428]:
+                          - generic [ref=e429] [cursor=pointer]:
+                            - img [ref=e435]
+                            - generic [ref=e437]:
+                              - img [ref=e441]
+                              - generic [ref=e443]: lib
+                        - treeitem "locales" [level=3] [ref=e444]:
+                          - generic [ref=e445] [cursor=pointer]:
+                            - img [ref=e451]
+                            - generic [ref=e453]:
+                              - img [ref=e457]
+                              - generic [ref=e459]: locales
+                        - treeitem "pages" [level=3] [ref=e460]:
+                          - generic [ref=e461] [cursor=pointer]:
+                            - img [ref=e467]
+                            - generic [ref=e469]:
+                              - img [ref=e473]
+                              - generic [ref=e475]: pages
+                        - treeitem "router" [level=3] [ref=e476]:
+                          - generic [ref=e477] [cursor=pointer]:
+                            - img [ref=e483]
+                            - generic [ref=e485]:
+                              - img [ref=e489]
+                              - generic [ref=e491]: router
+                        - treeitem "themes" [level=3] [ref=e492]:
+                          - generic [ref=e493] [cursor=pointer]:
+                            - img [ref=e499]
+                            - generic [ref=e501]:
+                              - img [ref=e505]
+                              - generic [ref=e507]: themes
+                        - treeitem "types" [level=3] [ref=e508]:
+                          - generic [ref=e509] [cursor=pointer]:
+                            - img [ref=e515]
+                            - generic [ref=e517]:
+                              - img [ref=e521]
+                              - generic [ref=e523]: types
+                        - treeitem "utils" [level=3] [ref=e524]:
+                          - generic [ref=e525] [cursor=pointer]:
+                            - img [ref=e531]
+                            - generic [ref=e533]:
+                              - img [ref=e537]
+                              - generic [ref=e539]: utils
+                        - treeitem "App.tsx" [level=3] [ref=e540]:
+                          - generic [ref=e546] [cursor=pointer]:
+                            - img [ref=e549]
+                            - generic [ref=e551]: App.tsx
+                        - treeitem "auth-state.ts" [level=3] [ref=e552]:
+                          - generic [ref=e558] [cursor=pointer]:
+                            - img [ref=e561]
+                            - generic [ref=e563]: auth-state.ts
+                        - treeitem "connect.ts" [level=3] [ref=e564]:
+                          - generic [ref=e570] [cursor=pointer]:
+                            - img [ref=e573]
+                            - generic [ref=e575]: connect.ts
+                        - treeitem "i18n.ts" [level=3] [ref=e576]:
+                          - generic [ref=e582] [cursor=pointer]:
+                            - img [ref=e585]
+                            - generic [ref=e587]: i18n.ts
+                        - treeitem "index.css" [level=3] [ref=e588]:
+                          - generic [ref=e594] [cursor=pointer]:
+                            - img [ref=e597]
+                            - generic [ref=e599]: index.css
+                        - treeitem "main.tsx" [level=3] [ref=e600]:
+                          - generic [ref=e606] [cursor=pointer]:
+                            - img [ref=e609]
+                            - generic [ref=e611]: main.tsx
+                    - treeitem "tests" [level=2] [ref=e612]:
+                      - generic [ref=e613] [cursor=pointer]:
+                        - img [ref=e618]
+                        - generic [ref=e620]:
+                          - img [ref=e624]
+                          - generic [ref=e626]: tests
+                    - treeitem ".gitignore" [level=2] [ref=e627]:
+                      - generic [ref=e632] [cursor=pointer]:
+                        - img [ref=e635]
+                        - generic [ref=e637]: .gitignore
+                    - treeitem "biome.json" [level=2] [ref=e638]:
+                      - generic [ref=e643] [cursor=pointer]:
+                        - img [ref=e646]
+                        - generic [ref=e648]: biome.json
+                    - treeitem "components.json" [level=2] [ref=e649]:
+                      - generic [ref=e654] [cursor=pointer]:
+                        - img [ref=e657]
+                        - generic [ref=e659]: components.json
+                    - treeitem "index.html" [level=2] [ref=e660]:
+                      - generic [ref=e665] [cursor=pointer]:
+                        - img [ref=e668]
+                        - generic [ref=e670]: index.html
+                    - treeitem "package.json" [level=2] [ref=e671]:
+                      - generic [ref=e676] [cursor=pointer]:
+                        - img [ref=e679]
+                        - generic [ref=e681]: package.json
+                    - treeitem "pnpm-lock.yaml" [level=2] [ref=e682]:
+                      - generic [ref=e687] [cursor=pointer]:
+                        - img [ref=e690]
+                        - generic [ref=e692]: pnpm-lock.yaml
+                    - treeitem "pnpm-workspace.yaml" [level=2] [ref=e693]:
+                      - generic [ref=e698] [cursor=pointer]:
+                        - img [ref=e701]
+                        - generic [ref=e703]: pnpm-workspace.yaml
+                    - treeitem "tsconfig.json" [level=2] [ref=e704]:
+                      - generic [ref=e709] [cursor=pointer]:
+                        - img [ref=e712]
+                        - generic [ref=e714]: tsconfig.json
+                    - treeitem "vite.config.mts" [level=2] [ref=e715]:
+                      - generic [ref=e720] [cursor=pointer]:
+                        - img [ref=e723]
+                        - generic [ref=e725]: vite.config.mts
+                    - treeitem "vitest.config.mts" [level=2] [ref=e726]:
+                      - generic [ref=e731] [cursor=pointer]:
+                        - img [ref=e734]
+                        - generic [ref=e736]: vitest.config.mts
+                - treeitem ".dockerignore" [level=1] [ref=e737]:
+                  - generic [ref=e739] [cursor=pointer]:
+                    - img [ref=e742]
+                    - generic [ref=e744]: .dockerignore
+                - treeitem ".gitignore" [level=1] [ref=e745]:
+                  - generic [ref=e747] [cursor=pointer]:
+                    - img [ref=e750]
+                    - generic [ref=e752]: .gitignore
+                - treeitem ".golangci.yaml" [level=1] [ref=e753]:
+                  - generic [ref=e755] [cursor=pointer]:
+                    - img [ref=e758]
+                    - generic [ref=e760]: .golangci.yaml
+                - treeitem ".release-please-manifest.json" [level=1] [ref=e761]:
+                  - generic [ref=e763] [cursor=pointer]:
+                    - img [ref=e766]
+                    - generic [ref=e768]: .release-please-manifest.json
+                - treeitem "AGENTS.md" [level=1] [ref=e769]:
+                  - generic [ref=e771] [cursor=pointer]:
+                    - img [ref=e774]
+                    - generic [ref=e776]: AGENTS.md
+                - treeitem "CHANGELOG.md" [level=1] [ref=e777]:
+                  - generic [ref=e779] [cursor=pointer]:
+                    - img [ref=e782]
+                    - generic [ref=e784]: CHANGELOG.md
+                - treeitem "CODEOWNERS" [level=1] [ref=e785]:
+                  - generic [ref=e787] [cursor=pointer]:
+                    - img [ref=e790]
+                    - generic [ref=e792]: CODEOWNERS
+                - treeitem "LICENSE" [level=1] [ref=e793]:
+                  - generic [ref=e795] [cursor=pointer]:
+                    - img [ref=e798]
+                    - generic [ref=e800]: LICENSE
+                - treeitem "README.md" [level=1] [ref=e801]:
+                  - generic [ref=e803] [cursor=pointer]:
+                    - img [ref=e806]
+                    - generic [ref=e808]: README.md
+                - treeitem "SECURITY.md" [level=1] [ref=e809]:
+                  - generic [ref=e811] [cursor=pointer]:
+                    - img [ref=e814]
+                    - generic [ref=e816]: SECURITY.md
+                - treeitem "go.mod" [level=1] [ref=e817]:
+                  - generic [ref=e819] [cursor=pointer]:
+                    - img [ref=e822]
+                    - generic [ref=e824]: go.mod
+                - treeitem "go.sum" [level=1] [ref=e825]:
+                  - generic [ref=e827] [cursor=pointer]:
+                    - img [ref=e830]
+                    - generic [ref=e832]: go.sum
+                - treeitem "release-please-config.json" [level=1] [ref=e833]:
+                  - generic [ref=e835] [cursor=pointer]:
+                    - img [ref=e838]
+                    - generic [ref=e840]: release-please-config.json
+          - slider "Draggable pane splitter" [ref=e842]
+        - generic [ref=e845]:
+          - generic [ref=e849]:
+            - generic [ref=e851]:
+              - navigation "Breadcrumbs" [ref=e852]:
+                - heading "Breadcrumbs" [level=2] [ref=e853]
+                - list [ref=e854]:
+                  - listitem [ref=e855]:
+                    - link "memos" [ref=e856] [cursor=pointer]:
+                      - /url: /usememos/memos/tree/main
+                  - listitem [ref=e857]:
+                    - text: /
+                    - link "web" [ref=e858] [cursor=pointer]:
+                      - /url: /usememos/memos/tree/main/web
+              - generic [ref=e859]:
+                - text: /
+                - heading "src" [level=1] [ref=e860]
+                - text: /
+              - button "Copy path" [ref=e861] [cursor=pointer]:
+                - img [ref=e862]
+            - generic [ref=e867]:
+              - heading "Directory actions" [level=2] [ref=e868]
+              - heading "More options" [level=2] [ref=e869]
+              - button "More options" [ref=e870] [cursor=pointer]:
+                - img [ref=e871]
+          - generic [ref=e873]:
+            - generic [ref=e875]:
+              - heading "Latest commit" [level=2] [ref=e876]
+              - generic [ref=e879]:
+                - heading "History" [level=2] [ref=e880]
+                - link "History" [ref=e881] [cursor=pointer]:
+                  - /url: /usememos/memos/commits/main/web/src
+                  - generic [ref=e882]:
+                    - generic:
+                      - img
+                    - generic [ref=e883]: History
+            - generic [ref=e885]:
+              - heading "Folders and files" [level=2] [ref=e886]
+              - table "Folders and files" [ref=e887]:
+                - rowgroup [ref=e888]:
+                  - row "Name Last commit message Last commit date" [ref=e889]:
+                    - columnheader "Name" [ref=e890]
+                    - columnheader "Last commit message" [ref=e891]:
+                      - generic "Last commit message" [ref=e892]
+                    - columnheader "Last commit date" [ref=e893]:
+                      - generic "Last commit date" [ref=e894]
+                - rowgroup [ref=e895]:
+                  - row "parent directory Parent directory" [ref=e896]:
+                    - cell "parent directory Parent directory" [ref=e897]:
+                      - heading "parent directory" [level=3] [ref=e898]
+                      - link "Parent directory" [ref=e899] [cursor=pointer]:
+                        - /url: /usememos/memos/tree/main/web
+                        - generic [ref=e900]:
+                          - img [ref=e901]
+                          - text: ..
+                  - row "components, (Directory)" [ref=e903]:
+                    - cell "components, (Directory)" [ref=e904]:
+                      - generic [ref=e905]:
+                        - img [ref=e906]
+                        - link "components, (Directory)" [ref=e911] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/components
+                          - text: components
+                    - cell [ref=e912]
+                    - cell [ref=e914]
+                  - row "contexts, (Directory)" [ref=e917]:
+                    - cell "contexts, (Directory)" [ref=e918]:
+                      - generic [ref=e919]:
+                        - img [ref=e920]
+                        - link "contexts, (Directory)" [ref=e925] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/contexts
+                          - text: contexts
+                    - cell [ref=e926]
+                    - cell [ref=e928]
+                  - row "helpers, (Directory)" [ref=e931]:
+                    - cell "helpers, (Directory)" [ref=e932]:
+                      - generic [ref=e933]:
+                        - img [ref=e934]
+                        - link "helpers, (Directory)" [ref=e939] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/helpers
+                          - text: helpers
+                    - cell [ref=e940]
+                    - cell [ref=e942]
+                  - row "hooks, (Directory)" [ref=e945]:
+                    - cell "hooks, (Directory)" [ref=e946]:
+                      - generic [ref=e947]:
+                        - img [ref=e948]
+                        - link "hooks, (Directory)" [ref=e953] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/hooks
+                          - text: hooks
+                    - cell [ref=e954]
+                    - cell [ref=e956]
+                  - row "layouts, (Directory)" [ref=e959]:
+                    - cell "layouts, (Directory)" [ref=e960]:
+                      - generic [ref=e961]:
+                        - img [ref=e962]
+                        - link "layouts, (Directory)" [ref=e967] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/layouts
+                          - text: layouts
+                    - cell [ref=e968]
+                    - cell [ref=e970]
+                  - row "lib, (Directory)" [ref=e973]:
+                    - cell "lib, (Directory)" [ref=e974]:
+                      - generic [ref=e975]:
+                        - img [ref=e976]
+                        - link "lib, (Directory)" [ref=e981] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/lib
+                          - text: lib
+                    - cell [ref=e982]
+                    - cell [ref=e984]
+                  - row "locales, (Directory)" [ref=e987]:
+                    - cell "locales, (Directory)" [ref=e988]:
+                      - generic [ref=e989]:
+                        - img [ref=e990]
+                        - link "locales, (Directory)" [ref=e995] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/locales
+                          - text: locales
+                    - cell [ref=e996]
+                    - cell [ref=e998]
+                  - row "pages, (Directory)" [ref=e1001]:
+                    - cell "pages, (Directory)" [ref=e1002]:
+                      - generic [ref=e1003]:
+                        - img [ref=e1004]
+                        - link "pages, (Directory)" [ref=e1009] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/pages
+                          - text: pages
+                    - cell [ref=e1010]
+                    - cell [ref=e1012]
+                  - row "router, (Directory)" [ref=e1015]:
+                    - cell "router, (Directory)" [ref=e1016]:
+                      - generic [ref=e1017]:
+                        - img [ref=e1018]
+                        - link "router, (Directory)" [ref=e1023] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/router
+                          - text: router
+                    - cell [ref=e1024]
+                    - cell [ref=e1026]
+                  - row "themes, (Directory)" [ref=e1029]:
+                    - cell "themes, (Directory)" [ref=e1030]:
+                      - generic [ref=e1031]:
+                        - img [ref=e1032]
+                        - link "themes, (Directory)" [ref=e1037] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/themes
+                          - text: themes
+                    - cell [ref=e1038]
+                    - cell [ref=e1040]
+                  - row "types, (Directory)" [ref=e1043]:
+                    - cell "types, (Directory)" [ref=e1044]:
+                      - generic [ref=e1045]:
+                        - img [ref=e1046]
+                        - link "types, (Directory)" [ref=e1051] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/types
+                          - text: types
+                    - cell [ref=e1052]
+                    - cell [ref=e1054]
+                  - row "utils, (Directory)" [ref=e1057]:
+                    - cell "utils, (Directory)" [ref=e1058]:
+                      - generic [ref=e1059]:
+                        - img [ref=e1060]
+                        - link "utils, (Directory)" [ref=e1065] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web/src/utils
+                          - text: utils
+                    - cell [ref=e1066]
+                    - cell [ref=e1068]
+                  - row "App.tsx, (File)" [ref=e1071]:
+                    - cell "App.tsx, (File)" [ref=e1072]:
+                      - generic [ref=e1073]:
+                        - img [ref=e1074]
+                        - link "App.tsx, (File)" [ref=e1079] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/web/src/App.tsx
+                          - text: App.tsx
+                    - cell [ref=e1080]
+                    - cell [ref=e1082]
+                  - row "auth-state.ts, (File)" [ref=e1085]:
+                    - cell "auth-state.ts, (File)" [ref=e1086]:
+                      - generic [ref=e1087]:
+                        - img [ref=e1088]
+                        - link "auth-state.ts, (File)" [ref=e1093] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/web/src/auth-state.ts
+                          - text: auth-state.ts
+                    - cell [ref=e1094]
+                    - cell [ref=e1096]
+                  - row "connect.ts, (File)" [ref=e1099]:
+                    - cell "connect.ts, (File)" [ref=e1100]:
+                      - generic [ref=e1101]:
+                        - img [ref=e1102]
+                        - link "connect.ts, (File)" [ref=e1107] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/web/src/connect.ts
+                          - text: connect.ts
+                    - cell [ref=e1108]
+                    - cell [ref=e1110]
+                  - row "i18n.ts, (File)" [ref=e1113]:
+                    - cell "i18n.ts, (File)" [ref=e1114]:
+                      - generic [ref=e1115]:
+                        - img [ref=e1116]
+                        - link "i18n.ts, (File)" [ref=e1121] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/web/src/i18n.ts
+                          - text: i18n.ts
+                    - cell [ref=e1122]
+                    - cell [ref=e1124]
+                  - row "index.css, (File)" [ref=e1127]:
+                    - cell "index.css, (File)" [ref=e1128]:
+                      - generic [ref=e1129]:
+                        - img [ref=e1130]
+                        - link "index.css, (File)" [ref=e1135] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/web/src/index.css
+                          - text: index.css
+                    - cell [ref=e1136]
+                    - cell [ref=e1138]
+                  - row "main.tsx, (File)" [ref=e1141]:
+                    - cell "main.tsx, (File)" [ref=e1142]:
+                      - generic [ref=e1143]:
+                        - img [ref=e1144]
+                        - link "main.tsx, (File)" [ref=e1149] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/web/src/main.tsx
+                          - text: main.tsx
+                    - cell [ref=e1150]
+                    - cell [ref=e1152]
+  - alert [ref=e1158]

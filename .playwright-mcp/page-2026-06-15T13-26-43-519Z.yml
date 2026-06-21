@@ -1,0 +1,978 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - link "Skip to content" [ref=e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=e6]:
+      - heading "Navigation Menu" [level=2] [ref=e7]
+      - generic [ref=e9]:
+        - button "Toggle navigation" [ref=e11] [cursor=pointer]
+        - link "Homepage" [ref=e17] [cursor=pointer]:
+          - /url: /
+          - img [ref=e18]
+        - generic [ref=e20]:
+          - link "Sign in" [ref=e21] [cursor=pointer]:
+            - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fusememos%2Fmemos
+          - button "Appearance settings" [ref=e24] [cursor=pointer]:
+            - img
+  - main [ref=e28]:
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e32]:
+          - img [ref=e33]
+          - link "usememos" [ref=e36] [cursor=pointer]:
+            - /url: /usememos
+          - generic [ref=e37]: /
+          - strong [ref=e38]:
+            - link "memos" [ref=e39] [cursor=pointer]:
+              - /url: /usememos/memos
+          - generic [ref=e40]: Public
+        - generic [ref=e41]:
+          - list:
+            - listitem [ref=e42]:
+              - link "Sponsor @usememos" [ref=e43] [cursor=pointer]:
+                - /url: /sponsors/usememos
+                - generic [ref=e45]:
+                  - img [ref=e46]
+                  - text: Sponsor
+            - listitem [ref=e48]:
+              - link "You must be signed in to change notification settings" [ref=e49] [cursor=pointer]:
+                - /url: /login?return_to=%2Fusememos%2Fmemos
+                - img [ref=e50]
+                - text: Notifications
+            - listitem [ref=e52]:
+              - link "Fork 4.5k" [ref=e53] [cursor=pointer]:
+                - /url: /login?return_to=%2Fusememos%2Fmemos
+                - img [ref=e54]
+                - text: Fork
+                - generic "4,473" [ref=e56]: 4.5k
+            - listitem [ref=e57]:
+              - link "You must be signed in to star a repository" [ref=e59] [cursor=pointer]:
+                - /url: /login?return_to=%2Fusememos%2Fmemos
+                - img [ref=e60]
+                - text: Star
+                - generic "60787 users starred this repository" [ref=e62]: 60.8k
+      - navigation "Repository" [ref=e63]:
+        - list [ref=e64]:
+          - listitem [ref=e65]:
+            - link "Code" [ref=e66] [cursor=pointer]:
+              - /url: /usememos/memos
+              - img [ref=e67]
+              - generic [ref=e69]: Code
+          - listitem [ref=e70]:
+            - link "Issues 11" [ref=e71] [cursor=pointer]:
+              - /url: /usememos/memos/issues
+              - img [ref=e72]
+              - generic [ref=e75]: Issues
+              - generic "11" [ref=e76]
+          - listitem [ref=e77]:
+            - link "Pull requests 14" [ref=e78] [cursor=pointer]:
+              - /url: /usememos/memos/pulls
+              - img [ref=e79]
+              - generic [ref=e81]: Pull requests
+              - generic "14" [ref=e82]
+          - listitem [ref=e83]:
+            - link "Discussions" [ref=e84] [cursor=pointer]:
+              - /url: /usememos/memos/discussions
+              - img [ref=e85]
+              - generic [ref=e87]: Discussions
+          - listitem [ref=e88]:
+            - link "Actions" [ref=e89] [cursor=pointer]:
+              - /url: /usememos/memos/actions
+              - img [ref=e90]
+              - generic [ref=e92]: Actions
+          - listitem [ref=e93]:
+            - link "Security and quality 1" [ref=e94] [cursor=pointer]:
+              - /url: /usememos/memos/security
+              - img [ref=e95]
+              - generic [ref=e97]: Security and quality
+              - generic "1" [ref=e98]
+          - listitem [ref=e99]
+        - button "Additional navigation options" [ref=e103] [cursor=pointer]:
+          - img
+    - generic [ref=e116]:
+      - heading "usememos/memos" [level=1] [ref=e118]
+      - generic [ref=e119]:
+        - generic [ref=e122]:
+          - generic [ref=e123]:
+            - generic [ref=e124]:
+              - button "main branch" [ref=e126] [cursor=pointer]:
+                - generic [ref=e127]:
+                  - generic [ref=e129]:
+                    - img [ref=e131]
+                    - generic [ref=e134]: main
+                  - generic:
+                    - img
+              - generic [ref=e135]:
+                - link "Go to Branches page" [ref=e136] [cursor=pointer]:
+                  - /url: /usememos/memos/branches
+                  - img [ref=e137]
+                - link "Go to Tags page" [ref=e139] [cursor=pointer]:
+                  - /url: /usememos/memos/tags
+                  - img [ref=e140]
+            - generic [ref=e142]:
+              - button "Go to file" [ref=e145] [cursor=pointer]:
+                - generic [ref=e147]: Go to file
+              - button "Code" [ref=e148] [cursor=pointer]:
+                - generic [ref=e149]:
+                  - generic:
+                    - img
+                  - generic [ref=e150]: Code
+                  - generic:
+                    - img
+          - generic [ref=e151]:
+            - generic [ref=e152]:
+              - heading "Folders and files" [level=2] [ref=e153]
+              - table "Folders and files" [ref=e154]:
+                - rowgroup:
+                  - row "Name Last commit message Last commit date":
+                    - columnheader "Name"
+                    - columnheader "Last commit message":
+                      - generic "Last commit message"
+                    - columnheader "Last commit date":
+                      - generic "Last commit date"
+                - rowgroup [ref=e155]:
+                  - 'row "Latest commit boojack commits by boojack fix(editor): collapse lingering select-all selection after delete Open commit details success Commit 817561d · Jun 15, 202611 hours ago History View commit history for this file." [ref=e156]':
+                    - 'cell "Latest commit boojack commits by boojack fix(editor): collapse lingering select-all selection after delete Open commit details success Commit 817561d · Jun 15, 202611 hours ago History View commit history for this file." [ref=e157]':
+                      - generic [ref=e158]:
+                        - heading "Latest commit" [level=2] [ref=e159]
+                        - generic [ref=e160]:
+                          - generic [ref=e162]:
+                            - link "boojack" [ref=e163] [cursor=pointer]:
+                              - /url: /boojack
+                              - img "boojack" [ref=e164]
+                            - link "commits by boojack" [ref=e165] [cursor=pointer]:
+                              - /url: /usememos/memos/commits?author=boojack
+                              - text: boojack
+                          - generic [ref=e166]:
+                            - 'link "fix(editor): collapse lingering select-all selection after delete" [ref=e169] [cursor=pointer]':
+                              - /url: /usememos/memos/commit/817561df8f52c204df2393a8f6cbeb152383f37f
+                            - button "Open commit details" [ref=e170] [cursor=pointer]:
+                              - img [ref=e171]
+                            - button "success" [ref=e173] [cursor=pointer]:
+                              - img [ref=e174]
+                        - generic [ref=e176]:
+                          - generic [ref=e178]:
+                            - link "Commit 817561d" [ref=e179] [cursor=pointer]:
+                              - /url: /usememos/memos/commit/817561df8f52c204df2393a8f6cbeb152383f37f
+                              - text: 817561d
+                            - text: ·
+                            - generic "Jun 15, 2026, 09:33 GMT+8" [ref=e180]: Jun 15, 202611 hours ago
+                          - generic [ref=e181]:
+                            - heading "History" [level=2] [ref=e182]
+                            - link "View commit history for this file." [ref=e184] [cursor=pointer]:
+                              - /url: /usememos/memos/commits/main/
+                              - generic [ref=e185]:
+                                - generic:
+                                  - img
+                  - 'row ".github, (Directory) chore(github): improve issue templates with structured triage fields Jun 8, 2026last week" [ref=e186]':
+                    - cell ".github, (Directory)" [ref=e187]:
+                      - generic [ref=e188]:
+                        - img [ref=e189]
+                        - link ".github, (Directory)" [ref=e194] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/.github
+                          - text: .github
+                    - 'cell "chore(github): improve issue templates with structured triage fields" [ref=e195]':
+                      - 'link "chore(github): improve issue templates with structured triage fields" [ref=e198] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/6870e863deffa9ea49ccc1bb7a7391b1f7835f19
+                    - cell "Jun 8, 2026last week" [ref=e199]:
+                      - generic [ref=e200]: Jun 8, 2026last week
+                  - 'row "cmd/memos, (Directory) feat: add configurable --log-level flag (#5934) May 12, 2026last month" [ref=e201]':
+                    - cell "cmd/memos, (Directory)" [ref=e202]:
+                      - generic [ref=e203]:
+                        - img [ref=e204]
+                        - link "cmd/memos, (Directory)" [ref=e209] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/cmd/memos
+                          - text: cmd/memos
+                    - 'cell "feat: add configurable --log-level flag (#5934)" [ref=e210]':
+                      - generic [ref=e212]:
+                        - 'link "feat: add configurable" [ref=e213] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/f1e2a06b46c7f45ba6562c308d2703fdfb4067b0
+                        - code [ref=e214]:
+                          - link "--log-level" [ref=e215] [cursor=pointer]:
+                            - /url: /usememos/memos/commit/f1e2a06b46c7f45ba6562c308d2703fdfb4067b0
+                        - link "flag (" [ref=e216] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/f1e2a06b46c7f45ba6562c308d2703fdfb4067b0
+                        - link "#5934" [ref=e217] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/5934
+                        - link ")" [ref=e218] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/f1e2a06b46c7f45ba6562c308d2703fdfb4067b0
+                    - cell "May 12, 2026last month" [ref=e219]:
+                      - generic [ref=e220]: May 12, 2026last month
+                  - 'row "docs, (Directory) feat(web): markdown WYSIWYG editor with raw-mode toggle (#6030) Jun 12, 20263 days ago" [ref=e221]':
+                    - cell "docs, (Directory)" [ref=e222]:
+                      - generic [ref=e223]:
+                        - img [ref=e224]
+                        - link "docs, (Directory)" [ref=e229] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/docs
+                          - text: docs
+                    - 'cell "feat(web): markdown WYSIWYG editor with raw-mode toggle (#6030)" [ref=e230]':
+                      - generic [ref=e232]:
+                        - 'link "feat(web): markdown WYSIWYG editor with raw-mode toggle (" [ref=e233] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/797f1ff15dcb94543ce15462f7cfc8d292f2ffa7
+                        - link "#6030" [ref=e234] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/6030
+                        - link ")" [ref=e235] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/797f1ff15dcb94543ce15462f7cfc8d292f2ffa7
+                    - cell "Jun 12, 20263 days ago" [ref=e236]:
+                      - generic [ref=e237]: Jun 12, 20263 days ago
+                  - 'row "internal, (Directory) fix(webhook): fail loud on malformed signing secret and add tests Jun 9, 2026last week" [ref=e238]':
+                    - cell "internal, (Directory)" [ref=e239]:
+                      - generic [ref=e240]:
+                        - img [ref=e241]
+                        - link "internal, (Directory)" [ref=e246] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/internal
+                          - text: internal
+                    - 'cell "fix(webhook): fail loud on malformed signing secret and add tests" [ref=e247]':
+                      - 'link "fix(webhook): fail loud on malformed signing secret and add tests" [ref=e250] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/f497f009ceb6e2c51b8805dabedb0494a0d65e5b
+                    - cell "Jun 9, 2026last week" [ref=e251]:
+                      - generic [ref=e252]: Jun 9, 2026last week
+                  - 'row "proto, (Directory) feat: add optional webhook signing secret (Standard Webhooks HMAC-SHA… Jun 9, 2026last week" [ref=e253]':
+                    - cell "proto, (Directory)" [ref=e254]:
+                      - generic [ref=e255]:
+                        - img [ref=e256]
+                        - link "proto, (Directory)" [ref=e261] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/proto
+                          - text: proto
+                    - 'cell "feat: add optional webhook signing secret (Standard Webhooks HMAC-SHA…" [ref=e262]':
+                      - 'link "feat: add optional webhook signing secret (Standard Webhooks HMAC-SHA…" [ref=e265] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/063a44498d49ac44c439ad6b8f7f617485fe6f5d
+                    - cell "Jun 9, 2026last week" [ref=e266]:
+                      - generic [ref=e267]: Jun 9, 2026last week
+                  - 'row "scripts, (Directory) chore: update backend and frontend dependencies (#5900) Apr 28, 20262 months ago" [ref=e268]':
+                    - cell "scripts, (Directory)" [ref=e269]:
+                      - generic [ref=e270]:
+                        - img [ref=e271]
+                        - link "scripts, (Directory)" [ref=e276] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/scripts
+                          - text: scripts
+                    - 'cell "chore: update backend and frontend dependencies (#5900)" [ref=e277]':
+                      - generic [ref=e279]:
+                        - 'link "chore: update backend and frontend dependencies (" [ref=e280] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/616487fa373e89ce25cffc5cc0d2c22f8802c561
+                        - link "#5900" [ref=e281] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/5900
+                        - link ")" [ref=e282] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/616487fa373e89ce25cffc5cc0d2c22f8802c561
+                    - cell "Apr 28, 20262 months ago" [ref=e283]:
+                      - generic [ref=e284]: Apr 28, 20262 months ago
+                  - 'row "server, (Directory) fix(cors): open API to any origin for token auth, keep cookies same-o… Jun 14, 2026yesterday" [ref=e285]':
+                    - cell "server, (Directory)" [ref=e286]:
+                      - generic [ref=e287]:
+                        - img [ref=e288]
+                        - link "server, (Directory)" [ref=e293] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/server
+                          - text: server
+                    - 'cell "fix(cors): open API to any origin for token auth, keep cookies same-o…" [ref=e294]':
+                      - 'link "fix(cors): open API to any origin for token auth, keep cookies same-o…" [ref=e297] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/385fa22056c51a42a0eb99fd08a8876009c2c52d
+                    - cell "Jun 14, 2026yesterday" [ref=e298]:
+                      - generic [ref=e299]: Jun 14, 2026yesterday
+                  - 'row "store, (Directory) feat(settings): move tag metadata to user settings (#6017) Jun 7, 2026last week" [ref=e300]':
+                    - cell "store, (Directory)" [ref=e301]:
+                      - generic [ref=e302]:
+                        - img [ref=e303]
+                        - link "store, (Directory)" [ref=e308] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/store
+                          - text: store
+                    - 'cell "feat(settings): move tag metadata to user settings (#6017)" [ref=e309]':
+                      - generic [ref=e311]:
+                        - 'link "feat(settings): move tag metadata to user settings (" [ref=e312] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/9eabb554d5631ef3af9455cda654fefa1317dfac
+                        - link "#6017" [ref=e313] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/6017
+                        - link ")" [ref=e314] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/9eabb554d5631ef3af9455cda654fefa1317dfac
+                    - cell "Jun 7, 2026last week" [ref=e315]:
+                      - generic [ref=e316]: Jun 7, 2026last week
+                  - 'row "web, (Directory) fix(editor): collapse lingering select-all selection after delete Jun 15, 202611 hours ago" [ref=e317]':
+                    - cell "web, (Directory)" [ref=e318]:
+                      - generic [ref=e319]:
+                        - img [ref=e320]
+                        - link "web, (Directory)" [ref=e325] [cursor=pointer]:
+                          - /url: /usememos/memos/tree/main/web
+                          - text: web
+                    - 'cell "fix(editor): collapse lingering select-all selection after delete" [ref=e326]':
+                      - 'link "fix(editor): collapse lingering select-all selection after delete" [ref=e329] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/817561df8f52c204df2393a8f6cbeb152383f37f
+                    - cell "Jun 15, 202611 hours ago" [ref=e330]:
+                      - generic [ref=e331]: Jun 15, 202611 hours ago
+                  - 'row ".dockerignore, (File) perf: optimize CI/CD workflows and Docker builds Jan 14, 20265 months ago" [ref=e332]':
+                    - cell ".dockerignore, (File)" [ref=e333]:
+                      - generic [ref=e334]:
+                        - img [ref=e335]
+                        - link ".dockerignore, (File)" [ref=e340] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/.dockerignore
+                          - text: .dockerignore
+                    - 'cell "perf: optimize CI/CD workflows and Docker builds" [ref=e341]':
+                      - 'link "perf: optimize CI/CD workflows and Docker builds" [ref=e344] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/d1d2d8690058caf266440178f16273b0fe470686
+                    - cell "Jan 14, 20265 months ago" [ref=e345]:
+                      - generic [ref=e346]: Jan 14, 20265 months ago
+                  - 'row ".gitignore, (File) feat(auth): add SSO user identity linkage (#5883) Apr 23, 20262 months ago" [ref=e347]':
+                    - cell ".gitignore, (File)" [ref=e348]:
+                      - generic [ref=e349]:
+                        - img [ref=e350]
+                        - link ".gitignore, (File)" [ref=e355] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/.gitignore
+                          - text: .gitignore
+                    - 'cell "feat(auth): add SSO user identity linkage (#5883)" [ref=e356]':
+                      - generic [ref=e358]:
+                        - 'link "feat(auth): add SSO user identity linkage (" [ref=e359] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/d688914b2864791eeadbf21c882608632875f17c
+                        - link "#5883" [ref=e360] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/5883
+                        - link ")" [ref=e361] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/d688914b2864791eeadbf21c882608632875f17c
+                    - cell "Apr 23, 20262 months ago" [ref=e362]:
+                      - generic [ref=e363]: Apr 23, 20262 months ago
+                  - 'row ".golangci.yaml, (File) fix(ci): remove invalid revive rule ''use-waitgroup-go'' from golangci-… Jan 6, 20265 months ago" [ref=e364]':
+                    - cell ".golangci.yaml, (File)" [ref=e365]:
+                      - generic [ref=e366]:
+                        - img [ref=e367]
+                        - link ".golangci.yaml, (File)" [ref=e372] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/.golangci.yaml
+                          - text: .golangci.yaml
+                    - 'cell "fix(ci): remove invalid revive rule ''use-waitgroup-go'' from golangci-…" [ref=e373]':
+                      - 'link "fix(ci): remove invalid revive rule ''use-waitgroup-go'' from golangci-…" [ref=e376] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/01669685b4504f1b8605e92e1c560c6955b883aa
+                    - cell "Jan 6, 20265 months ago" [ref=e377]:
+                      - generic [ref=e378]: Jan 6, 20265 months ago
+                  - 'row ".release-please-manifest.json, (File) chore(main): release 0.29.1 (#5985) Jun 5, 20262 weeks ago" [ref=e379]':
+                    - cell ".release-please-manifest.json, (File)" [ref=e380]:
+                      - generic [ref=e381]:
+                        - img [ref=e382]
+                        - link ".release-please-manifest.json, (File)" [ref=e387] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/.release-please-manifest.json
+                          - text: .release-please-manifest.json
+                    - 'cell "chore(main): release 0.29.1 (#5985)" [ref=e388]':
+                      - generic [ref=e390]:
+                        - 'link "chore(main): release 0.29.1 (" [ref=e391] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/5f194da7d3f71a428b437898cdfd073c66a3df38
+                        - link "#5985" [ref=e392] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/5985
+                        - link ")" [ref=e393] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/5f194da7d3f71a428b437898cdfd073c66a3df38
+                    - cell "Jun 5, 20262 weeks ago" [ref=e394]:
+                      - generic [ref=e395]: Jun 5, 20262 weeks ago
+                  - 'row "AGENTS.md, (File) docs: rewrite agent repository guide Jun 5, 20262 weeks ago" [ref=e396]':
+                    - cell "AGENTS.md, (File)" [ref=e397]:
+                      - generic [ref=e398]:
+                        - img [ref=e399]
+                        - link "AGENTS.md, (File)" [ref=e404] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/AGENTS.md
+                          - text: AGENTS.md
+                    - 'cell "docs: rewrite agent repository guide" [ref=e405]':
+                      - 'link "docs: rewrite agent repository guide" [ref=e408] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/5e71c0a73740990784406aa89ace9e4dff7a92a8
+                    - cell "Jun 5, 20262 weeks ago" [ref=e409]:
+                      - generic [ref=e410]: Jun 5, 20262 weeks ago
+                  - 'row "CHANGELOG.md, (File) chore(main): release 0.29.1 (#5985) Jun 5, 20262 weeks ago" [ref=e411]':
+                    - cell "CHANGELOG.md, (File)" [ref=e412]:
+                      - generic [ref=e413]:
+                        - img [ref=e414]
+                        - link "CHANGELOG.md, (File)" [ref=e419] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/CHANGELOG.md
+                          - text: CHANGELOG.md
+                    - 'cell "chore(main): release 0.29.1 (#5985)" [ref=e420]':
+                      - generic [ref=e422]:
+                        - 'link "chore(main): release 0.29.1 (" [ref=e423] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/5f194da7d3f71a428b437898cdfd073c66a3df38
+                        - link "#5985" [ref=e424] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/5985
+                        - link ")" [ref=e425] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/5f194da7d3f71a428b437898cdfd073c66a3df38
+                    - cell "Jun 5, 20262 weeks ago" [ref=e426]:
+                      - generic [ref=e427]: Jun 5, 20262 weeks ago
+                  - 'row "CODEOWNERS, (File) chore: tweak CODEOWNERS Mar 5, 20263 months ago" [ref=e428]':
+                    - cell "CODEOWNERS, (File)" [ref=e429]:
+                      - generic [ref=e430]:
+                        - img [ref=e431]
+                        - link "CODEOWNERS, (File)" [ref=e436] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/CODEOWNERS
+                          - text: CODEOWNERS
+                    - 'cell "chore: tweak CODEOWNERS" [ref=e437]':
+                      - 'link "chore: tweak CODEOWNERS" [ref=e440] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/5a17614a6e6d67dc17dcf827aef0c1535915e1ad
+                    - cell "Mar 5, 20263 months ago" [ref=e441]:
+                      - generic [ref=e442]: Mar 5, 20263 months ago
+                  - 'row "LICENSE, (File) chore: update LICENSE (#4394) Feb 11, 2025last year" [ref=e443]':
+                    - cell "LICENSE, (File)" [ref=e444]:
+                      - generic [ref=e445]:
+                        - img [ref=e446]
+                        - link "LICENSE, (File)" [ref=e451] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/LICENSE
+                          - text: LICENSE
+                    - 'cell "chore: update LICENSE (#4394)" [ref=e452]':
+                      - generic [ref=e454]:
+                        - 'link "chore: update LICENSE (" [ref=e455] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/e27f6f0c52f6e620ccf3383f7d323f592e66b02f
+                        - link "#4394" [ref=e456] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/4394
+                        - link ")" [ref=e457] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/e27f6f0c52f6e620ccf3383f7d323f592e66b02f
+                    - cell "Feb 11, 2025last year" [ref=e458]:
+                      - generic [ref=e459]: Feb 11, 2025last year
+                  - 'row "README.md, (File) chore: update sponsors May 25, 20263 weeks ago" [ref=e460]':
+                    - cell "README.md, (File)" [ref=e461]:
+                      - generic [ref=e462]:
+                        - img [ref=e463]
+                        - link "README.md, (File)" [ref=e468] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/README.md
+                          - text: README.md
+                    - 'cell "chore: update sponsors" [ref=e469]':
+                      - 'link "chore: update sponsors" [ref=e472] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/d1208a68e9fadd87536f7f1fc7cba756d8f862a5
+                    - cell "May 25, 20263 weeks ago" [ref=e473]:
+                      - generic [ref=e474]: May 25, 20263 weeks ago
+                  - 'row "SECURITY.md, (File) chore: update security.md Apr 1, 20263 months ago" [ref=e475]':
+                    - cell "SECURITY.md, (File)" [ref=e476]:
+                      - generic [ref=e477]:
+                        - img [ref=e478]
+                        - link "SECURITY.md, (File)" [ref=e483] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/SECURITY.md
+                          - text: SECURITY.md
+                    - 'cell "chore: update security.md" [ref=e484]':
+                      - 'link "chore: update security.md" [ref=e487] [cursor=pointer]':
+                        - /url: /usememos/memos/commit/cdbe40a39055cab4ac3b58f0fa63c4b99256c30c
+                    - cell "Apr 1, 20263 months ago" [ref=e488]:
+                      - generic [ref=e489]: Apr 1, 20263 months ago
+                  - 'row "go.mod, (File) feat: add OpenAPI-driven MCP support (#6026) Jun 9, 2026last week" [ref=e490]':
+                    - cell "go.mod, (File)" [ref=e491]:
+                      - generic [ref=e492]:
+                        - img [ref=e493]
+                        - link "go.mod, (File)" [ref=e498] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/go.mod
+                          - text: go.mod
+                    - 'cell "feat: add OpenAPI-driven MCP support (#6026)" [ref=e499]':
+                      - generic [ref=e501]:
+                        - 'link "feat: add OpenAPI-driven MCP support (" [ref=e502] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/777d227eb992c4feccd5d78c781cf8e9094e38de
+                        - link "#6026" [ref=e503] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/6026
+                        - link ")" [ref=e504] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/777d227eb992c4feccd5d78c781cf8e9094e38de
+                    - cell "Jun 9, 2026last week" [ref=e505]:
+                      - generic [ref=e506]: Jun 9, 2026last week
+                  - 'row "go.sum, (File) feat: add OpenAPI-driven MCP support (#6026) Jun 9, 2026last week" [ref=e507]':
+                    - cell "go.sum, (File)" [ref=e508]:
+                      - generic [ref=e509]:
+                        - img [ref=e510]
+                        - link "go.sum, (File)" [ref=e515] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/go.sum
+                          - text: go.sum
+                    - 'cell "feat: add OpenAPI-driven MCP support (#6026)" [ref=e516]':
+                      - generic [ref=e518]:
+                        - 'link "feat: add OpenAPI-driven MCP support (" [ref=e519] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/777d227eb992c4feccd5d78c781cf8e9094e38de
+                        - link "#6026" [ref=e520] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/6026
+                        - link ")" [ref=e521] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/777d227eb992c4feccd5d78c781cf8e9094e38de
+                    - cell "Jun 9, 2026last week" [ref=e522]:
+                      - generic [ref=e523]: Jun 9, 2026last week
+                  - 'row "release-please-config.json, (File) chore: add release-please automation (#5842) Apr 15, 20262 months ago" [ref=e524]':
+                    - cell "release-please-config.json, (File)" [ref=e525]:
+                      - generic [ref=e526]:
+                        - img [ref=e527]
+                        - link "release-please-config.json, (File)" [ref=e532] [cursor=pointer]:
+                          - /url: /usememos/memos/blob/main/release-please-config.json
+                          - text: release-please-config.json
+                    - 'cell "chore: add release-please automation (#5842)" [ref=e533]':
+                      - generic [ref=e535]:
+                        - 'link "chore: add release-please automation (" [ref=e536] [cursor=pointer]':
+                          - /url: /usememos/memos/commit/f394e9469ab46f460d574c116822de6a22703ee3
+                        - link "#5842" [ref=e537] [cursor=pointer]:
+                          - /url: https://github.com/usememos/memos/pull/5842
+                        - link ")" [ref=e538] [cursor=pointer]:
+                          - /url: /usememos/memos/commit/f394e9469ab46f460d574c116822de6a22703ee3
+                    - cell "Apr 15, 20262 months ago" [ref=e539]:
+                      - generic [ref=e540]: Apr 15, 20262 months ago
+            - generic [ref=e542]:
+              - generic [ref=e543]:
+                - heading "Repository files navigation" [level=2] [ref=e544]
+                - navigation "Repository files" [ref=e545]:
+                  - list [ref=e546]:
+                    - listitem [ref=e547]:
+                      - link "README" [ref=e548] [cursor=pointer]:
+                        - /url: "#"
+                        - img [ref=e550]
+                        - generic [ref=e552]: README
+                    - listitem [ref=e553]:
+                      - link "MIT license" [ref=e554] [cursor=pointer]:
+                        - /url: "#"
+                        - img [ref=e556]
+                        - generic [ref=e558]: MIT license
+                    - listitem [ref=e559]:
+                      - link "Security" [ref=e560] [cursor=pointer]:
+                        - /url: "#"
+                        - img [ref=e562]
+                        - generic [ref=e564]: Security
+                - button "Outline" [ref=e565] [cursor=pointer]:
+                  - img [ref=e566]
+              - article [ref=e569]:
+                - generic [ref=e570]:
+                  - paragraph [ref=e571]: Featured Sponsors
+                  - table [ref=e573]:
+                    - rowgroup [ref=e574]:
+                      - row "Warp Warp is an agentic development environment. CodeRabbit Cut code review time & bugs in half, instantly." [ref=e575]:
+                        - cell "Warp Warp is an agentic development environment." [ref=e576]:
+                          - link "Warp Warp is an agentic development environment." [ref=e577] [cursor=pointer]:
+                            - /url: https://go.warp.dev/memos
+                            - img "Warp" [ref=e580]
+                            - text: Warp is an agentic development environment.
+                        - cell "CodeRabbit Cut code review time & bugs in half, instantly." [ref=e581]:
+                          - link "CodeRabbit Cut code review time & bugs in half, instantly." [ref=e582] [cursor=pointer]:
+                            - /url: https://coderabbit.link/usememos
+                            - img "CodeRabbit" [ref=e585]
+                            - text: Cut code review time & bugs in half, instantly.
+                - generic [ref=e586]:
+                  - heading "Memos" [level=1] [ref=e587]
+                  - 'link "Permalink: Memos" [ref=e588] [cursor=pointer]':
+                    - /url: "#memos"
+                    - img [ref=e589]
+                - paragraph:
+                  - link "Memos":
+                    - /url: https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/logo-rounded.png
+                    - img "Memos" [ref=e591] [cursor=pointer]
+                - paragraph [ref=e592]: Open-source, self-hosted note-taking tool built for quick capture. Markdown-native, lightweight, and fully yours.
+                - paragraph [ref=e593]:
+                  - link "Home" [ref=e594] [cursor=pointer]:
+                    - /url: https://usememos.com
+                    - img "Home" [ref=e595]
+                  - link "Live Demo" [ref=e596] [cursor=pointer]:
+                    - /url: https://demo.usememos.com/
+                    - img "Live Demo" [ref=e597]
+                  - link "Docs" [ref=e598] [cursor=pointer]:
+                    - /url: https://usememos.com/docs
+                    - img "Docs" [ref=e599]
+                  - link "Discord" [ref=e600] [cursor=pointer]:
+                    - /url: https://discord.gg/tfPJa4UmAv
+                    - img "Discord" [ref=e601]
+                  - link "Docker Pulls" [ref=e602] [cursor=pointer]:
+                    - /url: https://hub.docker.com/r/neosmemo/memos
+                    - img "Docker Pulls" [ref=e603]
+                - paragraph [ref=e604]:
+                  - link "Memos Demo Screenshot" [ref=e605] [cursor=pointer]:
+                    - /url: https://raw.githubusercontent.com/usememos/.github/refs/heads/main/assets/demo.png
+                    - img "Memos Demo Screenshot" [ref=e606]
+                - generic [ref=e607]:
+                  - heading "Features" [level=2] [ref=e608]
+                  - 'link "Permalink: Features" [ref=e609] [cursor=pointer]':
+                    - /url: "#features"
+                    - img [ref=e610]
+                - list [ref=e612]:
+                  - listitem [ref=e613]:
+                    - strong [ref=e614]: Instant Capture
+                    - text: — Timeline-first UI. Open, write, done — no folders to navigate.
+                  - listitem [ref=e615]:
+                    - strong [ref=e616]: Total Data Ownership
+                    - text: — Self-hosted on your infrastructure. Notes stored in Markdown, always portable. Zero telemetry.
+                  - listitem [ref=e617]:
+                    - strong [ref=e618]: Radical Simplicity
+                    - text: — Single Go binary, ~20MB Docker image. One command to deploy with SQLite, MySQL, or PostgreSQL.
+                  - listitem [ref=e619]:
+                    - strong [ref=e620]: Open & Extensible
+                    - text: — MIT-licensed with full REST and gRPC APIs for integration.
+                - generic [ref=e621]:
+                  - heading "Quick Start" [level=2] [ref=e622]
+                  - 'link "Permalink: Quick Start" [ref=e623] [cursor=pointer]':
+                    - /url: "#quick-start"
+                    - img [ref=e624]
+                - generic [ref=e626]:
+                  - heading "Docker (Recommended)" [level=3] [ref=e627]
+                  - 'link "Permalink: Docker (Recommended)" [ref=e628] [cursor=pointer]':
+                    - /url: "#docker-recommended"
+                    - img [ref=e629]
+                - generic [ref=e631]:
+                  - generic [ref=e632]: docker run -d \ --name memos \ -p 5230:5230 \ -v ~/.memos:/var/opt/memos \ neosmemo/memos:stable
+                  - button "Copy code to clipboard" [ref=e634] [cursor=pointer]:
+                    - img [ref=e635]
+                - paragraph [ref=e638]:
+                  - text: Open
+                  - code [ref=e639]: http://localhost:5230
+                  - text: and start writing!
+                - generic [ref=e640]:
+                  - heading "Native Binary" [level=3] [ref=e641]
+                  - 'link "Permalink: Native Binary" [ref=e642] [cursor=pointer]':
+                    - /url: "#native-binary"
+                    - img [ref=e643]
+                - generic [ref=e645]:
+                  - generic [ref=e646]: curl -fsSL https://raw.githubusercontent.com/usememos/memos/main/scripts/install.sh | sh
+                  - button "Copy code to clipboard" [ref=e648] [cursor=pointer]:
+                    - img [ref=e649]
+                - generic [ref=e652]:
+                  - heading "Try the Live Demo" [level=3] [ref=e653]
+                  - 'link "Permalink: Try the Live Demo" [ref=e654] [cursor=pointer]':
+                    - /url: "#try-the-live-demo"
+                    - img [ref=e655]
+                - paragraph [ref=e657]:
+                  - text: Don't want to install yet? Try our
+                  - link "live demo" [ref=e658] [cursor=pointer]:
+                    - /url: https://demo.usememos.com/
+                  - text: first!
+                - generic [ref=e659]:
+                  - heading "Other Installation Methods" [level=3] [ref=e660]
+                  - 'link "Permalink: Other Installation Methods" [ref=e661] [cursor=pointer]':
+                    - /url: "#other-installation-methods"
+                    - img [ref=e662]
+                - list [ref=e664]:
+                  - listitem [ref=e665]:
+                    - strong [ref=e666]: Docker Compose
+                    - text: "- Recommended for production deployments"
+                  - listitem [ref=e667]:
+                    - strong [ref=e668]: Pre-built Binaries
+                    - text: "- Available for Linux, macOS, and Windows"
+                  - listitem [ref=e669]:
+                    - strong [ref=e670]: Kubernetes
+                    - text: "- Helm charts and manifests available"
+                  - listitem [ref=e671]:
+                    - strong [ref=e672]: Build from Source
+                    - text: "- For development and customization"
+                - paragraph [ref=e673]:
+                  - text: See our
+                  - link "installation guide" [ref=e674] [cursor=pointer]:
+                    - /url: https://usememos.com/docs/deploy
+                  - text: for detailed instructions.
+                - generic [ref=e675]:
+                  - heading "Contributing" [level=2] [ref=e676]
+                  - 'link "Permalink: Contributing" [ref=e677] [cursor=pointer]':
+                    - /url: "#contributing"
+                    - img [ref=e678]
+                - paragraph [ref=e680]: Contributions are welcome — bug reports, feature suggestions, pull requests, documentation, and translations.
+                - list [ref=e681]:
+                  - listitem [ref=e682]:
+                    - link "Report bugs" [ref=e683] [cursor=pointer]:
+                      - /url: https://github.com/usememos/memos/issues/new?template=bug_report.md
+                  - listitem [ref=e684]:
+                    - link "Suggest features" [ref=e685] [cursor=pointer]:
+                      - /url: https://github.com/usememos/memos/issues/new?template=feature_request.md
+                  - listitem [ref=e686]:
+                    - link "Submit pull requests" [ref=e687] [cursor=pointer]:
+                      - /url: https://github.com/usememos/memos/pulls
+                  - listitem [ref=e688]:
+                    - link "Improve documentation" [ref=e689] [cursor=pointer]:
+                      - /url: https://github.com/usememos/dotcom
+                  - listitem [ref=e690]:
+                    - link "Help with translations" [ref=e691] [cursor=pointer]:
+                      - /url: https://github.com/usememos/memos/tree/main/web/src/locales
+                - generic [ref=e692]:
+                  - heading "Sponsors" [level=2] [ref=e693]
+                  - 'link "Permalink: Sponsors" [ref=e694] [cursor=pointer]':
+                    - /url: "#sponsors"
+                    - img [ref=e695]
+                - list [ref=e697]:
+                  - listitem [ref=e698]:
+                    - link "CodeRabbit - Cut code review time & bugs in half, instantly" [ref=e699] [cursor=pointer]:
+                      - /url: https://coderabbit.link/usememos
+                      - strong [ref=e700]: CodeRabbit
+                      - text: "- Cut code review time & bugs in half, instantly"
+                  - listitem [ref=e701]:
+                    - link "Warp - The agentic development environment" [ref=e702] [cursor=pointer]:
+                      - /url: https://go.warp.dev/memos
+                      - strong [ref=e703]: Warp
+                      - text: "- The agentic development environment"
+                  - listitem [ref=e704]:
+                    - link "SSD Nodes - Affordable VPS hosting for self-hosters" [ref=e705] [cursor=pointer]:
+                      - /url: https://ssdnodes.com/?utm_source=memos&utm_medium=sponsor
+                      - strong [ref=e706]: SSD Nodes
+                      - text: "- Affordable VPS hosting for self-hosters"
+                  - listitem [ref=e707]:
+                    - link "InstaPods - Get your app online in seconds" [ref=e708] [cursor=pointer]:
+                      - /url: https://instapods.com/?utm_source=memos&utm_medium=sponsor
+                      - strong [ref=e709]: InstaPods
+                      - text: "- Get your app online in seconds"
+                    - text: •
+                    - link "Deploy Memos in 30 Seconds" [ref=e710] [cursor=pointer]:
+                      - /url: https://instapods.com/apps/memos/?utm_source=memos&utm_medium=sponsor
+                - paragraph [ref=e711]:
+                  - text: Love Memos?
+                  - link "Sponsor us on GitHub" [ref=e712] [cursor=pointer]:
+                    - /url: https://github.com/sponsors/usememos
+                  - text: to help keep the project growing!
+                - generic [ref=e713]:
+                  - heading "Star History" [level=2] [ref=e714]
+                  - 'link "Permalink: Star History" [ref=e715] [cursor=pointer]':
+                    - /url: "#star-history"
+                    - img [ref=e716]
+                - paragraph [ref=e718]:
+                  - link "Star History Chart" [ref=e719] [cursor=pointer]:
+                    - /url: https://star-history.com/#usememos/memos&Date
+                    - img "Star History Chart" [ref=e720]
+                - generic [ref=e721]:
+                  - heading "License" [level=2] [ref=e722]
+                  - 'link "Permalink: License" [ref=e723] [cursor=pointer]':
+                    - /url: "#license"
+                    - img [ref=e724]
+                - paragraph [ref=e726]:
+                  - text: Memos is open-source software licensed under the
+                  - link "MIT License" [ref=e727] [cursor=pointer]:
+                    - /url: /usememos/memos/blob/main/LICENSE
+                  - text: . See our
+                  - link "Privacy Policy" [ref=e728] [cursor=pointer]:
+                    - /url: https://usememos.com/privacy
+                  - text: for details on data handling.
+                - separator [ref=e729]
+                - paragraph [ref=e730]:
+                  - strong [ref=e731]:
+                    - link "Website" [ref=e732] [cursor=pointer]:
+                      - /url: https://usememos.com
+                  - text: •
+                  - strong [ref=e733]:
+                    - link "Documentation" [ref=e734] [cursor=pointer]:
+                      - /url: https://usememos.com/docs
+                  - text: •
+                  - strong [ref=e735]:
+                    - link "Demo" [ref=e736] [cursor=pointer]:
+                      - /url: https://demo.usememos.com/
+                  - text: •
+                  - strong [ref=e737]:
+                    - link "Discord" [ref=e738] [cursor=pointer]:
+                      - /url: https://discord.gg/tfPJa4UmAv
+                  - text: •
+                  - strong [ref=e739]:
+                    - link "X/Twitter" [ref=e740] [cursor=pointer]:
+                      - /url: https://x.com/usememos
+                - link "Vercel OSS Program" [ref=e741] [cursor=pointer]:
+                  - /url: https://vercel.com/oss
+                  - img "Vercel OSS Program" [ref=e742]
+        - generic [ref=e746]:
+          - generic [ref=e749]:
+            - heading "About" [level=2] [ref=e750]
+            - paragraph [ref=e751]: Open-source, self-hosted note-taking tool built for quick capture. Markdown-native, lightweight, and fully yours.
+            - generic [ref=e752]:
+              - img [ref=e753]
+              - link "usememos.com" [ref=e756] [cursor=pointer]:
+                - /url: https://usememos.com
+            - heading "Topics" [level=3] [ref=e757]
+            - generic [ref=e759]:
+              - link "react" [ref=e760] [cursor=pointer]:
+                - /url: /topics/react
+              - link "go" [ref=e761] [cursor=pointer]:
+                - /url: /topics/go
+              - link "docker" [ref=e762] [cursor=pointer]:
+                - /url: /topics/docker
+              - link "markdown" [ref=e763] [cursor=pointer]:
+                - /url: /topics/markdown
+              - link "social-network" [ref=e764] [cursor=pointer]:
+                - /url: /topics/social-network
+              - link "memo" [ref=e765] [cursor=pointer]:
+                - /url: /topics/memo
+              - link "sqlite" [ref=e766] [cursor=pointer]:
+                - /url: /topics/sqlite
+              - link "foss" [ref=e767] [cursor=pointer]:
+                - /url: /topics/foss
+              - link "self-hosted" [ref=e768] [cursor=pointer]:
+                - /url: /topics/self-hosted
+              - link "note-taking" [ref=e769] [cursor=pointer]:
+                - /url: /topics/note-taking
+              - link "microblog" [ref=e770] [cursor=pointer]:
+                - /url: /topics/microblog
+              - link "own-your-data" [ref=e771] [cursor=pointer]:
+                - /url: /topics/own-your-data
+              - link "notecard" [ref=e772] [cursor=pointer]:
+                - /url: /topics/notecard
+            - heading "Resources" [level=3] [ref=e773]
+            - link "Readme" [ref=e775] [cursor=pointer]:
+              - /url: "#readme-ov-file"
+              - img [ref=e776]
+              - text: Readme
+            - heading "License" [level=3] [ref=e778]
+            - link "MIT license" [ref=e780] [cursor=pointer]:
+              - /url: "#MIT-1-ov-file"
+              - img [ref=e781]
+              - text: MIT license
+            - heading "Security policy" [level=3] [ref=e783]
+            - link "Security policy" [ref=e785] [cursor=pointer]:
+              - /url: "#security-ov-file"
+              - img [ref=e786]
+              - text: Security policy
+            - link "Activity" [ref=e789] [cursor=pointer]:
+              - /url: /usememos/memos/activity
+              - img [ref=e790]
+              - text: Activity
+            - link "Custom properties" [ref=e793] [cursor=pointer]:
+              - /url: /usememos/memos/custom-properties
+              - img [ref=e794]
+              - text: Custom properties
+            - heading "Stars" [level=3] [ref=e796]
+            - link "60.8k stars" [ref=e798] [cursor=pointer]:
+              - /url: /usememos/memos/stargazers
+              - img [ref=e799]
+              - strong [ref=e801]: 60.8k
+              - text: stars
+            - heading "Watchers" [level=3] [ref=e802]
+            - link "189 watching" [ref=e804] [cursor=pointer]:
+              - /url: /usememos/memos/watchers
+              - img [ref=e805]
+              - strong [ref=e807]: "189"
+              - text: watching
+            - heading "Forks" [level=3] [ref=e808]
+            - link "4.5k forks" [ref=e810] [cursor=pointer]:
+              - /url: /usememos/memos/forks
+              - img [ref=e811]
+              - strong [ref=e813]: 4.5k
+              - text: forks
+            - link "Report repository" [ref=e815] [cursor=pointer]:
+              - /url: /contact/report-content?content_url=https%3A%2F%2Fgithub.com%2Fusememos%2Fmemos&report=usememos+%28user%29
+          - generic [ref=e817]:
+            - heading "Releases 93" [level=2] [ref=e818]:
+              - link "Releases 93" [ref=e819] [cursor=pointer]:
+                - /url: /usememos/memos/releases
+                - text: Releases
+                - generic "93" [ref=e820]
+            - link "v0.29.1 Latest Jun 5, 20262 weeks ago" [ref=e821] [cursor=pointer]:
+              - /url: /usememos/memos/releases/tag/v0.29.1
+              - img [ref=e822]
+              - generic [ref=e824]:
+                - generic [ref=e825]:
+                  - generic [ref=e826]: v0.29.1
+                  - 'generic "Label: Latest" [ref=e827]': Latest
+                - generic [ref=e828]: Jun 5, 20262 weeks ago
+            - link "+ 92 releases" [ref=e830] [cursor=pointer]:
+              - /url: /usememos/memos/releases
+          - generic [ref=e832]:
+            - heading "Sponsor this project" [level=2] [ref=e833]
+            - generic [ref=e834]:
+              - link "@usememos" [ref=e835] [cursor=pointer]:
+                - /url: /usememos
+                - img "@usememos" [ref=e836]
+              - link "usememos Memos" [ref=e838] [cursor=pointer]:
+                - /url: /usememos
+                - strong [ref=e839]: usememos
+                - text: Memos
+            - link "Sponsor @usememos" [ref=e840] [cursor=pointer]:
+              - /url: /sponsors/usememos
+              - generic [ref=e842]:
+                - img [ref=e843]
+                - text: Sponsor
+            - link "Learn more about GitHub Sponsors" [ref=e846] [cursor=pointer]:
+              - /url: /sponsors
+          - generic [ref=e848]:
+            - heading "Packages 1" [level=2] [ref=e849]:
+              - link "Packages 1" [ref=e850] [cursor=pointer]:
+                - /url: /orgs/usememos/packages?repo_name=memos
+                - text: Packages
+                - generic "1" [ref=e851]
+            - list [ref=e852]:
+              - listitem [ref=e853]:
+                - img [ref=e855]
+                - link "memos" [ref=e857] [cursor=pointer]:
+                  - /url: /orgs/usememos/packages/container/package/memos
+          - generic [ref=e859]:
+            - heading "Contributors 396" [level=2] [ref=e860]:
+              - link "Contributors 396" [ref=e861] [cursor=pointer]:
+                - /url: /usememos/memos/graphs/contributors
+                - text: Contributors
+                - generic "396" [ref=e862]
+            - list [ref=e863]:
+              - listitem [ref=e864]:
+                - link "@boojack" [ref=e865] [cursor=pointer]:
+                  - /url: https://github.com/boojack
+                  - img "@boojack" [ref=e866]
+              - listitem [ref=e867]:
+                - link "@johnnyjoygh" [ref=e868] [cursor=pointer]:
+                  - /url: https://github.com/johnnyjoygh
+                  - img "@johnnyjoygh" [ref=e869]
+              - listitem [ref=e870]:
+                - link "@dependabot[bot]" [ref=e871] [cursor=pointer]:
+                  - /url: https://github.com/apps/dependabot
+                  - img "@dependabot[bot]" [ref=e872]
+              - listitem [ref=e873]:
+                - link "@claude" [ref=e874] [cursor=pointer]:
+                  - /url: https://github.com/claude
+                  - img "@claude" [ref=e875]
+              - listitem [ref=e876]:
+                - link "@athurg" [ref=e877] [cursor=pointer]:
+                  - /url: https://github.com/athurg
+                  - img "@athurg" [ref=e878]
+              - listitem [ref=e879]:
+                - link "@Zeng1998" [ref=e880] [cursor=pointer]:
+                  - /url: https://github.com/Zeng1998
+                  - img "@Zeng1998" [ref=e881]
+              - listitem [ref=e882]:
+                - link "@memoclaw" [ref=e883] [cursor=pointer]:
+                  - /url: https://github.com/memoclaw
+                  - img "@memoclaw" [ref=e884]
+              - listitem [ref=e885]:
+                - link "@hyoban" [ref=e886] [cursor=pointer]:
+                  - /url: https://github.com/hyoban
+                  - img "@hyoban" [ref=e887]
+              - listitem [ref=e888]:
+                - link "@lincolnthalles" [ref=e889] [cursor=pointer]:
+                  - /url: https://github.com/lincolnthalles
+                  - img "@lincolnthalles" [ref=e890]
+              - listitem [ref=e891]:
+                - link "@taosin" [ref=e892] [cursor=pointer]:
+                  - /url: https://github.com/taosin
+                  - img "@taosin" [ref=e893]
+              - listitem [ref=e894]:
+                - link "@Cybervanin" [ref=e895] [cursor=pointer]:
+                  - /url: https://github.com/Cybervanin
+                  - img "@Cybervanin" [ref=e896]
+              - listitem [ref=e897]:
+                - link "@weblate" [ref=e898] [cursor=pointer]:
+                  - /url: https://github.com/weblate
+                  - img "@weblate" [ref=e899]
+              - listitem [ref=e900]:
+                - link "@RoccoSmit" [ref=e901] [cursor=pointer]:
+                  - /url: https://github.com/RoccoSmit
+                  - img "@RoccoSmit" [ref=e902]
+            - link "+ 382 contributors" [ref=e904] [cursor=pointer]:
+              - /url: /usememos/memos/graphs/contributors
+          - generic [ref=e906]:
+            - heading "Languages" [level=2] [ref=e907]
+            - list [ref=e913]:
+              - listitem [ref=e914]:
+                - link "Go 53.3%" [ref=e915] [cursor=pointer]:
+                  - /url: /usememos/memos/search?l=go
+                  - img [ref=e916]
+                  - generic [ref=e918]: Go
+                  - generic [ref=e919]: 53.3%
+              - listitem [ref=e920]:
+                - link "TypeScript 45.9%" [ref=e921] [cursor=pointer]:
+                  - /url: /usememos/memos/search?l=typescript
+                  - img [ref=e922]
+                  - generic [ref=e924]: TypeScript
+                  - generic [ref=e925]: 45.9%
+              - listitem [ref=e926]:
+                - generic [ref=e927]:
+                  - img [ref=e928]
+                  - generic [ref=e930]: Other
+                  - generic [ref=e931]: 0.8%
+  - contentinfo [ref=e933]:
+    - heading "Footer" [level=2] [ref=e934]
+    - generic [ref=e935]:
+      - generic [ref=e936]:
+        - link "GitHub Homepage" [ref=e937] [cursor=pointer]:
+          - /url: https://github.com
+          - img [ref=e938]
+        - generic [ref=e940]: © 2026 GitHub, Inc.
+      - navigation "Footer" [ref=e941]:
+        - heading "Footer navigation" [level=3] [ref=e942]
+        - list "Footer navigation" [ref=e943]:
+          - listitem [ref=e944]:
+            - link "Terms" [ref=e945] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+          - listitem [ref=e946]:
+            - link "Privacy" [ref=e947] [cursor=pointer]:
+              - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+          - listitem [ref=e948]:
+            - link "Security" [ref=e949] [cursor=pointer]:
+              - /url: https://github.com/security
+          - listitem [ref=e950]:
+            - link "Status" [ref=e951] [cursor=pointer]:
+              - /url: https://www.githubstatus.com/
+          - listitem [ref=e952]:
+            - link "Community" [ref=e953] [cursor=pointer]:
+              - /url: https://github.community/
+          - listitem [ref=e954]:
+            - link "Docs" [ref=e955] [cursor=pointer]:
+              - /url: https://docs.github.com/
+          - listitem [ref=e956]:
+            - link "Contact" [ref=e957] [cursor=pointer]:
+              - /url: https://support.github.com?tags=dotcom-footer
+          - listitem [ref=e958]:
+            - button "Manage cookies" [ref=e960] [cursor=pointer]
+          - listitem [ref=e961]:
+            - button "Do not share my personal information" [ref=e963] [cursor=pointer]

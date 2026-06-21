@@ -1,0 +1,141 @@
+<h2>标签管理 — 完整功能原型</h2>
+<p class="subtitle">标签的 CRUD（创建/重命名/合并/删除）+ 按标签筛选痛点</p>
+
+<div class="section">
+  <h3>核心操作清单</h3>
+  <div class="mockup" style="text-align:left; padding:16px 24px;">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+      <tr style="border-bottom:1px solid var(--color-outline-variant);">
+        <th style="padding:8px; text-align:left; color:var(--color-on-surface-variant);">操作</th>
+        <th style="padding:8px; text-align:left; color:var(--color-on-surface-variant);">当前状态</th>
+        <th style="padding:8px; text-align:left; color:var(--color-on-surface-variant);">F8 需要补充</th>
+      </tr>
+      <tr style="border-bottom:1px solid var(--color-outline-variant);">
+        <td style="padding:8px;"><strong>创建</strong></td>
+        <td style="padding:8px;">在快速捕获/卡片详情中自由输入</td>
+        <td style="padding:8px; color:var(--color-brand-ochre);">标签管理页是否需要"新建标签"入口？</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--color-outline-variant);">
+        <td style="padding:8px;"><strong>查看</strong></td>
+        <td style="padding:8px;">卡片上显示标签 chip</td>
+        <td style="padding:8px; color:var(--color-brand-ochre);">标签树 + 按使用频率排序 + 显示每个标签下的痛点数量</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--color-outline-variant);">
+        <td style="padding:8px;"><strong>重命名</strong></td>
+        <td style="padding:8px;">❌ 不支持</td>
+        <td style="padding:8px; color:var(--color-brand-ochre);">#旧名称 → #新名称，所有引用自动更新</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--color-outline-variant);">
+        <td style="padding:8px;"><strong>合并</strong></td>
+        <td style="padding:8px;">❌ 不支持</td>
+        <td style="padding:8px; color:var(--color-brand-ochre);">A → B 合并，A 下所有痛点标签替换为 B，删除 A</td>
+      </tr>
+      <tr>
+        <td style="padding:8px;"><strong>删除</strong></td>
+        <td style="padding:8px;">❌ 不支持</td>
+        <td style="padding:8px; color:var(--color-brand-ochre);">仅删除标签本身，不删除关联的痛点</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <h3>三种布局方案对比</h3>
+</div>
+
+<div class="cards">
+  <div class="card" data-choice="fullpage" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>A · 独立全屏页</h3>
+      <div class="mockup" style="font-size:12px; margin-top:8px;">
+        <div style="display:flex; gap:8px; min-height:180px;">
+          <div style="width:40%; border:1px solid var(--color-outline-variant); border-radius:8px; padding:8px; text-align:left;">
+            <div style="font-weight:600; font-size:11px; color:var(--color-on-surface-variant); margin-bottom:6px;">🏷 标签树</div>
+            <div style="font-size:11px;">#数据 📊 8条</div>
+            <div style="font-size:11px; margin-left:12px;">#数据/口径 📊 3条</div>
+            <div style="font-size:11px;">#流程 🔄 5条</div>
+            <div style="font-size:11px; margin-left:12px;">#流程/审批 📊 2条</div>
+            <div style="font-size:11px;">#技术 🛠 12条</div>
+            <div style="margin-top:8px; font-size:10px; border-top:1px solid var(--color-outline-variant); padding-top:6px;">
+              <span style="background:var(--color-primary); color:white; padding:2px 6px; border-radius:4px;">+ 新建</span>
+            </div>
+          </div>
+          <div style="width:60%; border:1px solid var(--color-outline-variant); border-radius:8px; padding:8px; text-align:left;">
+            <div style="font-weight:600; font-size:11px; color:var(--color-on-surface-variant); margin-bottom:6px;">筛选结果</div>
+            <div style="font-size:11px; padding:4px; background:var(--color-surface-container-low); border-radius:4px; margin-bottom:2px;">数据口径不一致</div>
+            <div style="font-size:11px; padding:4px; background:var(--color-surface-container-low); border-radius:4px; margin-bottom:2px;">报表统计误差大</div>
+            <div style="font-size:11px; padding:4px; background:var(--color-surface-container-low); border-radius:4px;">数据源切换频繁</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:13px; margin-top:8px;">左侧标签树 + 右侧痛点列表，右键/长按标签弹出"重命名/合并/删除"菜单</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="drawer" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>B · 侧边抽屉面板</h3>
+      <div class="mockup" style="font-size:12px; margin-top:8px;">
+        <div style="display:flex; gap:8px; min-height:180px;">
+          <div style="width:65%; border:1px solid var(--color-outline-variant); border-radius:8px; padding:8px; text-align:left;">
+            <div style="font-weight:600; font-size:11px; color:var(--color-on-surface-variant);">📌 看板视图（背景）</div>
+            <div style="font-size:10px; color:var(--color-on-surface-variant); margin-top:4px;">六列看板正常显示...</div>
+          </div>
+          <div style="width:35%; border:2px solid var(--color-primary); border-radius:8px; padding:8px; text-align:left; background:var(--color-surface);">
+            <div style="font-weight:600; font-size:11px; margin-bottom:6px;">🏷 标签管理</div>
+            <div style="font-size:11px;">#数据 📊8</div>
+            <div style="font-size:11px;">#流程 🔄5</div>
+            <div style="font-size:11px;">⋮ 标签列表</div>
+            <div style="font-size:10px; margin-top:6px; color:var(--color-on-surface-variant);">× 关闭</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:13px; margin-top:8px;">从右侧滑出，不离开看板。筛选时看板直接过滤显示</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="inline" onclick="toggleSelect(this)">
+    <div class="card-body">
+      <h3>C · 看板顶部过滤条 + 弹出管理</h3>
+      <div class="mockup" style="font-size:12px; margin-top:8px;">
+        <div style="border:1px solid var(--color-outline-variant); border-radius:8px; padding:8px; text-align:left; min-height:180px;">
+          <div style="display:flex; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
+            <span style="font-size:10px; background:var(--color-surface-container-high); padding:2px 8px; border-radius:12px;">全部</span>
+            <span style="font-size:10px; background:var(--color-brand-peach); padding:2px 8px; border-radius:12px;">#数据 ×</span>
+            <span style="font-size:10px; background:var(--color-surface-container-high); padding:2px 8px; border-radius:12px;">#流程</span>
+            <span style="font-size:10px; background:var(--color-surface-container-high); padding:2px 8px; border-radius:12px;">#技术</span>
+            <span style="font-size:10px; margin-left:auto; background:var(--color-primary); color:white; padding:2px 8px; border-radius:4px;">管理标签</span>
+          </div>
+          <div style="font-weight:600; font-size:11px; color:var(--color-on-surface-variant); margin-bottom:4px;">📌 看板（仅显示 #数据 标签的卡片）</div>
+          <div style="font-size:10px; color:var(--color-on-surface-variant);">过滤后的六列看板...</div>
+        </div>
+      </div>
+      <p style="font-size:13px; margin-top:8px;">看板顶部常驻标签过滤条 + "管理标签"按钮弹出独立对话框做 CRUD</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:20px;">
+  <h3>关于"新建标签"</h3>
+  <p class="subtitle">标签从哪来？两种模式</p>
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">模式一：标签随痛点而生</div>
+      <div class="mockup-body" style="padding:12px; text-align:left;">
+        <p>• 所有标签<strong>只能通过写痛点时输入</strong></p>
+        <p>• 标签管理页<strong>不提供"新建标签"按钮</strong></p>
+        <p>• 标签管理只做：查看 / 重命名 / 合并 / 删除</p>
+        <p style="margin-top:8px; color:var(--color-on-surface-variant);">👍 保证每个标签都有实际痛点<br>👎 不能提前规划标签体系</p>
+      </div>
+    </div>
+    <div class="mockup">
+      <div class="mockup-header">模式二：标签可独立创建</div>
+      <div class="mockup-body" style="padding:12px; text-align:left;">
+        <p>• 标签管理页提供<strong>"新建标签"入口</strong></p>
+        <p>• 可以提前建好标签层级结构</p>
+        <p>• 空标签（无痛点）可存在</p>
+        <p style="margin-top:8px; color:var(--color-on-surface-variant);">👍 可预先规划分类体系<br>👎 可能产生无用的空标签</p>
+      </div>
+    </div>
+  </div>
+</div>
