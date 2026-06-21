@@ -103,9 +103,9 @@ function DailyNotesContent() {
             )}
 
             {!isEmpty && (
-              <div className="flex gap-3 h-full" style={{ flexDirection: "row", alignItems: "flex-start" }}>
+              <div className="flex gap-3" style={{ flexDirection: "row", height: "100%" }}>
                 {/* Today column */}
-                <div className="flex-1 min-w-[260px] h-full overflow-y-auto rounded-xl"
+                <div className="flex-1 min-w-[260px] min-h-0 overflow-y-auto rounded-xl"
                   style={{ backgroundColor: "var(--color-surface-container-low)" }}>
                   <DailyDateGroup
                     label="今天"
@@ -118,7 +118,7 @@ function DailyNotesContent() {
                 </div>
 
                 {/* Yesterday column */}
-                <div className="flex-1 min-w-[260px] h-full overflow-y-auto rounded-xl"
+                <div className="flex-1 min-w-[260px] min-h-0 overflow-y-auto rounded-xl"
                   style={{ backgroundColor: "var(--color-surface-container-low)" }}>
                   <DailyDateGroup
                     label="昨天"
@@ -131,7 +131,7 @@ function DailyNotesContent() {
                 </div>
 
                 {/* Last Week column */}
-                <div className="flex-1 min-w-[260px] h-full overflow-y-auto rounded-xl"
+                <div className="flex-1 min-w-[260px] min-h-0 overflow-y-auto rounded-xl"
                   style={{ backgroundColor: "var(--color-surface-container-low)" }}>
                   <DailyDateGroup label="上周" defaultExpanded={false}>
                     <DailyPainCardList pains={lastWeekPains} reviewDueIds={reviewDueIds}
@@ -140,7 +140,7 @@ function DailyNotesContent() {
                 </div>
 
                 {/* Older column */}
-                <div className="flex-1 min-w-[260px] h-full overflow-y-auto rounded-xl"
+                <div className="flex-1 min-w-[260px] min-h-0 overflow-y-auto rounded-xl"
                   style={{ backgroundColor: "var(--color-surface-container-low)" }}>
                   <DailyDateGroup label="更早" defaultExpanded={false}>
                     <DailyPainCardList pains={olderPains} reviewDueIds={reviewDueIds}
