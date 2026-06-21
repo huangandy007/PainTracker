@@ -21,10 +21,11 @@ func NewHandler(svc *Service) *Handler {
 func (h *Handler) RegisterRoutes(g *echo.Group) {
 	g.POST("", h.Create)
 	g.GET("/today-count", h.TodayCount)
-	g.GET("", h.ListAll)
+	g.GET("/dates", h.Dates)
 	g.GET("/search", h.Search)
 	g.GET("/:id", h.GetByID)
 	g.PATCH("/:id", h.UpdateStatus)
+	g.GET("", h.ListAll)
 }
 
 // Create handles POST /api/pains — create a new pain point.
@@ -53,13 +54,31 @@ func (h *Handler) TodayCount(c echo.Context) error {
 	return c.JSON(http.StatusOK, resp)
 }
 
-// ListAll handles GET /api/pains — return all pain points.
+// ListAll handles GET /api/pains — return all pain points (optionally filtered by date range).
 func (h *Handler) ListAll(c echo.Context) error {
-	pains, err := h.svc.ListAll()
+	before := c.QueryParam("before")
+	after := c.QueryParam("after")
+
+	var pains []PainPoint
+	var err error
+	if before != "" || after != "" {
+		pains, err = h.svc.ListByDateRange(before, after)
+	} else {
+		pains, err = h.svc.ListAll()
+	}
 	if err != nil {
 		return c.JSON(http.StatusInternalServerError, map[string]string{"error": "查询失败"})
 	}
 	return c.JSON(http.StatusOK, pains)
+}
+
+// Dates handles GET /api/pains/dates — return heatmap date list with counts.
+func (h *Handler) Dates(c echo.Context) error {
+	dates, err := h.svc.Dates()
+	if err != nil {
+		return c.JSON(http.StatusInternalServerError, map[string]string{"error": "查询失败"})
+	}
+	return c.JSON(http.StatusOK, map[string]interface{}{"dates": dates})
 }
 
 // GetByID handles GET /api/pains/:id — return a single pain point.

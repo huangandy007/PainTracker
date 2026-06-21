@@ -56,9 +56,9 @@
 
 ### Implementation for User Story 1
 
-- [ ] T007 [BE] [US1] Add `GET /api/pains/dates` handler in `backend/internal/pain/handler.go` — query distinct creation dates with counts per `contracts/daily-notes-api.md` §1
-- [ ] T008 [BE] [US1] Add `ListByDateRange` method in `backend/internal/pain/store.go` — filter by `before`/`after` query params
-- [ ] T009 [BE] [US1] Add `before`/`after` query params support to existing `GET /api/pains` handler in `backend/internal/pain/handler.go`
+- [x] T007 [BE] [US1] Add `GET /api/pains/dates` handler in `backend/internal/pain/handler.go` — query distinct creation dates with counts per `contracts/daily-notes-api.md` §1
+- [x] T008 [BE] [US1] Add `ListByDateRange` method in `backend/internal/pain/store.go` — filter by `before`/`after` query params
+- [x] T009 [BE] [US1] Add `before`/`after` query params support to existing `GET /api/pains` handler in `backend/internal/pain/handler.go`
 - [ ] T010 [P] [FE] [US1] Build `MonthHeatmap` component in `frontend/components/daily-notes/month-heatmap.tsx`
   - CSS Grid 7-column layout, teal color blocks per `research.md` R2, fetch `GET /api/pains/dates`
   - **DESIGN.md**: `§colors` (brand-teal 色块渐变, primary 今天边框, surface-soft 空白格), `§rounded` (xl 容器, sm 单元格), `§spacing` (xs 内 padding)

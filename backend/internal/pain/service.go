@@ -54,6 +54,10 @@ func (s *Service) Create(req *CreatePainRequest) (*CreatePainResponse, error) {
 
 	// Apply defaults (spec §5.2).
 	now := time.Now().UTC().Format(time.RFC3339)
+	// SM-2 auto-init: nextReviewDate = created + 1 day (007-daily-notes FR-009)
+	createdAt := defaultIfEmpty(req.CreatedAt, now)
+	nextReview := time.Now().UTC().AddDate(0, 0, 1).Format("2006-01-02")
+
 	pain := &PainPoint{
 		ID:          req.ID,
 		Title:       title,
@@ -66,8 +70,13 @@ func (s *Service) Create(req *CreatePainRequest) (*CreatePainResponse, error) {
 		ICEScore:    req.ICEScore,
 		Tags:        parseJSONArray(req.Tags),
 		LinkedPains: parseJSONArray(req.LinkedPains),
-		CreatedAt:   defaultIfEmpty(req.CreatedAt, now),
+		CreatedAt:   createdAt,
 		UpdatedAt:   defaultIfEmpty(req.UpdatedAt, now),
+		// SM-2 auto-init (007-daily-notes)
+		ReviewInterval:  1,
+		ReviewCount:     0,
+		NextReviewDate:  nextReview,
+		LastReviewScore: -1,
 	}
 
 	if err := s.store.Create(pain); err != nil {
@@ -97,6 +106,18 @@ func (s *Service) ListAll() ([]PainPoint, error) {
 // GetByID returns a single pain point by ID.
 func (s *Service) GetByID(id string) (*PainPoint, error) {
 	return s.store.GetByID(id)
+}
+
+// ── 007-daily-notes: Date queries ──
+
+// Dates returns all dates with pain counts for the heatmap.
+func (s *Service) Dates() ([]DateInfo, error) {
+	return s.store.GetDates()
+}
+
+// ListByDateRange returns pains in a date range.
+func (s *Service) ListByDateRange(before, after string) ([]PainPoint, error) {
+	return s.store.ListByDateRange(before, after)
 }
 
 // UpdateStatus validates and updates the status of a pain point.

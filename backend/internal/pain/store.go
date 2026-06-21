@@ -54,12 +54,14 @@ func (s *Store) Create(p *PainPoint) error {
 	_, err := s.db.Conn.Exec(`
 		INSERT INTO pain_points
 			(id, title, description, status, severity, urgency, department,
-			 impact_scope, ice_score, tags, linked_pains, created_at, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+			 impact_scope, ice_score, tags, linked_pains, created_at, updated_at,
+			 review_interval, review_count, next_review_date, last_review_date, last_review_score)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 	`,
 		p.ID, p.Title, p.Description, p.Status, p.Severity, p.Urgency,
 		p.Department, p.ImpactScope, p.ICEScore, tagsJSON, linkedPainsJSON,
 		p.CreatedAt, p.UpdatedAt,
+		p.ReviewInterval, p.ReviewCount, p.NextReviewDate, p.LastReviewDate, p.LastReviewScore,
 	)
 	if err != nil {
 		os.Remove(mdPath)
@@ -187,7 +189,11 @@ func escapeYAML(s string) string {
 func (s *Store) ListAll() ([]PainPoint, error) {
 	rows, err := s.db.Conn.Query(`
 		SELECT id, title, description, status, severity, urgency, department,
-		       impact_scope, ice_score, tags, linked_pains, created_at, updated_at
+		       impact_scope, ice_score, tags, linked_pains, created_at, updated_at,
+		       review_interval, review_count,
+		       COALESCE(next_review_date, '') AS next_review_date,
+		       COALESCE(last_review_date, '') AS last_review_date,
+		       last_review_score
 		FROM pain_points
 		WHERE status != 'deleted'
 		ORDER BY created_at DESC
@@ -203,7 +209,9 @@ func (s *Store) ListAll() ([]PainPoint, error) {
 		var tagsJSON, linkedJSON string
 		if err := rows.Scan(&p.ID, &p.Title, &p.Description, &p.Status,
 			&p.Severity, &p.Urgency, &p.Department, &p.ImpactScope, &p.ICEScore,
-			&tagsJSON, &linkedJSON, &p.CreatedAt, &p.UpdatedAt); err != nil {
+			&tagsJSON, &linkedJSON, &p.CreatedAt, &p.UpdatedAt,
+			&p.ReviewInterval, &p.ReviewCount,
+			&p.NextReviewDate, &p.LastReviewDate, &p.LastReviewScore); err != nil {
 			return nil, fmt.Errorf("scan pain: %w", err)
 		}
 		p.Tags = parseJSONArray(tagsJSON)
@@ -222,11 +230,17 @@ func (s *Store) GetByID(id string) (*PainPoint, error) {
 	var tagsJSON, linkedJSON string
 	err := s.db.Conn.QueryRow(`
 		SELECT id, title, description, status, severity, urgency, department,
-		       impact_scope, ice_score, tags, linked_pains, created_at, updated_at
+		       impact_scope, ice_score, tags, linked_pains, created_at, updated_at,
+		       review_interval, review_count,
+		       COALESCE(next_review_date, '') AS next_review_date,
+		       COALESCE(last_review_date, '') AS last_review_date,
+		       last_review_score
 		FROM pain_points WHERE id = ?
 	`, id).Scan(&p.ID, &p.Title, &p.Description, &p.Status,
 		&p.Severity, &p.Urgency, &p.Department, &p.ImpactScope, &p.ICEScore,
-		&tagsJSON, &linkedJSON, &p.CreatedAt, &p.UpdatedAt)
+		&tagsJSON, &linkedJSON, &p.CreatedAt, &p.UpdatedAt,
+		&p.ReviewInterval, &p.ReviewCount,
+		&p.NextReviewDate, &p.LastReviewDate, &p.LastReviewScore)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
@@ -331,4 +345,84 @@ func coalesceInt(p *int, def int) int {
 		return *p
 	}
 	return def
+}
+
+// ── 007-daily-notes: Date queries ──
+
+// DateInfo holds pain count and review count for a single date.
+type DateInfo struct {
+	Date           string `json:"date"`
+	PainCount      int    `json:"painCount"`
+	ReviewDueCount int    `json:"reviewDueCount"`
+}
+
+// GetDates returns all dates that have pain points, with daily counts.
+func (s *Store) GetDates() ([]DateInfo, error) {
+	rows, err := s.db.Conn.Query(`
+		SELECT
+			substr(created_at, 1, 10) AS date,
+			COUNT(*) AS pain_count,
+			SUM(CASE WHEN next_review_date <= datetime('now') AND review_count < 5 THEN 1 ELSE 0 END) AS review_due_count
+		FROM pain_points
+		WHERE status != 'deleted'
+		GROUP BY date
+		ORDER BY date DESC
+	`)
+	if err != nil {
+		return nil, fmt.Errorf("get dates: %w", err)
+	}
+	defer rows.Close()
+
+	var dates []DateInfo
+	for rows.Next() {
+		var d DateInfo
+		if err := rows.Scan(&d.Date, &d.PainCount, &d.ReviewDueCount); err != nil {
+			return nil, fmt.Errorf("scan date: %w", err)
+		}
+		dates = append(dates, d)
+	}
+	if dates == nil {
+		dates = []DateInfo{}
+	}
+	return dates, rows.Err()
+}
+
+// ListByDateRange returns pains created between after (inclusive) and before (exclusive).
+func (s *Store) ListByDateRange(before, after string) ([]PainPoint, error) {
+	rows, err := s.db.Conn.Query(`
+		SELECT id, title, description, status, severity, urgency, department,
+		       impact_scope, ice_score, tags, linked_pains, created_at, updated_at,
+		       review_interval, review_count,
+		       COALESCE(next_review_date, '') AS next_review_date,
+		       COALESCE(last_review_date, '') AS last_review_date,
+		       last_review_score
+		FROM pain_points
+		WHERE status != 'deleted'
+		  AND created_at >= ? AND created_at < ?
+		ORDER BY created_at DESC
+	`, after, before)
+	if err != nil {
+		return nil, fmt.Errorf("list by date range: %w", err)
+	}
+	defer rows.Close()
+
+	var pains []PainPoint
+	for rows.Next() {
+		var p PainPoint
+		var tagsJSON, linkedJSON string
+		if err := rows.Scan(&p.ID, &p.Title, &p.Description, &p.Status,
+			&p.Severity, &p.Urgency, &p.Department, &p.ImpactScope, &p.ICEScore,
+			&tagsJSON, &linkedJSON, &p.CreatedAt, &p.UpdatedAt,
+			&p.ReviewInterval, &p.ReviewCount,
+			&p.NextReviewDate, &p.LastReviewDate, &p.LastReviewScore); err != nil {
+			return nil, fmt.Errorf("scan pain range: %w", err)
+		}
+		p.Tags = parseJSONArray(tagsJSON)
+		p.LinkedPains = parseJSONArray(linkedJSON)
+		pains = append(pains, p)
+	}
+	if pains == nil {
+		pains = []PainPoint{}
+	}
+	return pains, rows.Err()
 }
