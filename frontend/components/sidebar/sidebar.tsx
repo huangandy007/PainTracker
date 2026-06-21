@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   PanelLeftClose, PanelLeft, Kanban, CalendarDays, Tag, Zap, Lock,
@@ -12,10 +11,16 @@ import { PasswordChangeDialog } from "@/components/password-change/password-chan
 import { SidebarNavItem } from "./sidebar-nav-item";
 import { SidebarSearchBox } from "./sidebar-search-box";
 
-export function Sidebar() {
+export type AppView = "kanban" | "daily-notes";
+
+interface SidebarProps {
+  activeView: AppView;
+  onNavigate: (view: AppView) => void;
+}
+
+export function Sidebar({ activeView, onNavigate }: SidebarProps) {
   const { isUnlocked } = useAuth();
   const { openEditor } = useQuickCapture();
-  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
@@ -96,13 +101,14 @@ export function Sidebar() {
             <SidebarNavItem
               icon={Kanban}
               label="📌 看板视图"
-              active
-              onClick={() => {}}
+              active={activeView === "kanban"}
+              onClick={() => onNavigate("kanban")}
             />
             <SidebarNavItem
               icon={CalendarDays}
               label="📅 每日记录"
-              onClick={() => router.push("/daily-notes")}
+              active={activeView === "daily-notes"}
+              onClick={() => onNavigate("daily-notes")}
             />
             <SidebarNavItem
               icon={Tag}
@@ -139,11 +145,26 @@ export function Sidebar() {
             <Zap className="h-5 w-5" />
           </button>
           <button
+            onClick={() => onNavigate("kanban")}
             className="p-2 rounded-lg transition-colors"
             title="看板视图"
-            style={{ backgroundColor: "var(--color-brand-peach)", color: "var(--color-primary)" }}
+            style={{
+              backgroundColor: activeView === "kanban" ? "var(--color-brand-peach)" : "transparent",
+              color: "var(--color-primary)",
+            }}
           >
             <Kanban className="h-5 w-5" />
+          </button>
+          <button
+            onClick={() => onNavigate("daily-notes")}
+            className="p-2 rounded-lg hover:bg-surface-container-highest transition-colors"
+            title="每日记录"
+            style={{
+              backgroundColor: activeView === "daily-notes" ? "var(--color-brand-peach)" : "transparent",
+              color: "var(--color-primary)",
+            }}
+          >
+            <CalendarDays className="h-5 w-5" />
           </button>
           <button
             className="p-2 rounded-lg hover:bg-surface-container-highest transition-colors opacity-50"
