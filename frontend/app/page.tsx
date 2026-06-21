@@ -77,7 +77,7 @@ function DailyNotesContent() {
         </div>
 
         {/* Two-panel: heatmap left, date columns right */}
-        <div className="flex-1 flex gap-4 overflow-hidden" style={{ alignItems: "flex-start" }}>
+        <div className="flex-1 flex gap-4 overflow-hidden" style={{}}>
           {/* Heatmap sidebar */}
           <div style={{ width: 280, flexShrink: 0 }}>
             <MonthHeatmap
