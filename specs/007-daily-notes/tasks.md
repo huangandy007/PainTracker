@@ -59,30 +59,30 @@
 - [x] T007 [BE] [US1] Add `GET /api/pains/dates` handler in `backend/internal/pain/handler.go` — query distinct creation dates with counts per `contracts/daily-notes-api.md` §1
 - [x] T008 [BE] [US1] Add `ListByDateRange` method in `backend/internal/pain/store.go` — filter by `before`/`after` query params
 - [x] T009 [BE] [US1] Add `before`/`after` query params support to existing `GET /api/pains` handler in `backend/internal/pain/handler.go`
-- [ ] T010 [P] [FE] [US1] Build `MonthHeatmap` component in `frontend/components/daily-notes/month-heatmap.tsx`
+- [x] T010 [P] [FE] [US1] Build `MonthHeatmap` component in `frontend/components/daily-notes/month-heatmap.tsx`
   - CSS Grid 7-column layout, teal color blocks per `research.md` R2, fetch `GET /api/pains/dates`
   - **DESIGN.md**: `§colors` (brand-teal 色块渐变, primary 今天边框, surface-soft 空白格), `§rounded` (xl 容器, sm 单元格), `§spacing` (xs 内 padding)
   - **ref**: GitHub 贡献热力图模式 + `kanban_board_painmanager/code.html` (颜色饱和度对比)
   - **shadcn**: 无（纯 CSS Grid + Tailwind）
-- [ ] T011 [P] [FE] [US1] Build `DailyDateGroup` component in `frontend/components/daily-notes/daily-date-group.tsx`
+- [x] T011 [P] [FE] [US1] Build `DailyDateGroup` component in `frontend/components/daily-notes/daily-date-group.tsx`
   - Collapsible date group header ("今天"/"昨天"/"上周"/"更早") with expand/collapse toggle
   - **DESIGN.md**: `§colors` (surface-soft 分组背景, on-surface-variant 标题色), `§typography` (title-md 日期标题), `§spacing` (lg 内 padding), `§rounded` (lg 卡片圆角)
   - **ref**: `kanban_board_painmanager/code.html` (列头分组样式参考)
   - **shadcn**: 无（Collapsible 用 Tailwind `hidden`/`block` 切换）
-- [ ] T012 [FE] [US1] Build `DailyPainCardList` component in `frontend/components/daily-notes/daily-pain-card-list.tsx`
+- [x] T012 [FE] [US1] Build `DailyPainCardList` component in `frontend/components/daily-notes/daily-pain-card-list.tsx`
   - Fetches pains by date, renders via KanbanCard (reuse existing), handles empty date ("这天没有记录")
   - **DESIGN.md**: 复用 KanbanCard 现有 token（不额外定义）
   - **ref**: `kanban_board_painmanager/code.html` (卡片间距与列布局)
   - **shadcn**: KanbanCard（项目已有组件，复用不改样式）
-- [ ] T013 [FE] [US1] Implement `DailyNotesProvider` in `frontend/components/daily-notes/daily-notes-provider.tsx` — state for selected month, expanded groups, selected date, fetches dates + pains
+- [x] T013 [FE] [US1] Implement `DailyNotesProvider` in `frontend/components/daily-notes/daily-notes-provider.tsx` — state for selected month, expanded groups, selected date, fetches dates + pains
   - **DESIGN.md**: 不直接引用 token（纯逻辑层），通过子组件间接消费 token
-- [ ] T014 [FE] [US1] Wire up `DailyNotesProvider` + `MonthHeatmap` + `DailyDateGroup` + `DailyPainCardList` in `frontend/app/daily-notes/page.tsx` — full page layout per design doc §2
+- [x] T014 [FE] [US1] Wire up `DailyNotesProvider` + `MonthHeatmap` + `DailyDateGroup` + `DailyPainCardList` in `frontend/app/daily-notes/page.tsx` — full page layout per design doc §2
   - **DESIGN.md**: `§spacing` (section: 96px 大区之间, xl: 32px 组件之间), `§colors` (canvas 底色)
   - **ref**: `painmanager_cn_1/code.html` (中文页面排版节奏)
-- [ ] T015 [FE] [US1] Add empty-state guidance in `frontend/components/daily-notes/daily-notes-provider.tsx` — "还没有记录的痛点，去快速捕获一条吧" with click-to-capture link (SC-006)
+- [x] T015 [FE] [US1] Add empty-state guidance in `frontend/components/daily-notes/daily-notes-provider.tsx` — "还没有记录的痛点，去快速捕获一条吧" with click-to-capture link (SC-006)
   - **DESIGN.md**: `§colors` (muted 引导文字), `§typography` (body-md 正文)
   - **shadcn**: Button (text-link 样式，触发快速捕获)
-- [ ] T016 [FE] [US1] Add API function `fetchDates()` + `fetchPainsByDateRange()` in `frontend/lib/pain/api.ts`
+- [x] T016 [FE] [US1] Add API function `fetchDates()` + `fetchPainsByDateRange()` in `frontend/lib/pain/api.ts`
 
 **Checkpoint**: US1 fully functional — heatmap renders, date groups expand/collapse, cards display, click opens detail panel
 
@@ -101,7 +101,7 @@
 - [ ] T019 [BE] [US2] Add `GET /api/pains/review-due` handler in `backend/internal/pain/handler.go` — query `WHERE next_review_date <= date('now') AND review_count < 5` per `contracts/daily-notes-api.md` §3
 - [ ] T020 [BE] [US2] Auto-initialize SM-2 fields on pain create in `backend/internal/pain/service.go` — set next_review_date = created_at + 1 day, reviewInterval = 1 per spec FR-009
 - [ ] T021 [P] [BE] [US2] Write unit tests for SM-2 scoring in `backend/internal/pain/sm2_service_test.go` — cover: score 0 advance, score 1 regress, score 2 reset, interval boundaries, 5-completion done
-- [ ] T022 [P] [FE] [US2] Build `ReviewRatingDialog` component in `frontend/components/daily-notes/review-rating-dialog.tsx`
+- [x] T022 [P] [FE] [US2] Build `ReviewRatingDialog` component in `frontend/components/daily-notes/review-rating-dialog.tsx`
   - Three-option dialog (完全记得/有些模糊/完全忘了), single-select + confirm button per spec FR-007
   - **DESIGN.md**: `§colors` (primary 确认按钮, on-primary 按钮文字, error 删除强调, surface 对话框背景, brand-ochre 回顾主题色), `§typography` (body-md 选项文字, button 按钮), `§rounded` (xl 对话框, md 按钮), `§spacing` (md 选项间 gap, lg 对话框内 padding)
   - **ref**: `card_details_painmanager/code.html` (对话框/面板模式)

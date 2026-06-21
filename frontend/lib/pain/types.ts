@@ -14,6 +14,12 @@ export interface PainPoint {
   linkedPains: string[];
   createdAt: string;   // ISO 8601
   updatedAt: string;   // ISO 8601
+  // SM-2 review fields (007-daily-notes)
+  reviewInterval: number;
+  reviewCount: number;
+  nextReviewDate?: string;
+  lastReviewDate?: string;
+  lastReviewScore: number;
 }
 
 // ── Request/Response types ──
@@ -79,6 +85,31 @@ export interface PatchPainRequest {
 }
 
 export type SaveState = "saved" | "dirty" | "saving" | "error";
+
+// ── 007-daily-notes ──
+
+export interface DateInfo {
+  date: string;        // YYYY-MM-DD
+  painCount: number;
+  reviewDueCount: number;
+}
+
+export interface DatesResponse {
+  dates: DateInfo[];
+}
+
+export interface ReviewDueResponse {
+  pains: PainPoint[];
+}
+
+export interface ReviewResponse {
+  id: string;
+  reviewInterval: number;
+  reviewCount: number;
+  nextReviewDate: string;
+  lastReviewDate: string;
+  lastReviewScore: number;
+}
 
 // ── Draft types ──
 

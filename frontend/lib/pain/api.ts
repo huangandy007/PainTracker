@@ -86,3 +86,40 @@ export async function patchPain(
     body: JSON.stringify(fields),
   });
 }
+
+// ── 007-daily-notes API ──
+
+import type { DatesResponse, ReviewDueResponse, ReviewResponse } from "./types";
+
+/** GET /api/pains/dates — heatmap date list with counts. */
+export async function fetchDates(): Promise<DatesResponse> {
+  return request<DatesResponse>("/api/pains/dates");
+}
+
+/** GET /api/pains?before=&after= — fetch pains in date range. */
+export async function fetchPainsByDateRange(
+  before: string,
+  after: string
+): Promise<PainPoint[]> {
+  const params = new URLSearchParams({ before, after });
+  return request<PainPoint[]>(`/api/pains?${params.toString()}`);
+}
+
+/** GET /api/pains/review-due — fetch cards due for review today. */
+export async function fetchReviewDue(): Promise<ReviewDueResponse> {
+  return request<ReviewDueResponse>("/api/pains/review-due");
+}
+
+/** POST /api/pains/:id/review — submit review score. */
+export async function submitReview(
+  id: string,
+  score: number
+): Promise<ReviewResponse> {
+  return request<ReviewResponse>(
+    `/api/pains/${encodeURIComponent(id)}/review`,
+    {
+      method: "POST",
+      body: JSON.stringify({ score }),
+    }
+  );
+}

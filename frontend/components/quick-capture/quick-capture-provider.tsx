@@ -157,6 +157,10 @@ export function QuickCaptureProvider({ children }: { children: ReactNode }) {
           linkedPains: [],
           createdAt: now,
           updatedAt: now,
+          reviewInterval: 1,
+          reviewCount: 0,
+          nextReviewDate: new Date(Date.now() + 86400000).toISOString().slice(0, 10),
+          lastReviewScore: -1,
         });
 
         setLastCreatedPainId(id);

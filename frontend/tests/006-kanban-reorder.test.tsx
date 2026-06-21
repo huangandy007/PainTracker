@@ -64,6 +64,10 @@ const samplePain = {
   linkedPains: [],
   createdAt: "2026-06-20T10:00:00Z",
   updatedAt: "2026-06-20T10:00:00Z",
+  reviewInterval: 1,
+  reviewCount: 0,
+  nextReviewDate: "2026-06-21",
+  lastReviewScore: -1,
 };
 
 const sampleColumn = {
