@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "@/components/auth/auth-provider";
 import { LockScreen } from "@/components/auth/lock-screen";
@@ -88,7 +88,7 @@ function DailyNotesContent() {
           </div>
 
           {/* Date group columns — horizontal row (like kanban lanes) */}
-          <div className="flex-1 overflow-x-auto">
+          <div className="flex-1 overflow-y-hidden overflow-x-auto">
             {/* Empty state */}
             {isEmpty && (
               <div className="text-center py-12 px-6"
@@ -105,7 +105,7 @@ function DailyNotesContent() {
             {!isEmpty && (
               <div className="flex gap-3 h-full" style={{ flexDirection: "row", alignItems: "flex-start" }}>
                 {/* Today column */}
-                <div className="flex-1 min-w-[260px] max-h-full overflow-y-auto rounded-xl"
+                <div className="flex-1 min-w-[260px] h-full overflow-y-auto rounded-xl"
                   style={{ backgroundColor: "var(--color-surface-container-low)" }}>
                   <DailyDateGroup
                     label="今天"
@@ -118,7 +118,7 @@ function DailyNotesContent() {
                 </div>
 
                 {/* Yesterday column */}
-                <div className="flex-1 min-w-[260px] max-h-full overflow-y-auto rounded-xl"
+                <div className="flex-1 min-w-[260px] h-full overflow-y-auto rounded-xl"
                   style={{ backgroundColor: "var(--color-surface-container-low)" }}>
                   <DailyDateGroup
                     label="昨天"
@@ -131,7 +131,7 @@ function DailyNotesContent() {
                 </div>
 
                 {/* Last Week column */}
-                <div className="flex-1 min-w-[260px] max-h-full overflow-y-auto rounded-xl"
+                <div className="flex-1 min-w-[260px] h-full overflow-y-auto rounded-xl"
                   style={{ backgroundColor: "var(--color-surface-container-low)" }}>
                   <DailyDateGroup label="上周" defaultExpanded={false}>
                     <DailyPainCardList pains={lastWeekPains} reviewDueIds={reviewDueIds}
@@ -140,7 +140,7 @@ function DailyNotesContent() {
                 </div>
 
                 {/* Older column */}
-                <div className="flex-1 min-w-[260px] max-h-full overflow-y-auto rounded-xl"
+                <div className="flex-1 min-w-[260px] h-full overflow-y-auto rounded-xl"
                   style={{ backgroundColor: "var(--color-surface-container-low)" }}>
                   <DailyDateGroup label="更早" defaultExpanded={false}>
                     <DailyPainCardList pains={olderPains} reviewDueIds={reviewDueIds}
@@ -177,6 +177,16 @@ function AppContent() {
   const { isUnlocked } = useAuth();
   const { groupedPains, selectedPainId, setSelectedPainId, isLoading } = useKanban();
   const [view, setView] = useState<AppView>("kanban");
+  const [refreshKey, setRefreshKey] = useState(0);
+  const prevPainId = useRef<string | null>(null);
+
+  // When detail panel closes (selectedPainId goes null), refresh daily-notes data
+  useEffect(() => {
+    if (prevPainId.current !== null && selectedPainId === null) {
+      setRefreshKey((k) => k + 1);
+    }
+    prevPainId.current = selectedPainId;
+  }, [selectedPainId]);
 
   if (!isUnlocked) {
     return <LockScreen />;
@@ -211,7 +221,7 @@ function AppContent() {
           )}
 
           {view === "daily-notes" && (
-            <DailyNotesProvider>
+            <DailyNotesProvider key={refreshKey}>
               <DailyNotesContent />
             </DailyNotesProvider>
           )}
