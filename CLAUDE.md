@@ -1,7 +1,7 @@
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan
-@specs/006-kanban-reorder-password/plan.md
+@specs/007-daily-notes/plan.md
 <!-- SPECKIT END -->
 
 ## 1. 项目 WHAT
@@ -196,3 +196,9 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 | `specs/<NNN>-<feature>/spec.md` | 该 feature task 前 | 功能规约 + AC |
 | `specs/<NNN>-<feature>/plan.md` | 该 feature task 前 | 技术方案 + Compliance |
 | `specs/<NNN>-<feature>/tasks.md` | 实现期 | 任务拆分 + 验收矩阵 |
+
+## 11. LEARNINGS 自动加载
+
+@LEARNINGS.md
+
+每次会话开始，先吸收下方教训沉淀；实现新 feature 时若命中相关 type / 应用范围，主动避坑并明示"本次绕开 LEARNINGS 第 N 条"。
