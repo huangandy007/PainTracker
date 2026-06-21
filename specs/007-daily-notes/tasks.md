@@ -96,11 +96,11 @@
 
 ### Implementation for User Story 2
 
-- [ ] T017 [BE] [US2] Add SM-2 scoring logic in `backend/internal/pain/service.go` — function `CalculateNextReview(currentInterval int, currentCount int, score int) (nextInterval int, nextCount int)` per spec FR-008/FR-009/FR-010
-- [ ] T018 [BE] [US2] Add `POST /api/pains/:id/review` handler in `backend/internal/pain/handler.go` — parse score 0/1/2, call SM-2 service, update DB per `contracts/daily-notes-api.md` §4
-- [ ] T019 [BE] [US2] Add `GET /api/pains/review-due` handler in `backend/internal/pain/handler.go` — query `WHERE next_review_date <= date('now') AND review_count < 5` per `contracts/daily-notes-api.md` §3
-- [ ] T020 [BE] [US2] Auto-initialize SM-2 fields on pain create in `backend/internal/pain/service.go` — set next_review_date = created_at + 1 day, reviewInterval = 1 per spec FR-009
-- [ ] T021 [P] [BE] [US2] Write unit tests for SM-2 scoring in `backend/internal/pain/sm2_service_test.go` — cover: score 0 advance, score 1 regress, score 2 reset, interval boundaries, 5-completion done
+- [x] T017 [BE] [US2] Add SM-2 scoring logic in `backend/internal/pain/service.go` — function `CalculateNextReview(currentInterval int, currentCount int, score int) (nextInterval int, nextCount int)` per spec FR-008/FR-009/FR-010
+- [x] T018 [BE] [US2] Add `POST /api/pains/:id/review` handler in `backend/internal/pain/handler.go` — parse score 0/1/2, call SM-2 service, update DB per `contracts/daily-notes-api.md` §4
+- [x] T019 [BE] [US2] Add `GET /api/pains/review-due` handler in `backend/internal/pain/handler.go` — query `WHERE next_review_date <= date('now') AND review_count < 5` per `contracts/daily-notes-api.md` §3
+- [x] T020 [BE] [US2] Auto-initialize SM-2 fields on pain create in `backend/internal/pain/service.go` — set next_review_date = created_at + 1 day, reviewInterval = 1 per spec FR-009
+- [x] T021 [P] [BE] [US2] Write unit tests for SM-2 scoring in `backend/internal/pain/sm2_service_test.go` — cover: score 0 advance, score 1 regress, score 2 reset, interval boundaries, 5-completion done
 - [x] T022 [P] [FE] [US2] Build `ReviewRatingDialog` component in `frontend/components/daily-notes/review-rating-dialog.tsx`
   - Three-option dialog (完全记得/有些模糊/完全忘了), single-select + confirm button per spec FR-007
   - **DESIGN.md**: `§colors` (primary 确认按钮, on-primary 按钮文字, error 删除强调, surface 对话框背景, brand-ochre 回顾主题色), `§typography` (body-md 选项文字, button 按钮), `§rounded` (xl 对话框, md 按钮), `§spacing` (md 选项间 gap, lg 对话框内 padding)
@@ -128,7 +128,7 @@
 
 ### Implementation for User Story 3
 
-- [ ] T028 [BE] [US3] Add SM-2 reset on status change in `backend/internal/pain/service.go` — when status changes from "resolved" to any other, reset reviewInterval=1, reviewCount=0, nextReviewDate=today+1 per spec FR-011
+- [x] T028 [BE] [US3] Add SM-2 reset on status change in `backend/internal/pain/service.go` — when status changes from "resolved" to any other, reset reviewInterval=1, reviewCount=0, nextReviewDate=today+1 per spec FR-011
 - [ ] T029 [FE] [US3] Add status dropdown to daily-note cards in `frontend/components/daily-notes/daily-pain-card-list.tsx`
   - Reuse existing `Select` component for status options per spec FR-012
   - **DESIGN.md**: `§colors` (surface-container-low 下拉底色, outline-variant 边框), `§rounded` (md 下拉框)

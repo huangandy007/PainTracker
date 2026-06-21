@@ -347,6 +347,81 @@ func coalesceInt(p *int, def int) int {
 	return def
 }
 
+// ── 007-daily-notes: SM-2 review operations ──
+
+// UpdateReview updates SM-2 review fields for a pain point.
+func (s *Store) UpdateReview(id string, reviewInterval, reviewCount int, nextReviewDate, lastReviewDate string, lastReviewScore int) error {
+	now := time.Now().UTC().Format(time.RFC3339)
+	result, err := s.db.Conn.Exec(`
+		UPDATE pain_points SET
+			review_interval = ?, review_count = ?, next_review_date = ?,
+			last_review_date = ?, last_review_score = ?, updated_at = ?
+		WHERE id = ?
+	`, reviewInterval, reviewCount, nextReviewDate, lastReviewDate, lastReviewScore, now, id)
+	if err != nil {
+		return fmt.Errorf("update review %s: %w", id, err)
+	}
+	affected, _ := result.RowsAffected()
+	if affected == 0 {
+		return fmt.Errorf("pain point %s not found", id)
+	}
+	return nil
+}
+
+// ListReviewDue returns all pain points whose next_review_date has passed and review is not done.
+func (s *Store) ListReviewDue() ([]PainPoint, error) {
+	rows, err := s.db.Conn.Query(`
+		SELECT id, title, description, status, severity, urgency, department,
+		       impact_scope, ice_score, tags, linked_pains, created_at, updated_at,
+		       review_interval, review_count,
+		       COALESCE(next_review_date, '') AS next_review_date,
+		       COALESCE(last_review_date, '') AS last_review_date,
+		       last_review_score
+		FROM pain_points
+		WHERE status != 'deleted'
+		  AND next_review_date IS NOT NULL
+		  AND next_review_date <= datetime('now')
+		  AND review_count < 5
+		ORDER BY next_review_date ASC
+	`)
+	if err != nil {
+		return nil, fmt.Errorf("list review due: %w", err)
+	}
+	defer rows.Close()
+
+	var pains []PainPoint
+	for rows.Next() {
+		var p PainPoint
+		var tagsJSON, linkedJSON string
+		if err := rows.Scan(&p.ID, &p.Title, &p.Description, &p.Status,
+			&p.Severity, &p.Urgency, &p.Department, &p.ImpactScope, &p.ICEScore,
+			&tagsJSON, &linkedJSON, &p.CreatedAt, &p.UpdatedAt,
+			&p.ReviewInterval, &p.ReviewCount,
+			&p.NextReviewDate, &p.LastReviewDate, &p.LastReviewScore); err != nil {
+			return nil, fmt.Errorf("scan review due: %w", err)
+		}
+		p.Tags = parseJSONArray(tagsJSON)
+		p.LinkedPains = parseJSONArray(linkedJSON)
+		pains = append(pains, p)
+	}
+	if pains == nil {
+		pains = []PainPoint{}
+	}
+	return pains, rows.Err()
+}
+
+// UpdateReviewReset resets SM-2 state when a pain is moved out of "resolved".
+func (s *Store) UpdateReviewReset(id string, nextReviewDate string) error {
+	now := time.Now().UTC().Format(time.RFC3339)
+	_, err := s.db.Conn.Exec(`
+		UPDATE pain_points SET
+			review_interval = 1, review_count = 0, next_review_date = ?,
+			updated_at = ?
+		WHERE id = ?
+	`, nextReviewDate, now, id)
+	return err
+}
+
 // ── 007-daily-notes: Date queries ──
 
 // DateInfo holds pain count and review count for a single date.

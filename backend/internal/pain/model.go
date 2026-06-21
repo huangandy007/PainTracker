@@ -59,6 +59,21 @@ type TodayCountResponse struct {
 	Count int `json:"count"`
 }
 
+// ReviewResponse is returned after a review submission.
+type ReviewResponse struct {
+	ID              string `json:"id"`
+	ReviewInterval  int    `json:"reviewInterval"`
+	ReviewCount     int    `json:"reviewCount"`
+	NextReviewDate  string `json:"nextReviewDate"`
+	LastReviewDate  string `json:"lastReviewDate"`
+	LastReviewScore int    `json:"lastReviewScore"`
+}
+
+// ReviewDueResponse wraps the list of pains due for review.
+type ReviewDueResponse struct {
+	Pains []PainPoint `json:"pains"`
+}
+
 // ── F5: Patch (partial update) ──
 
 // PatchPainRequest is a partial update request. All fields are optional pointers

@@ -22,8 +22,10 @@ func (h *Handler) RegisterRoutes(g *echo.Group) {
 	g.POST("", h.Create)
 	g.GET("/today-count", h.TodayCount)
 	g.GET("/dates", h.Dates)
+	g.GET("/review-due", h.ReviewDue)
 	g.GET("/search", h.Search)
 	g.GET("/:id", h.GetByID)
+	g.POST("/:id/review", h.SubmitReview)
 	g.PATCH("/:id", h.UpdateStatus)
 	g.GET("", h.ListAll)
 }
@@ -148,4 +150,38 @@ func (h *Handler) Search(c echo.Context) error {
 		return c.JSON(http.StatusInternalServerError, map[string]string{"error": "搜索失败"})
 	}
 	return c.JSON(http.StatusOK, results)
+}
+
+// ReviewDue handles GET /api/pains/review-due — list pains due for SM-2 review.
+func (h *Handler) ReviewDue(c echo.Context) error {
+	pains, err := h.svc.ReviewDue()
+	if err != nil {
+		return c.JSON(http.StatusInternalServerError, map[string]string{"error": "查询失败"})
+	}
+	return c.JSON(http.StatusOK, ReviewDueResponse{Pains: pains})
+}
+
+// SubmitReview handles POST /api/pains/:id/review — record SM-2 review score.
+func (h *Handler) SubmitReview(c echo.Context) error {
+	id := c.Param("id")
+	var req struct {
+		Score int `json:"score"`
+	}
+	if err := c.Bind(&req); err != nil {
+		return c.JSON(http.StatusBadRequest, map[string]string{"error": "请求格式错误"})
+	}
+	if req.Score < 0 || req.Score > 2 {
+		return c.JSON(http.StatusBadRequest, map[string]string{"error": "无效的评分（0/1/2）"})
+	}
+	resp, err := h.svc.SubmitReview(id, req.Score)
+	if err != nil {
+		status := http.StatusInternalServerError
+		if err.Error() == "无效的评分" || err.Error() == "请求格式错误" {
+			status = http.StatusBadRequest
+		} else if errors.Is(err, ErrPainNotFound) {
+			status = http.StatusNotFound
+		}
+		return c.JSON(status, map[string]string{"error": err.Error()})
+	}
+	return c.JSON(http.StatusOK, resp)
 }

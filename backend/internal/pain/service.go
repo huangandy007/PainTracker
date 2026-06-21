@@ -108,6 +108,49 @@ func (s *Service) GetByID(id string) (*PainPoint, error) {
 	return s.store.GetByID(id)
 }
 
+// ── 007-daily-notes: SM-2 review logic ──
+
+// sm2Intervals defines the SM-2 interval progression.
+var sm2Intervals = []int{1, 3, 7, 14, 30}
+
+// CalculateNextReview computes the next SM-2 interval and review count based on score.
+// score: 0=完全记得, 1=有些模糊, 2=完全忘了
+func CalculateNextReview(currentInterval, currentCount int, score int) (nextInterval, nextCount int) {
+	switch score {
+	case 0: // Advance to next interval
+		idx := indexOf(sm2Intervals, currentInterval)
+		if idx < 0 || idx >= len(sm2Intervals)-1 {
+			// Already at max or unknown interval → done (已内化)
+			return currentInterval, currentCount + 1
+		}
+		return sm2Intervals[idx+1], currentCount + 1
+	case 1: // Regress one step (min 1 day)
+		idx := indexOf(sm2Intervals, currentInterval)
+		if idx <= 0 {
+			return 1, currentCount
+		}
+		return sm2Intervals[idx-1], currentCount
+	case 2: // Reset
+		return 1, 0
+	default:
+		return currentInterval, currentCount
+	}
+}
+
+// IsSMDone returns true when the pain has completed SM-2 review (5+ successful reviews).
+func IsSMDone(reviewCount int) bool {
+	return reviewCount >= len(sm2Intervals)
+}
+
+func indexOf(arr []int, val int) int {
+	for i, v := range arr {
+		if v == val {
+			return i
+		}
+	}
+	return -1
+}
+
 // ── 007-daily-notes: Date queries ──
 
 // Dates returns all dates with pain counts for the heatmap.
@@ -118,6 +161,42 @@ func (s *Service) Dates() ([]DateInfo, error) {
 // ListByDateRange returns pains in a date range.
 func (s *Service) ListByDateRange(before, after string) ([]PainPoint, error) {
 	return s.store.ListByDateRange(before, after)
+}
+
+// ReviewDue returns all pain points due for review today.
+func (s *Service) ReviewDue() ([]PainPoint, error) {
+	return s.store.ListReviewDue()
+}
+
+// SubmitReview records a review score and updates SM-2 state.
+func (s *Service) SubmitReview(id string, score int) (*ReviewResponse, error) {
+	if score < 0 || score > 2 {
+		return nil, errors.New("无效的评分")
+	}
+	p, err := s.store.GetByID(id)
+	if err != nil {
+		return nil, err
+	}
+	if p == nil {
+		return nil, ErrPainNotFound
+	}
+
+	today := time.Now().UTC().Format("2006-01-02")
+	nextInterval, nextCount := CalculateNextReview(p.ReviewInterval, p.ReviewCount, score)
+	nextReviewDate := time.Now().UTC().AddDate(0, 0, nextInterval).Format("2006-01-02")
+
+	if err := s.store.UpdateReview(id, nextInterval, nextCount, nextReviewDate, today, score); err != nil {
+		return nil, err
+	}
+
+	return &ReviewResponse{
+		ID:              id,
+		ReviewInterval:  nextInterval,
+		ReviewCount:     nextCount,
+		NextReviewDate:  nextReviewDate,
+		LastReviewDate:  today,
+		LastReviewScore: score,
+	}, nil
 }
 
 // UpdateStatus validates and updates the status of a pain point.
@@ -133,7 +212,18 @@ func (s *Service) UpdateStatus(id string, newStatus string) error {
 	if p == nil {
 		return ErrPainNotFound
 	}
-	return s.store.UpdateStatus(id, newStatus)
+	if err := s.store.UpdateStatus(id, newStatus); err != nil {
+		return err
+	}
+
+	// 007-daily-notes: Reset SM-2 when moved out of "resolved" (FR-011)
+	if p.Status == "resolved" && newStatus != "resolved" {
+		tomorrow := time.Now().UTC().AddDate(0, 0, 1).Format("2006-01-02")
+		if err := s.store.UpdateReviewReset(id, tomorrow); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // ── helpers ──
