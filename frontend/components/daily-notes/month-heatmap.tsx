@@ -8,6 +8,8 @@ interface MonthHeatmapProps {
   dates: DateInfo[];
   selectedDate: string | null;
   onSelectDate: (date: string) => void;
+  onPrevMonth?: () => void;
+  onNextMonth?: () => void;
 }
 
 const DAY_NAMES = ["一", "二", "三", "四", "五", "六", "日"];
@@ -18,6 +20,8 @@ export function MonthHeatmap({
   dates,
   selectedDate,
   onSelectDate,
+  onPrevMonth,
+  onNextMonth,
 }: MonthHeatmapProps) {
   const dateMap = new Map(dates.map((d) => [d.date, d]));
   const today = new Date().toISOString().slice(0, 10);
@@ -52,7 +56,7 @@ export function MonthHeatmap({
       {/* Header with month navigation */}
       <div className="flex items-center justify-between mb-4">
         <button
-          onClick={() => {}}
+          onClick={() => onPrevMonth?.()}
           className="p-1.5 rounded-lg hover:opacity-80 transition-opacity"
           style={{ color: "var(--color-on-surface-variant)" }}
           title="上个月"
@@ -70,7 +74,7 @@ export function MonthHeatmap({
           {year} 年 {month} 月
         </h3>
         <button
-          onClick={() => {}}
+          onClick={() => onNextMonth?.()}
           className="p-1.5 rounded-lg hover:opacity-80 transition-opacity"
           style={{ color: "var(--color-on-surface-variant)" }}
           title="下个月"
