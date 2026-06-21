@@ -150,19 +150,20 @@ function DailyNotesContent() {
               </div>
             )}
 
-            {/* Selected date detail */}
-            {selectedDate && selectedPains.length > 0 && (
-              <div className="mt-4 p-4"
-                style={{ backgroundColor: "var(--color-surface-container-low)", borderRadius: "var(--design-rounded-lg, 16px)" }}>
-                <h3 className="mb-3" style={{ color: "var(--color-ink)", fontSize: "var(--design-font-title-md, 18px)", fontWeight: 600 }}>
-                  {selectedDate}
-                </h3>
-                <DailyPainCardList pains={selectedPains} reviewDueIds={reviewDueIds}
-                  onCardClick={handleCardClick} onReviewClick={handleReviewClick} />
-              </div>
-            )}
           </div>
         </div>
+
+        {/* Selected date detail — outside scroll container so it's visible */}
+        {selectedDate && selectedPains.length > 0 && (
+          <div className="flex-shrink-0 max-h-64 overflow-y-auto p-4 rounded-xl"
+            style={{ backgroundColor: "var(--color-surface-container-low)" }}>
+            <h3 className="mb-3" style={{ color: "var(--color-ink)", fontSize: "var(--design-font-title-md, 18px)", fontWeight: 600 }}>
+              {selectedDate}
+            </h3>
+            <DailyPainCardList pains={selectedPains} reviewDueIds={reviewDueIds}
+              onCardClick={handleCardClick} onReviewClick={handleReviewClick} />
+          </div>
+        )}
       </main>
 
       {reviewPain && (
