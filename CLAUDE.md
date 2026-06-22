@@ -1,7 +1,7 @@
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan
-@specs/007-daily-notes/plan.md
+@specs/008-tag-management/plan.md
 <!-- SPECKIT END -->
 
 ## 1. 项目 WHAT
