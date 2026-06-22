@@ -16,9 +16,10 @@ export type AppView = "kanban" | "daily-notes";
 interface SidebarProps {
   activeView: AppView;
   onNavigate: (view: AppView) => void;
+  onTagManagementClick?: () => void;
 }
 
-export function Sidebar({ activeView, onNavigate }: SidebarProps) {
+export function Sidebar({ activeView, onNavigate, onTagManagementClick }: SidebarProps) {
   const { isUnlocked } = useAuth();
   const { openEditor } = useQuickCapture();
   const [collapsed, setCollapsed] = useState(false);
@@ -113,8 +114,8 @@ export function Sidebar({ activeView, onNavigate }: SidebarProps) {
             <SidebarNavItem
               icon={Tag}
               label="🏷 标签管理"
-              disabled
-              onClick={() => toast("即将推出", { description: "标签管理功能将在后续版本上线" })}
+              active={false}
+              onClick={() => onTagManagementClick?.()}
             />
           </nav>
 
@@ -173,8 +174,10 @@ export function Sidebar({ activeView, onNavigate }: SidebarProps) {
             <CalendarDays className="h-5 w-5" />
           </button>
           <button
-            className="p-2 rounded-lg hover:bg-surface-container-highest transition-colors opacity-50"
-            title="标签管理 — 即将推出"
+            onClick={() => onTagManagementClick?.()}
+            className="p-2 rounded-lg hover:bg-surface-container-highest transition-colors"
+            title="标签管理"
+            style={{ color: "var(--color-primary)" }}
           >
             <Tag className="h-5 w-5" />
           </button>
