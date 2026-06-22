@@ -2,9 +2,11 @@
 
 ## 上次做到哪
 
-Spec-Kit 全流程完成：specify → clarify → plan → tasks → analyze → design-injection。
-40 条任务已拆分，[FE]/[BE]/[INT] scope 已标注，所有 [FE] 任务已注入 DESIGN.md 引用。
-**代码实现尚未开始。**
+**全部 40 任务已完成** ✅ (2026-06-22 08:55)
+- 18 BE + 20 FE + 2 INT tasks across 9 phases
+- Backend: tag package (model/store/service/handler), 6 API endpoints, ListByTags filter
+- Frontend: 8 components (drawer/tree/dialogs/menu/list), sidebar activation, page integration
+- Tests: 33 integration assertions + 11 frontend tests all pass
 
 ## 下次会话要做的事
 
