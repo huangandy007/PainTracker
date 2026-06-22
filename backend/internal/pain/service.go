@@ -163,6 +163,11 @@ func (s *Service) ListByDateRange(before, after string) ([]PainPoint, error) {
 	return s.store.ListByDateRange(before, after)
 }
 
+// ListByTags returns pain points that have ALL of the given tags.
+func (s *Service) ListByTags(tags []string) ([]PainPoint, error) {
+	return s.store.ListByTags(tags)
+}
+
 // ReviewDue returns all pain points due for review today.
 func (s *Service) ReviewDue() ([]PainPoint, error) {
 	return s.store.ListReviewDue()

@@ -3,6 +3,7 @@ package pain
 import (
 	"errors"
 	"net/http"
+	"strings"
 
 	"github.com/labstack/echo/v4"
 )
@@ -58,12 +59,16 @@ func (h *Handler) TodayCount(c echo.Context) error {
 
 // ListAll handles GET /api/pains — return all pain points (optionally filtered by date range).
 func (h *Handler) ListAll(c echo.Context) error {
+	tagsParam := c.QueryParam("tags")
 	before := c.QueryParam("before")
 	after := c.QueryParam("after")
 
 	var pains []PainPoint
 	var err error
-	if before != "" || after != "" {
+	if tagsParam != "" {
+		tags := splitComma(tagsParam)
+		pains, err = h.svc.ListByTags(tags)
+	} else if before != "" || after != "" {
 		pains, err = h.svc.ListByDateRange(before, after)
 	} else {
 		pains, err = h.svc.ListAll()
@@ -184,4 +189,17 @@ func (h *Handler) SubmitReview(c echo.Context) error {
 		return c.JSON(status, map[string]string{"error": err.Error()})
 	}
 	return c.JSON(http.StatusOK, resp)
+}
+
+// splitComma splits a comma-separated string, trimming whitespace.
+func splitComma(s string) []string {
+	parts := strings.Split(s, ",")
+	result := make([]string, 0, len(parts))
+	for _, p := range parts {
+		p = strings.TrimSpace(p)
+		if p != "" {
+			result = append(result, p)
+		}
+	}
+	return result
 }
