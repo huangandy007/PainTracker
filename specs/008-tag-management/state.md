@@ -2,11 +2,13 @@
 
 ## 当前任务
 
-[ ] T001 · 等待启动
+[>] T004 · TagStore
 
 ## 已完成
 
-（尚未开始）
+- [x] T001 · 后端 tag 包骨架 (model.go)
+- [x] T002 · 前端 lib/tag 骨架 (types.ts + api.ts)
+- [x] T003 · tags 表 migration (sqlite.go)
 
 ## 阻塞项
 
@@ -14,7 +16,7 @@
 
 ## 最后更新
 
-2026-06-22（创建）
+2026-06-22 08:50 · Phase 1 完成 → Phase 2 启动
 
 ---
 
@@ -23,11 +25,11 @@
 | Phase | Task | Scope | 状态 | 备注 |
 |-------|------|:--:|:--:|------|
 | **P1 Setup** | | | | |
-| | T001 | BE | [ ] | 后端 tag 包骨架 |
-| | T002 | FE | [ ] | 前端 lib/tag 骨架 |
-| | T003 | BE | [ ] | tags 表 migration |
+| | T001 | BE | [x] | 后端 tag 包骨架 |
+| | T002 | FE | [x] | 前端 lib/tag 骨架 |
+| | T003 | BE | [x] | tags 表 migration |
 | **P2 Foundational** | | | | |
-| | T004 | BE | [ ] | TagStore |
+| | T004 | BE | [>] | TagStore |
 | | T005 | BE | [ ] | TagService |
 | | T006 | BE | [ ] | TagHandler (GET/POST) |
 | | T007 | BE | [ ] | 路由注册 |
