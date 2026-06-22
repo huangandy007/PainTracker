@@ -256,6 +256,24 @@ func (s *Store) RemoveTagFromAllPains(tagName string) (int, error) {
 	return affected, nil
 }
 
+// SyncTags ensures all given tag names exist in the tags table.
+// Uses INSERT OR IGNORE so existing tags are not affected.
+func (s *Store) SyncTags(names []string) error {
+	for _, name := range names {
+		if name == "" {
+			continue
+		}
+		_, err := s.db.Conn.Exec(
+			`INSERT OR IGNORE INTO tags (name) VALUES (?)`,
+			name,
+		)
+		if err != nil {
+			return fmt.Errorf("sync tag %s: %w", name, err)
+		}
+	}
+	return nil
+}
+
 // HasChildren checks if a tag has any child tags.
 func (s *Store) HasChildren(name string) (bool, error) {
 	var count int

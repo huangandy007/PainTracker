@@ -56,23 +56,22 @@ func main() {
 	authGroup := e.Group("/api/auth")
 	authHandler.RegisterRoutes(authGroup)
 
-	// Wire pain dependencies.
+	// Wire tag dependencies first (needed by pain service for tag sync).
+	tagStore := tag.NewStore(database)
+	tagSvc := tag.NewService(tagStore)
+	tagHandler := tag.NewHandler(tagSvc)
+
+	// Wire pain dependencies (inject tagStore for F5↔F8 tag sync).
 	painStore := pain.NewStore(database, "data/pains")
-	painSvc := pain.NewService(painStore)
+	painSvc := pain.NewService(painStore, tagStore)
 	painHandler := pain.NewHandler(painSvc)
 
 	// Protected routes (require unlocked session).
 	protected := e.Group("/api")
 	protected.Use(authmw.RequireUnlock(authSvc))
-	// Future endpoints (F2-F5) will be registered on this group.
 	protected.GET("/protected-test", func(c echo.Context) error {
 		return c.JSON(200, map[string]string{"message": "已解锁"})
 	})
-
-	// Wire tag dependencies (F8: tag management).
-	tagStore := tag.NewStore(database)
-	tagSvc := tag.NewService(tagStore)
-	tagHandler := tag.NewHandler(tagSvc)
 	tagGroup := protected.Group("/tags")
 	tagHandler.RegisterRoutes(tagGroup)
 

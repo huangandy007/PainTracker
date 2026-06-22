@@ -6,6 +6,11 @@ import (
 	"time"
 )
 
+// TagSyncer is satisfied by *tag.Store to sync tag names into the tags table.
+type TagSyncer interface {
+	SyncTags(names []string) error
+}
+
 var (
 	ErrTitleRequired      = errors.New("标题不能为空")
 	ErrTitleTooLong       = errors.New("标题最多200字")
@@ -27,11 +32,19 @@ const (
 
 // Service handles pain-point business logic.
 type Service struct {
-	store *Store
+	store     *Store
+	tagSyncer TagSyncer
 }
 
 // NewService creates a new pain Service.
-func NewService(store *Store) *Service {
+func NewService(store *Store, tagSyncer TagSyncer) *Service {
+	return &Service{store: store, tagSyncer: tagSyncer}
+}
+
+// NewServiceLegacy creates a pain Service without tag sync (for tests).
+func NewServiceLegacy(store *Store) *Service {
+	return &Service{store: store}
+}
 	return &Service{store: store}
 }
 
@@ -310,7 +323,13 @@ func (s *Service) UpdatePain(id string, patch *PatchPainRequest) error {
 	if patch.Status != nil && !validStatuses[*patch.Status] {
 		return ErrInvalidStatus
 	}
-	return s.store.UpdatePain(id, patch)
+	if err := s.store.UpdatePain(id, patch); err != nil {
+		return err
+	}
+	if patch.Tags != nil && s.tagSyncer != nil {
+		_ = s.tagSyncer.SyncTags(*patch.Tags)
+	}
+	return nil
 }
 
 var validSeverityMap = map[string]bool{"low": true, "medium": true, "high": true, "critical": true}
