@@ -62,6 +62,9 @@ export function PainFieldEditors(props: PainFieldEditorsProps) {
         />
       </div>
 
+      {/* Tags — placed above Department for visibility */}
+      <PainTagInput tags={props.tags} onChange={(tags) => onFieldChange("tags", tags)} />
+
       {/* Department + Severity */}
       <div className="grid grid-cols-2 gap-4">
         <div>
@@ -100,9 +103,6 @@ export function PainFieldEditors(props: PainFieldEditorsProps) {
           />
         </div>
       </div>
-
-      {/* Tags */}
-      <PainTagInput tags={props.tags} onChange={(tags) => onFieldChange("tags", tags)} />
     </div>
   );
 }
