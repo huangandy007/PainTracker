@@ -6,79 +6,56 @@ import type {
   DeleteTagResponse,
 } from "./types";
 
-const BASE = "/api";
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:57080";
 
-async function authHeaders(): Promise<HeadersInit> {
-  // Session cookie is sent automatically via credentials: "same-origin"
-  return { "Content-Type": "application/json" };
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${BASE_URL}${path}`, {
+    ...init,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      ...init?.headers,
+    },
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error((data as { error?: string }).error ?? "请求失败");
+  }
+  return res.json();
 }
 
 export async function fetchTags(): Promise<TagsResponse> {
-  const res = await fetch(`${BASE}/tags`, { credentials: "same-origin" });
-  if (!res.ok) throw new Error("加载标签列表失败");
-  return res.json();
+  return request<TagsResponse>("/api/tags");
 }
 
 export async function createTag(req: CreateTagRequest): Promise<CreateTagResponse> {
-  const res = await fetch(`${BASE}/tags`, {
+  return request<CreateTagResponse>("/api/tags", {
     method: "POST",
-    credentials: "same-origin",
-    headers: await authHeaders(),
     body: JSON.stringify(req),
   });
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error((data as { error?: string }).error ?? "创建标签失败");
-  }
-  return res.json();
 }
 
 export async function renameTag(name: string, req: RenameTagRequest): Promise<RenameTagResponse> {
-  const encoded = encodeURIComponent(name);
-  const res = await fetch(`${BASE}/tags/${encoded}/rename`, {
+  return request<RenameTagResponse>(`/api/tags/${encodeURIComponent(name)}/rename`, {
     method: "PUT",
-    credentials: "same-origin",
-    headers: await authHeaders(),
     body: JSON.stringify(req),
   });
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error((data as { error?: string }).error ?? "重命名标签失败");
-  }
-  return res.json();
 }
 
 export async function mergeTag(name: string, req: MergeTagRequest): Promise<MergeTagResponse> {
-  const encoded = encodeURIComponent(name);
-  const res = await fetch(`${BASE}/tags/${encoded}/merge`, {
+  return request<MergeTagResponse>(`/api/tags/${encodeURIComponent(name)}/merge`, {
     method: "PUT",
-    credentials: "same-origin",
-    headers: await authHeaders(),
     body: JSON.stringify(req),
   });
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error((data as { error?: string }).error ?? "合并标签失败");
-  }
-  return res.json();
 }
 
 export async function fetchPainsByTags(tags: string[]): Promise<PainPoint[]> {
   const encoded = tags.map(encodeURIComponent).join(",");
-  const res = await fetch(`${BASE}/pains?tags=${encoded}`, { credentials: "same-origin" });
-  if (!res.ok) throw new Error("按标签筛选失败");
-  return res.json();
+  return request<PainPoint[]>(`/api/pains?tags=${encoded}`);
 }
 
 export async function deleteTag(name: string): Promise<DeleteTagResponse> {
-  const encoded = encodeURIComponent(name);
-  const res = await fetch(`${BASE}/tags/${encoded}`, {
+  return request<DeleteTagResponse>(`/api/tags/${encodeURIComponent(name)}`, {
     method: "DELETE",
-    credentials: "same-origin",
   });
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error((data as { error?: string }).error ?? "删除标签失败");
-  }
-  return res.json();
 }
