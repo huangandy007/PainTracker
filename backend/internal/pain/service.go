@@ -45,8 +45,6 @@ func NewService(store *Store, tagSyncer TagSyncer) *Service {
 func NewServiceLegacy(store *Store) *Service {
 	return &Service{store: store}
 }
-	return &Service{store: store}
-}
 
 // Create validates and creates a new pain point.
 func (s *Service) Create(req *CreatePainRequest) (*CreatePainResponse, error) {
