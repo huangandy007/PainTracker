@@ -195,7 +195,6 @@ function AppContent() {
   const [refreshKey, setRefreshKey] = useState(0);
   const prevPainId = useRef<string | null>(null);
   const [tagDrawerOpen, setTagDrawerOpen] = useState(false);
-  const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
 
   // When detail panel closes (selectedPainId goes null), refresh daily-notes data
   useEffect(() => {
@@ -255,18 +254,6 @@ function AppContent() {
       <TagManagementDrawer
         open={tagDrawerOpen}
         onClose={() => setTagDrawerOpen(false)}
-        selectedTags={selectedTags}
-        onSelectTag={(name) => {
-          setSelectedTags((prev) => {
-            const next = new Set(prev);
-            if (next.has(name)) next.delete(name);
-            else next.add(name);
-            return next;
-          });
-        }}
-        onTagClick={(name) => {
-          // will be wired in US6 T024
-        }}
       />
     </SearchProvider>
   );

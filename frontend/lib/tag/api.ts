@@ -1,3 +1,4 @@
+import type { PainPoint } from "@/lib/pain/types";
 import type {
   TagsResponse, CreateTagRequest, CreateTagResponse,
   RenameTagRequest, RenameTagResponse,
@@ -59,6 +60,13 @@ export async function mergeTag(name: string, req: MergeTagRequest): Promise<Merg
     const data = await res.json().catch(() => ({}));
     throw new Error((data as { error?: string }).error ?? "合并标签失败");
   }
+  return res.json();
+}
+
+export async function fetchPainsByTags(tags: string[]): Promise<PainPoint[]> {
+  const encoded = tags.map(encodeURIComponent).join(",");
+  const res = await fetch(`${BASE}/pains?tags=${encoded}`, { credentials: "same-origin" });
+  if (!res.ok) throw new Error("按标签筛选失败");
   return res.json();
 }
 
