@@ -116,6 +116,49 @@ frontend/
 标签命名空间管理与痛点 CRUD 是不同的领域）。前端新增 `tag-management/` 组件目录，
 lib 层新增 `lib/tag/` API 客户端。侧边栏和主页面各一处修改。
 
+## Frontend Design Alignment
+
+> 每个 [FE] task 必须引用 DESIGN.md token 和参考页面。禁止内联 hex/字号/间距（Constitution §IV）。
+
+### 设计参考页面
+
+| Feature 界面 | 最佳匹配参考 | 复用模式 |
+|-------------|------------|---------|
+| 标签管理抽屉 | `card_details_painmanager/code.html` | Sheet 侧边滑出、header 布局、关闭交互（× / Esc / 外侧点击） |
+| 标签树列表 | `search_results_painmanager/code.html` | 列表项展示、搜索结果卡片、空状态 |
+| 筛选结果视图 | `search_results_painmanager/code.html` | 痛点卡片列表、高亮/选中态 |
+| 新建/确认对话框 | shadcn/ui Dialog 默认样式 | 居中弹出、标题+内容+确认/取消双按钮 |
+| 侧边栏导航 | `kanban_board_painmanager/code.html` | 导航项激活态、图标+文字布局 |
+| 中文 UI 补充 | `painmanager_cn_5/code.html` `painmanager_cn_6/code.html` | 中文文案密度、表单布局 |
+
+### 组件 → DESIGN.md 映射
+
+| 前端组件 | 使用的 shadcn/ui | DESIGN.md § 引用 | 关键 Token |
+|---------|-----------------|-----------------|-----------|
+| `tag-management-drawer.tsx` | `Sheet`, `SheetContent`, `SheetHeader` | §Components: Cards (16-24px radius), §Elevation: Hairline Borders | `--color-surface-container-low` (背景), `--color-outline-variant` (左边框) |
+| `tag-tree.tsx` | 纯 div 递归渲染 | §Colors: Saturated Palette, §Typography: Body & UI Logic (600 weight for labels) | `--color-brand-teal` (计数), `--color-ink` (标签名), `--color-brand-ochre` (选中边框) |
+| `tag-create-dialog.tsx` | `Dialog`, `Input` | §Components: Input Fields (canvas bg, hairline border), §Shapes: 12px radius buttons | `--color-surface-container-low` (input bg), `--color-primary` (focus ring) |
+| `tag-rename-inline.tsx` | `Input` (内联样式) | §Components: Input Fields | `--color-outline-variant` (border), `--color-primary` (focus) |
+| `tag-merge-confirm-dialog.tsx` | `Dialog`, `Button` | §Components: Buttons (Primary: dark bg + white text), §Shapes | `--color-primary` (确认按钮), `--color-error` (警告图标) |
+| `tag-delete-confirm-dialog.tsx` | `Dialog`, `Button` | §Components: Buttons, §Colors: error | `--color-error` (警告图标+删除按钮) |
+| `tag-filtered-pain-list.tsx` | 复用 `KanbanCard` | §Components: Cards (full-bleed saturated bg), §Typography: Body & UI | 继承 KanbanCard 现有 token |
+| `tag-operations-menu.tsx` | `DropdownMenu` | §Colors: surface-container-high (hover), §Typography: Body | `--color-on-surface-variant` (文字) |
+
+### 标签色块（PainTagInput 已有，无需修改）
+
+已实现：5 色循环 (`brand-lavender`, `brand-mint`, `brand-peach`, `brand-ochre`, `brand-pink`)，
+20% 透明度背景 + 1px 同色半透明边框。遵循 DESIGN.md §Colors: Saturated Palette——
+"Used exclusively for feature cards, illustrations, and status indicators."
+
+### 间距与圆角（全局遵循 DESIGN.md）
+
+- **抽屉宽度**: 320px（与 F5 一致）
+- **标签树缩进**: 每级 16px（4× 基础单位）
+- **标签行 padding**: 8px 12px（2× / 3× 基础单位）
+- **计数徽章**: `rounded-full`（9999px） — §Shapes: Badges & Pills
+- **对话框**: `rounded-xl`（24px） — §Shapes: Cards
+- **按钮**: `rounded-xl`（12px） — §Shapes: Standard Buttons
+
 ## Complexity Tracking
 
 > 无 Constitution 违反项，无需填写。
