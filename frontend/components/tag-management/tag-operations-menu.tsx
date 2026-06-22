@@ -46,15 +46,22 @@ export function TagOperationsMenu({
   if (!open || !anchor) return null;
 
   const rect = anchor.getBoundingClientRect();
+  const menuWidth = 130; // min-w-[120px] + padding
+
+  // Right-align menu with anchor button. If this would push past left edge,
+  // flip to open to the right of the anchor instead.
+  let left = rect.right - menuWidth;
+  if (left < 8) left = rect.left; // fallback: open to the right
 
   // Render to document.body via portal to escape all stacking contexts
   return createPortal(
     <div
       ref={ref}
-      className="fixed py-1 min-w-[120px] rounded-lg shadow-sm"
+      className="fixed py-1 rounded-lg shadow-sm"
       style={{
+        minWidth: 120,
         top: rect.bottom + 4,
-        left: rect.left,
+        left: left,
         zIndex: 9999,
         backgroundColor: "var(--color-surface-container-high)",
         border: "1px solid var(--color-outline-variant)",
