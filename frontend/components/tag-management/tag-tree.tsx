@@ -125,7 +125,7 @@ function TagTreeItem({
     <>
       <div
         ref={setDropRef}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer transition-colors group"
+        className="flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer transition-colors"
         style={{
           paddingLeft: `${12 + indent}px`,
           backgroundColor: isOver
@@ -184,7 +184,7 @@ function TagTreeItem({
         {/* ⋯ menu */}
         <button
           onClick={(e) => { e.stopPropagation(); onMenuClick(node.name, e.currentTarget); }}
-          className="opacity-0 group-hover:opacity-100 p-1 rounded hover:opacity-80 transition-opacity"
+          className="opacity-30 hover:opacity-100 p-1 rounded transition-opacity"
           style={{ color: "var(--color-on-surface-variant)" }}
           aria-label={`${node.name} 操作菜单`}
         >
