@@ -19,11 +19,11 @@ func NewHandler(service *Service) *Handler {
 
 // RegisterRoutes registers all tag routes on the given Echo group.
 func (h *Handler) RegisterRoutes(g *echo.Group) {
-	g.GET("/tags", h.ListTags)
-	g.POST("/tags", h.CreateTag)
-	g.PUT("/tags/:name/rename", h.RenameTag)
-	g.PUT("/tags/:name/merge", h.MergeTag)
-	g.DELETE("/tags/:name", h.DeleteTag)
+	g.GET("", h.ListTags)
+	g.POST("", h.CreateTag)
+	g.PUT("/:name/rename", h.RenameTag)
+	g.PUT("/:name/merge", h.MergeTag)
+	g.DELETE("/:name", h.DeleteTag)
 }
 
 // ListTags returns all tags as a hierarchical tree with pain counts.

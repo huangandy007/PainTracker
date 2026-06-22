@@ -152,7 +152,6 @@ func (s *Store) ListByNames(names []string) ([]Tag, error) {
 // UpdatePainTags replaces oldTag with newTag in all pain_points that have it.
 // Returns the number of affected rows.
 func (s *Store) UpdatePainTags(oldTag, newTag string) (int, error) {
-	// Find all pains with oldTag and update their tags JSON
 	rows, err := s.db.Conn.Query(
 		`SELECT id, tags FROM pain_points WHERE tags LIKE ?`,
 		`%"`+oldTag+`"%`,
@@ -160,21 +159,29 @@ func (s *Store) UpdatePainTags(oldTag, newTag string) (int, error) {
 	if err != nil {
 		return 0, fmt.Errorf("find pains with tag %s: %w", oldTag, err)
 	}
-	defer rows.Close()
+
+	// Collect first to avoid SQLITE_BUSY during nested writes
+	type row struct {
+		id   string
+		tags string
+	}
+	var items []row
+	for rows.Next() {
+		var r row
+		if err := rows.Scan(&r.id, &r.tags); err != nil {
+			rows.Close()
+			return 0, fmt.Errorf("scan pain: %w", err)
+		}
+		items = append(items, r)
+	}
+	rows.Close()
 
 	affected := 0
-	for rows.Next() {
-		var id, tagsJSON string
-		if err := rows.Scan(&id, &tagsJSON); err != nil {
-			return affected, fmt.Errorf("scan pain: %w", err)
-		}
-
-		// Parse, replace, serialize
+	for _, item := range items {
 		var tagList []string
-		if err := json.Unmarshal([]byte(tagsJSON), &tagList); err != nil {
-			continue // skip malformed JSON
+		if err := json.Unmarshal([]byte(item.tags), &tagList); err != nil {
+			continue
 		}
-
 		replaced := false
 		for i, t := range tagList {
 			if t == oldTag {
@@ -185,21 +192,19 @@ func (s *Store) UpdatePainTags(oldTag, newTag string) (int, error) {
 		if !replaced {
 			continue
 		}
-
 		newJSON, err := json.Marshal(tagList)
 		if err != nil {
 			continue
 		}
-
 		if _, err := s.db.Conn.Exec(
 			`UPDATE pain_points SET tags = ? WHERE id = ?`,
-			string(newJSON), id,
+			string(newJSON), item.id,
 		); err != nil {
 			return affected, fmt.Errorf("update pain tags: %w", err)
 		}
 		affected++
 	}
-	return affected, rows.Err()
+	return affected, nil
 }
 
 // RemoveTagFromAllPains removes a tag from all pain_points that reference it.
@@ -212,41 +217,43 @@ func (s *Store) RemoveTagFromAllPains(tagName string) (int, error) {
 	if err != nil {
 		return 0, fmt.Errorf("find pains with tag %s: %w", tagName, err)
 	}
-	defer rows.Close()
+	type row struct{ id, tags string }
+	var items []row
+	for rows.Next() {
+		var r row
+		if err := rows.Scan(&r.id, &r.tags); err != nil {
+			rows.Close()
+			return 0, fmt.Errorf("scan pain: %w", err)
+		}
+		items = append(items, r)
+	}
+	rows.Close()
 
 	affected := 0
-	for rows.Next() {
-		var id, tagsJSON string
-		if err := rows.Scan(&id, &tagsJSON); err != nil {
-			return affected, fmt.Errorf("scan pain: %w", err)
-		}
-
+	for _, item := range items {
 		var tagList []string
-		if err := json.Unmarshal([]byte(tagsJSON), &tagList); err != nil {
+		if err := json.Unmarshal([]byte(item.tags), &tagList); err != nil {
 			continue
 		}
-
 		newList := make([]string, 0, len(tagList))
 		for _, t := range tagList {
 			if t != tagName {
 				newList = append(newList, t)
 			}
 		}
-
 		newJSON, err := json.Marshal(newList)
 		if err != nil {
 			continue
 		}
-
 		if _, err := s.db.Conn.Exec(
 			`UPDATE pain_points SET tags = ? WHERE id = ?`,
-			string(newJSON), id,
+			string(newJSON), item.id,
 		); err != nil {
 			return affected, fmt.Errorf("remove tag from pain: %w", err)
 		}
 		affected++
 	}
-	return affected, rows.Err()
+	return affected, nil
 }
 
 // HasChildren checks if a tag has any child tags.
@@ -273,29 +280,29 @@ func (s *Store) UpdateChildTags(oldPrefix, newPrefix string) (int, error) {
 	if err != nil {
 		return 0, fmt.Errorf("find children of %s: %w", oldPrefix, err)
 	}
-	defer rows.Close()
+
+	// Collect first to avoid SQLITE_BUSY during nested writes
+	var childNames []string
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			rows.Close()
+			return 0, fmt.Errorf("scan child: %w", err)
+		}
+		childNames = append(childNames, name)
+	}
+	rows.Close()
 
 	affected := 0
-	for rows.Next() {
-		var childName string
-		if err := rows.Scan(&childName); err != nil {
-			return affected, fmt.Errorf("scan child: %w", err)
-		}
-
-		// Replace prefix: #数据/口径 → #数据治理/口径
+	for _, childName := range childNames {
 		newChildName := newPrefix + childName[len(oldPrefix):]
-
-		// Rename the tag itself
 		if err := s.UpdateName(childName, newChildName); err != nil {
 			return affected, fmt.Errorf("rename child tag %s: %w", childName, err)
 		}
-
-		// Update pain references for the child tag too
 		if _, err := s.UpdatePainTags(childName, newChildName); err != nil {
 			return affected, fmt.Errorf("update child pain tags %s: %w", childName, err)
 		}
-
 		affected++
 	}
-	return affected, rows.Err()
+	return affected, nil
 }
