@@ -105,7 +105,7 @@ export function PainTagInput({ tags, onChange }: PainTagInputProps) {
           onChange={(e) => { setInput(e.target.value); setShowSuggestions(true); }}
           onFocus={() => setShowSuggestions(true)}
           onKeyDown={handleKeyDown}
-          placeholder={availableTags.length > 0 ? "搜索或添加标签…" : "添加标签…"}
+          placeholder="输入 # 显示下拉列表"
           className="pl-9 h-9 rounded-lg text-sm border-dashed"
           style={{
             backgroundColor: "var(--color-surface-container-low)",
