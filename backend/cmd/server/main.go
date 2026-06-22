@@ -11,6 +11,7 @@ import (
 	"paintracker/internal/auth"
 	"paintracker/internal/db"
 	"paintracker/internal/pain"
+	"paintracker/internal/tag"
 	authmw "paintracker/internal/middleware"
 )
 
@@ -67,7 +68,14 @@ func main() {
 		return c.JSON(200, map[string]string{"message": "已解锁"})
 	})
 
-	// Pain routes (F2: quick capture; F3-F5 will extend).
+	// Wire tag dependencies (F8: tag management).
+	tagStore := tag.NewStore(database)
+	tagSvc := tag.NewService(tagStore)
+	tagHandler := tag.NewHandler(tagSvc)
+	tagGroup := protected.Group("/tags")
+	tagHandler.RegisterRoutes(tagGroup)
+
+	// Pain routes (F2: quick capture; F3-F8 will extend).
 	painGroup := protected.Group("/pains")
 	painHandler.RegisterRoutes(painGroup)
 
