@@ -15,7 +15,35 @@ interface PainFieldEditorsProps {
   onFieldChange: (field: string, value: unknown) => void;
 }
 
-const DEPARTMENTS = ["跨部门", "技术部", "运营部", "财务部", "产品部", "其他"];
+const DEPARTMENTS = [
+  "政工室",
+  "警务保障科",
+  "情报指挥中心",
+  "督察审计大队",
+  "政治安全保卫大队",
+  "经济犯罪侦查大队",
+  "治安管理大队",
+  "刑事侦查大队",
+  "反恐怖大队",
+  "网络安全保卫大队",
+  "交通管理大队",
+  "巡特警大队",
+  "法制大队",
+  "出入境管理大队",
+  "禁毒大队",
+  "危险爆炸物品管理大队",
+  "警卫保卫大队",
+  "科技信息化大队",
+  "机关党委",
+  "森林公安中心派出所",
+  "看守所",
+  "拘留所",
+  "公安强制隔离戒毒所",
+  "派出所",
+  "内设机构",
+  "直属机构",
+  "派出机构",
+];
 const SEVERITY_OPTIONS = [
   { value: "critical", label: "🔴 严重", color: "var(--color-error)" },
   { value: "high", label: "🟠 高", color: "var(--color-brand-ochre)" },
