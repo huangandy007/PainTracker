@@ -10,6 +10,7 @@
       ],
       "env": {
         "MUYU_PROVIDER": "openrouter",
+        "MUYU_API_KEY": "sk-or-v1-9fb4d17763XXXXXXXXXXXX",
         "MUYU_MODEL": "x-ai/grok-4-fast"
       }
     }
