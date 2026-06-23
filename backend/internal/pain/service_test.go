@@ -30,7 +30,7 @@ func setupTestStore(t *testing.T) (*Store, func()) {
 func TestService_CreateSuccess(t *testing.T) {
 	store, cleanup := setupTestStore(t)
 	defer cleanup()
-	svc := NewService(store)
+	svc := NewServiceLegacy(store)
 
 	req := &CreatePainRequest{
 		ID:          "pt-2026-0619-001",
@@ -61,7 +61,7 @@ func TestService_CreateSuccess(t *testing.T) {
 func TestService_CreateTitleRequired(t *testing.T) {
 	store, cleanup := setupTestStore(t)
 	defer cleanup()
-	svc := NewService(store)
+	svc := NewServiceLegacy(store)
 
 	_, err := svc.Create(&CreatePainRequest{ID: "pt-2026-0619-002"})
 	if err != ErrTitleRequired {
@@ -72,7 +72,7 @@ func TestService_CreateTitleRequired(t *testing.T) {
 func TestService_CreateTitleTooLong(t *testing.T) {
 	store, cleanup := setupTestStore(t)
 	defer cleanup()
-	svc := NewService(store)
+	svc := NewServiceLegacy(store)
 
 	longTitle := ""
 	for i := 0; i < 210; i++ {
@@ -90,7 +90,7 @@ func TestService_CreateTitleTooLong(t *testing.T) {
 func TestService_CreateDefaultsApplied(t *testing.T) {
 	store, cleanup := setupTestStore(t)
 	defer cleanup()
-	svc := NewService(store)
+	svc := NewServiceLegacy(store)
 
 	// Only provide minimal fields — everything else gets default.
 	req := &CreatePainRequest{
@@ -125,7 +125,7 @@ func TestService_CreateDefaultsApplied(t *testing.T) {
 func TestService_TodayCount(t *testing.T) {
 	store, cleanup := setupTestStore(t)
 	defer cleanup()
-	svc := NewService(store)
+	svc := NewServiceLegacy(store)
 
 	// Create 2 pains for today.
 	for i := 1; i <= 2; i++ {
@@ -155,7 +155,7 @@ func contains(s, sub string) bool {
 func TestService_ListAll(t *testing.T) {
 	store, cleanup := setupTestStore(t)
 	defer cleanup()
-	svc := NewService(store)
+	svc := NewServiceLegacy(store)
 
 	// Create 3 pains.
 	for i := 1; i <= 3; i++ {
@@ -181,7 +181,7 @@ func TestService_ListAll(t *testing.T) {
 func TestService_GetByID(t *testing.T) {
 	store, cleanup := setupTestStore(t)
 	defer cleanup()
-	svc := NewService(store)
+	svc := NewServiceLegacy(store)
 
 	_, err := svc.Create(&CreatePainRequest{
 		ID:    "pt-2026-0619-200",
@@ -215,7 +215,7 @@ func TestService_GetByID(t *testing.T) {
 func TestService_UpdateStatus(t *testing.T) {
 	store, cleanup := setupTestStore(t)
 	defer cleanup()
-	svc := NewService(store)
+	svc := NewServiceLegacy(store)
 
 	_, err := svc.Create(&CreatePainRequest{
 		ID:    "pt-2026-0619-300",

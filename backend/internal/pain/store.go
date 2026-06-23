@@ -501,3 +501,51 @@ func (s *Store) ListByDateRange(before, after string) ([]PainPoint, error) {
 	}
 	return pains, rows.Err()
 }
+
+// ListByTags returns pain points that have ALL of the given tags (AND logic).
+func (s *Store) ListByTags(tags []string) ([]PainPoint, error) {
+	if len(tags) == 0 {
+		return s.ListByDateRange("9999-12-31", "1970-01-01")
+	}
+
+	where := ""
+	args := make([]interface{}, len(tags))
+	for i, t := range tags {
+		if i > 0 {
+			where += " AND "
+		}
+		where += "tags LIKE ?"
+		args[i] = "%\"" + t + "\"%"
+	}
+
+	query := `SELECT id, title, description, status, severity, urgency, department,
+		impact_scope, ice_score, tags, linked_pains, created_at, updated_at,
+		review_interval, review_count, next_review_date, last_review_date, last_review_score
+		FROM pain_points WHERE ` + where + ` ORDER BY created_at DESC`
+
+	rows, err := s.db.Conn.Query(query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("list by tags: %w", err)
+	}
+	defer rows.Close()
+
+	var pains []PainPoint
+	for rows.Next() {
+		var p PainPoint
+		var tagsJSON, linkedJSON string
+		if err := rows.Scan(&p.ID, &p.Title, &p.Description, &p.Status,
+			&p.Severity, &p.Urgency, &p.Department, &p.ImpactScope, &p.ICEScore,
+			&tagsJSON, &linkedJSON, &p.CreatedAt, &p.UpdatedAt,
+			&p.ReviewInterval, &p.ReviewCount,
+			&p.NextReviewDate, &p.LastReviewDate, &p.LastReviewScore); err != nil {
+			return pains, fmt.Errorf("scan pain: %w", err)
+		}
+		p.Tags = parseJSONArray(tagsJSON)
+		p.LinkedPains = parseJSONArray(linkedJSON)
+		pains = append(pains, p)
+	}
+	if pains == nil {
+		pains = []PainPoint{}
+	}
+	return pains, rows.Err()
+}

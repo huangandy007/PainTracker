@@ -13,6 +13,7 @@ import { PainDetailProvider } from "@/components/pain-detail/pain-detail-provide
 import { PainDetailPanel } from "@/components/pain-detail/pain-detail-panel";
 import { DailyNotesProvider, useDailyNotes } from "@/components/daily-notes/daily-notes-provider";
 import { MonthHeatmap } from "@/components/daily-notes/month-heatmap";
+import { TagManagementDrawer } from "@/components/tag-management/tag-management-drawer";
 import { DailyDateGroup } from "@/components/daily-notes/daily-date-group";
 import { DailyPainCardList } from "@/components/daily-notes/daily-pain-card-list";
 import { ReviewRatingDialog } from "@/components/daily-notes/review-rating-dialog";
@@ -193,6 +194,7 @@ function AppContent() {
   const [view, setView] = useState<AppView>("kanban");
   const [refreshKey, setRefreshKey] = useState(0);
   const prevPainId = useRef<string | null>(null);
+  const [tagDrawerOpen, setTagDrawerOpen] = useState(false);
 
   // When detail panel closes (selectedPainId goes null), refresh daily-notes data
   useEffect(() => {
@@ -218,7 +220,14 @@ function AppContent() {
     <SearchProvider>
       <div className="flex h-screen overflow-hidden" style={{ backgroundColor: "var(--color-background)" }}>
         <QuickCaptureProvider>
-          <Sidebar activeView={view} onNavigate={setView} />
+          <Sidebar
+            activeView={view}
+            onNavigate={setView}
+            onTagManagementClick={() => {
+              setSelectedPainId(null); // mutual exclusion FR-019
+              setTagDrawerOpen(true);
+            }}
+          />
 
           {view === "kanban" && (
             <main className="flex-1 flex flex-col overflow-hidden p-6 pt-4">
@@ -241,6 +250,11 @@ function AppContent() {
           )}
         </QuickCaptureProvider>
       </div>
+
+      <TagManagementDrawer
+        open={tagDrawerOpen}
+        onClose={() => setTagDrawerOpen(false)}
+      />
     </SearchProvider>
   );
 }

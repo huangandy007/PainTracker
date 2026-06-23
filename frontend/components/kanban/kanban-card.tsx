@@ -93,25 +93,6 @@ export function KanbanCard({ pain, isSelected = false, onClick, accentColor }: K
         {pain.title}
       </h3>
 
-      {/* Department badge */}
-      <div className="flex items-center gap-2 mb-2 flex-wrap">
-        <span
-          className="text-xs px-2 py-0.5 rounded-full font-medium"
-          style={{
-            backgroundColor: "var(--color-surface-container-high)",
-            color: "var(--color-on-surface-variant)",
-          }}
-        >
-          {pain.department}
-        </span>
-        <span
-          className="text-xs px-2 py-0.5 rounded-full font-medium"
-          style={{ color: severityColor }}
-        >
-          {SEVERITY_LABELS[pain.severity] ?? pain.severity}
-        </span>
-      </div>
-
       {/* Tags */}
       {visibleTags.length > 0 && (
         <div className="flex flex-wrap gap-1 mb-2">
@@ -136,12 +117,31 @@ export function KanbanCard({ pain, isSelected = false, onClick, accentColor }: K
         </div>
       )}
 
-      {/* Timestamp */}
-      <div
-        className="text-xs mt-2"
-        style={{ color: "var(--color-on-surface-variant)" }}
-      >
-        {relativeTime(pain.createdAt)}
+      {/* Bottom row: attributes (left) + time (right) */}
+      <div className="flex items-center justify-between mt-1">
+        <div className="flex items-center gap-2">
+          <span
+            className="text-xs px-2 py-0.5 rounded-full font-medium"
+            style={{
+              backgroundColor: "var(--color-surface-container-high)",
+              color: "var(--color-on-surface-variant)",
+            }}
+          >
+            {pain.department}
+          </span>
+          <span
+            className="text-xs font-medium"
+            style={{ color: severityColor }}
+          >
+            {SEVERITY_LABELS[pain.severity] ?? pain.severity}
+          </span>
+        </div>
+        <span
+          className="text-xs"
+          style={{ color: "var(--color-on-surface-variant)" }}
+        >
+          {relativeTime(pain.createdAt)}
+        </span>
       </div>
     </div>
   );

@@ -69,6 +69,13 @@ func (db *DB) migrate() error {
 		return err
 	}
 
+	// 008-tag-management: tags table (idempotent)
+	db.Conn.Exec(`CREATE TABLE IF NOT EXISTS tags (
+		name        TEXT NOT NULL PRIMARY KEY,
+		created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+		updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+	)`)
+
 	// 007-daily-notes: SM-2 columns (idempotent — ignored if already present)
 	sm2Columns := []string{
 		`ALTER TABLE pain_points ADD COLUMN review_interval INTEGER NOT NULL DEFAULT 1`,

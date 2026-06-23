@@ -11,6 +11,7 @@ import (
 	"paintracker/internal/auth"
 	"paintracker/internal/db"
 	"paintracker/internal/pain"
+	"paintracker/internal/tag"
 	authmw "paintracker/internal/middleware"
 )
 
@@ -40,9 +41,10 @@ func main() {
 	e.Use(middleware.Logger())
 	e.Use(middleware.Recover())
 	e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
-		AllowOrigins: []string{"http://localhost:3000", "http://127.0.0.1:3000"},
-		AllowMethods: []string{"GET", "POST", "PATCH", "DELETE", "OPTIONS"},
-		AllowHeaders: []string{"Content-Type", "Authorization"},
+		AllowOrigins:     []string{"http://localhost:3000", "http://127.0.0.1:3000"},
+		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
+		AllowHeaders:     []string{"Content-Type", "Authorization"},
+		AllowCredentials: true,
 	}))
 
 	// Health check (no auth required).
@@ -54,20 +56,26 @@ func main() {
 	authGroup := e.Group("/api/auth")
 	authHandler.RegisterRoutes(authGroup)
 
-	// Wire pain dependencies.
+	// Wire tag dependencies first (needed by pain service for tag sync).
+	tagStore := tag.NewStore(database)
+	tagSvc := tag.NewService(tagStore)
+	tagHandler := tag.NewHandler(tagSvc)
+
+	// Wire pain dependencies (inject tagStore for F5↔F8 tag sync).
 	painStore := pain.NewStore(database, "data/pains")
-	painSvc := pain.NewService(painStore)
+	painSvc := pain.NewService(painStore, tagStore)
 	painHandler := pain.NewHandler(painSvc)
 
 	// Protected routes (require unlocked session).
 	protected := e.Group("/api")
 	protected.Use(authmw.RequireUnlock(authSvc))
-	// Future endpoints (F2-F5) will be registered on this group.
 	protected.GET("/protected-test", func(c echo.Context) error {
 		return c.JSON(200, map[string]string{"message": "已解锁"})
 	})
+	tagGroup := protected.Group("/tags")
+	tagHandler.RegisterRoutes(tagGroup)
 
-	// Pain routes (F2: quick capture; F3-F5 will extend).
+	// Pain routes (F2: quick capture; F3-F8 will extend).
 	painGroup := protected.Group("/pains")
 	painHandler.RegisterRoutes(painGroup)
 
